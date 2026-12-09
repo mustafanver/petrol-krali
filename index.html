@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Petrol Kralı</title>
+<!-- Telegram Mini App kütüphanesi: Telegram içinde açılınca kullanıcı bilgisi, titreşim vb. sağlar -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#4a2c1b; --bg2:#2a170e; --bg3:#1a0e08;
+  --panel:#2b1a11; --panel2:#3a2417; --line:#6b4428; --line2:#8a5a33;
+  --gold:#ffc94d; --gold2:#e9a52b; --orange:#f39136; --orange2:#d4701c;
+  --teal:#23c0b4; --teal2:#14928a; --green:#2fc96f; --green2:#1d9a50;
+  --text:#fff4e6; --muted:#c9a888; --dim:#8c6a52; --red:#e5484d;
+  --nav-h:68px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(120% 60% at 20% 0%, #6a3f24 0%, transparent 60%),
+    radial-gradient(90% 50% at 100% 30%, #5a321c 0%, transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+/* taş dokusu */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0,0,0,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 42%, rgba(0,0,0,.3) 0 3px, transparent 4px),
+    radial-gradient(circle at 40% 76%, rgba(255,200,150,.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 88%, rgba(0,0,0,.3) 0 2px, transparent 3px);
+  background-size:140px 140px, 190px 190px, 120px 120px, 160px 160px;
+}
+#app{position:relative;height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+.screen{flex:1;min-height:0;display:none;flex-direction:column;padding:10px 12px calc(var(--nav-h) + var(--safe-b) + 10px);overflow-y:auto;overscroll-behavior:contain}
+.screen.active{display:flex}
+.screen::-webkit-scrollbar{display:none}
+
+/* ---------- ÜST BAR ---------- */
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-shrink:0}
+.chip{
+  display:flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;border-radius:12px;
+  background:linear-gradient(180deg,#22130b,#160c07);border:1.5px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);min-width:0;
+}
+.chip .ico{width:26px;height:26px;flex-shrink:0}
+.chip .lbl{font-size:9px;font-weight:800;letter-spacing:.6px;color:var(--muted);line-height:1}
+.chip .val{font-size:15px;font-weight:800;line-height:1.15;white-space:nowrap}
+.spacer{flex:1}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(180deg,#5a3720,#3a2214);border:1.5px solid var(--line2);
+  box-shadow:0 3px 0 #1a0d06, inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;
+}
+.iconbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0d06}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- GÜNLÜK BANT ---------- */
+.banner{
+  position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;flex-shrink:0;
+  border-radius:12px;border:1.5px solid #ff8a7a;
+  background:linear-gradient(90deg,#b8323d,#d9463f 60%,#b8323d);
+  box-shadow:0 3px 0 #6e1a20, 0 0 18px rgba(229,72,77,.35);cursor:pointer;overflow:hidden;
+}
+.banner.done{background:linear-gradient(90deg,#3a2417,#4a2e1c);border-color:var(--line2);box-shadow:0 3px 0 #1a0d06}
+.banner .gift{width:30px;height:30px;flex-shrink:0}
+.banner .bt{font-size:13px;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.banner .bs{font-size:10px;font-weight:600;opacity:.85}
+.banner .cd{margin-left:auto;font-size:11px;font-weight:800;background:rgba(0,0,0,.25);padding:4px 8px;border-radius:8px;white-space:nowrap}
+.banner::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.banner.done::after{display:none}
+@keyframes shine{0%{left:-40%}60%,100%{left:130%}}
+
+/* ---------- SAHNE ---------- */
+.scene{
+  position:relative;flex:1;min-height:230px;border-radius:14px;overflow:hidden;margin-bottom:8px;
+  border:2px solid #1d2a55;box-shadow:0 0 0 1.5px var(--line), 0 6px 16px rgba(0,0,0,.4);
+  background:#070c2e;
+}
+.scene > svg{position:absolute;inset:0;width:100%;height:100%}
+.twinkle{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.lamp{animation:blink 1.4s steps(1) infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+.flow{stroke-dasharray:4 6;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.paused .flow{animation-play-state:paused;opacity:.35}
+.cloud{animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+.stats{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;z-index:2}
+.stat{
+  flex:1;padding:5px 8px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.stat .sl{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:4px}
+.stat .sv{font-size:15px;font-weight:800;margin-top:1px}
+.boost-tag{position:absolute;top:58px;left:8px;z-index:2;font-size:10px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);border:1px solid #c4a1ff;display:none}
+.boost-tag.on{display:block}
+.tank-label{position:absolute;z-index:2;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;transform:translate(-50%,-50%);pointer-events:none}
+
+/* ---------- BUTONLAR ---------- */
+.row{display:flex;gap:8px;flex-shrink:0}
+.btn{
+  position:relative;flex:1;border:none;border-radius:13px;color:#fff;font-family:inherit;font-weight:900;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  text-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .06s, filter .15s;
+}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.btn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
+.btn-orange{background:linear-gradient(180deg,#ffad5c,var(--orange) 45%,var(--orange2));border:1.5px solid #ffc88a;box-shadow:0 4px 0 #8a4210,0 6px 12px rgba(0,0,0,.3)}
+.btn-orange:active:not(:disabled){box-shadow:0 1px 0 #8a4210}
+.btn-teal{background:linear-gradient(180deg,#4fe0d4,var(--teal) 45%,var(--teal2));border:1.5px solid #8df0e7;box-shadow:0 4px 0 #0b5c57,0 6px 12px rgba(0,0,0,.3)}
+.btn-teal:active:not(:disabled){box-shadow:0 1px 0 #0b5c57}
+.btn-green{background:linear-gradient(180deg,#5ee391,var(--green) 45%,var(--green2));border:1.5px solid #9af0bb;box-shadow:0 4px 0 #0f5e2f,0 6px 12px rgba(0,0,0,.3)}
+.btn-green:active:not(:disabled){box-shadow:0 1px 0 #0f5e2f}
+.btn-purple{background:linear-gradient(180deg,#c084fc,#a855f7 45%,#7c3aed);border:1.5px solid #d8b4fe;box-shadow:0 4px 0 #4c1d95}
+.btn-purple:active:not(:disabled){box-shadow:0 1px 0 #4c1d95}
+.btn-big{height:56px;font-size:17px}
+.btn .sub{font-size:10px;font-weight:700;opacity:.92;text-shadow:none}
+.btn-sm{flex:none;height:36px;padding:0 14px;font-size:13px;border-radius:10px;flex-direction:row;gap:6px}
+.btn-sm .ico{width:16px;height:16px}
+
+.timer{
+  position:relative;flex-shrink:0;margin-top:10px;height:44px;border-radius:13px;overflow:hidden;cursor:pointer;
+  background:#123a24;border:1.5px solid #7be7a5;box-shadow:0 4px 0 #0b3a1d;
+  display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:.6px;
+}
+.timer .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(180deg,#5ee391,var(--green) 50%,var(--green2));transition:width .9s linear}
+.timer span{position:relative;text-shadow:0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;gap:8px}
+.timer.idle .fill{width:100%!important}
+.timer.idle{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 #0b3a1d,0 0 0 0 rgba(47,201,111,.5)}50%{box-shadow:0 4px 0 #0b3a1d,0 0 0 8px rgba(47,201,111,0)}}
+.timer.full{background:#4a3410;border-color:var(--gold);box-shadow:0 4px 0 #2a1d08}
+.timer.full .fill{background:linear-gradient(180deg,#ffd76a,var(--gold2));width:100%!important}
+
+/* ---------- PANELLER (diğer ekranlar) ---------- */
+.title{
+  text-align:center;font-size:24px;font-weight:900;letter-spacing:1px;margin:4px 0 10px;
+  color:#ffe2b0;text-shadow:0 2px 0 #7a3f12, 0 4px 10px rgba(0,0,0,.4);
+}
+.panel{
+  background:linear-gradient(180deg,rgba(58,36,23,.95),rgba(36,22,14,.95));
+  border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:10px;
+  box-shadow:0 4px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.panel h3{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.muted{color:var(--muted);font-size:12px;font-weight:500;line-height:1.4}
+.list-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
+.list-item + .list-item{margin-top:8px}
+.li-ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(180deg,#5a3720,#3a2214);border:1px solid var(--line2)}
+.li-ico svg{width:28px;height:28px}
+.li-main{flex:1;min-width:0}
+.li-t{font-size:14px;font-weight:800}
+.li-s{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.reward{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--gold)}
+.reward svg{width:14px;height:14px}
+.bar{height:6px;border-radius:6px;background:rgba(0,0,0,.4);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px}
+.badge{font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;background:rgba(255,201,77,.15);color:var(--gold);border:1px solid rgba(255,201,77,.3)}
+.done-tag{font-size:11px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:4px}
+
+/* referans */
+.reflink{display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;color:#ffe2b0}
+.reflink span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bigreward{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bigreward .n{font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 2px 0 #7a3f12}
+.empty{text-align:center;padding:18px 8px;color:var(--dim);font-size:13px;font-weight:600}
+
+/* sıralama */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 12px}
+.pod{flex:1;max-width:110px;text-align:center}
+.pod .av{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid}
+.pod .nm{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:11px;font-weight:700;color:var(--gold)}
+.pod .stand{margin-top:6px;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.lb-row:nth-child(odd){background:rgba(0,0,0,.18)}
+.lb-row .rk{width:24px;text-align:center;font-weight:900;color:var(--muted)}
+.lb-row .nm{flex:1;font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .sc{font-weight:800;font-size:13px;color:var(--gold)}
+.me-row{position:sticky;bottom:0;margin-top:8px;background:linear-gradient(180deg,#6a4220,#4a2c16);border:1.5px solid var(--gold2);border-radius:12px}
+.seg{display:flex;background:rgba(0,0,0,.35);border-radius:11px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:none;background:none;color:var(--muted);font-family:inherit;font-weight:800;font-size:12px;padding:8px;border-radius:9px;cursor:pointer}
+.seg button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2006}
+
+/* mağaza */
+.upg .lvl{font-size:10px;font-weight:900;color:#3a2006;background:var(--gold);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.skin{border-radius:12px;padding:8px 6px;text-align:center;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.08);cursor:pointer}
+.skin.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.25)}
+.skin .sw{height:34px;border-radius:8px;margin-bottom:6px;display:grid;place-items:center}
+.skin .sn{font-size:11px;font-weight:800}
+.skin .sp{font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:3px}
+.note{font-size:11px;color:var(--dim);text-align:center;margin:4px 0 8px;line-height:1.4}
+
+/* ---------- ALT MENÜ ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
+  display:flex;max-width:520px;margin:0 auto;
+  background:linear-gradient(180deg,#1f120a,#140b06);border-top:1.5px solid var(--line);
+  box-shadow:0 -6px 18px rgba(0,0,0,.45);
+}
+.nav button{flex:1;border:none;background:none;color:var(--dim);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative}
+.nav svg{width:24px;height:24px;transition:transform .15s}
+.nav b{font-size:9.5px;font-weight:800;letter-spacing:.4px}
+.nav button.on{color:#fff}
+.nav button.on svg{transform:translateY(-2px) scale(1.08)}
+.nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+.nav .center svg{width:30px;height:30px}
+.nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #1a0e07;display:none}
+.nav .dot.on{display:block}
+
+/* ---------- AYARLAR / TOAST ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:520px;padding:16px 14px calc(16px + var(--safe-b));border-radius:20px 20px 0 0;background:linear-gradient(180deg,#3a2417,#24160e);border-top:2px solid var(--line2);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line2);margin:-4px auto 12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-weight:700}
+.toggle{width:50px;height:28px;border-radius:28px;background:#5a3d2a;position:relative;cursor:pointer;transition:background .15s;border:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle.on{background:var(--green)}
+.toggle.on::after{left:25px}
+.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-120%);transition:transform .25s;max-width:90%;padding:10px 16px;border-radius:12px;background:#140b06;border:1.5px solid var(--gold2);font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast{visibility:hidden}
+.floater{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #7a3f12,0 0 10px rgba(255,201,77,.6);animation:floatup 1.1s ease-out forwards}
+@keyframes floatup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
+.stat{position:relative}
+.stat .sv.up{color:#5ee391}.stat .sv.down{color:#ff7a7a}
+.spark{position:absolute;right:6px;bottom:6px;width:34px;height:16px}
+.scene{cursor:pointer;touch-action:manipulation}
+.scene.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
+.energy{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:5px 8px 6px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);pointer-events:none}
+.en-top{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px}
+.en-top b{color:#fff}
+.en-bar{height:7px;border-radius:7px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}
+.en-bar i{display:block;height:100%;width:100%;border-radius:7px;background:linear-gradient(90deg,#ffb238,#ffe08a);transition:width .2s}
+.tapfx{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:18px;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 8px rgba(255,201,77,.8);animation:tapup .8s ease-out forwards;transform:translate(-50%,-50%)}
+.tapfx.crit{font-size:26px;color:var(--gold)}
+@keyframes tapup{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-60px}}
+.drop{position:fixed;z-index:49;width:10px;height:13px;pointer-events:none;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#1a1a1a;border:1.5px solid var(--gold);animation:dropfall .7s ease-in forwards}
+@keyframes dropfall{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),40px)}}
+.barrel{position:absolute;z-index:3;width:44px;height:52px;bottom:46px;display:none;cursor:pointer}
+.barrel.on{display:block;animation:bdrop .7s cubic-bezier(.3,1.4,.6,1) both, wob 1.2s .7s ease-in-out infinite}
+.barrel::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(rgba(255,201,77,.6),transparent 65%);animation:pulse2 1s infinite}
+.barrel svg{position:relative}
+@keyframes bdrop{from{transform:translateY(-260px)}to{transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes pulse2{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.pack-badge{font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;background:var(--red);color:#fff;margin-left:6px;vertical-align:2px}
+.streak{display:flex;gap:4px;margin-top:4px}
+.streak i{width:14px;height:5px;border-radius:3px;background:rgba(0,0,0,.3)}
+.streak i.on{background:#ffe08a}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Paylaşılan ikonlar -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-coin" viewBox="0 0 32 32">
+        <circle cx="16" cy="17" r="13" fill="#a8650f"/><circle cx="16" cy="15" r="13" fill="#ffc94d"/>
+        <circle cx="16" cy="15" r="9.5" fill="#f0a92a" stroke="#ffe08a" stroke-width="1.5"/>
+        <path d="M16 9.5v11M13 12.2c0-1.2 1.3-1.9 3-1.9s3 .7 3 1.8c0 2.6-6 1.5-6 4.4 0 1.2 1.4 2 3 2s3-.7 3-1.9" stroke="#8a4f0a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-oil" viewBox="0 0 32 32">
+        <path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3z" fill="#1a1a1a" stroke="#ffc94d" stroke-width="1.8"/>
+        <path d="M11 19c0 3 2 5 4.5 5.5" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc94d" stroke="#a8650f" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="#ffd34d" stroke="#c98a0c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 32 32">
+        <rect x="4" y="13" width="24" height="16" rx="2" fill="#ffc94d" stroke="#8a4f0a" stroke-width="1.5"/>
+        <rect x="2.5" y="9" width="27" height="6" rx="1.5" fill="#ffe08a" stroke="#8a4f0a" stroke-width="1.5"/>
+        <rect x="14" y="9" width="4" height="20" fill="#e5484d"/>
+        <path d="M16 9c-3-6-9-5-8-1 .5 1.6 4 1.5 8 1zm0 0c3-6 9-5 8-1-.5 1.6-4 1.5-8 1z" fill="#e5484d" stroke="#8a1a1a" stroke-width="1.2"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= PETROL EKRANI ================= -->
+  <section class="screen active" id="s-petrol">
+    <div class="topbar">
+      <div class="chip"><svg class="ico"><use href="#i-coin"/></svg><div><div class="lbl">ALTIN</div><div class="val" id="coins">0</div></div></div>
+      <div class="chip"><svg class="ico"><use href="#i-oil"/></svg><div><div class="lbl">PETROL</div><div class="val" id="oilTop">0</div></div></div>
+      <div class="spacer"></div>
+      <div class="iconbtn" data-go="rank" aria-label="Sıralama"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffc94d" stroke="#8a4f0a" stroke-width="1.4"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" fill="none" stroke="#ffc94d" stroke-width="1.6"/><path d="M10 14h4l1 4H9z" fill="#e9a52b"/><rect x="7" y="18" width="10" height="3" rx="1" fill="#ffc94d"/></svg></div>
+      <div class="iconbtn" id="openSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe2b0" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="banner" id="daily">
+      <svg class="gift"><use href="#i-gift"/></svg>
+      <div><div class="bt" id="dailyT">GÜNLÜK ÖDÜL HAZIR!</div><div class="bs" id="dailyS">Dokun ve topla</div><div class="streak" id="streakDots"></div></div>
+      <div class="cd" id="dailyCd">AL</div>
+    </div>
+
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMax meet" id="sceneSvg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop id="sk0" offset="0" stop-color="#070c2e"/><stop id="sk1" offset=".55" stop-color="#1c2b6b"/><stop id="sk2" offset=".85" stop-color="#5a3d78"/><stop id="sk3" offset="1" stop-color="#a0586a"/>
+          </linearGradient>
+          <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff6c0" stop-opacity=".9"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop id="gr0" offset="0" stop-color="#6b4128"/><stop id="gr1" offset="1" stop-color="#2e1a0f"/></linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5c78"/><stop offset="1" stop-color="#26324a"/></linearGradient>
+          <linearGradient id="oilFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a12"/><stop offset="1" stop-color="#0d0905"/></linearGradient>
+          <clipPath id="tankClip"><rect x="306" y="132" width="40" height="76" rx="6"/></clipPath>
+        </defs>
+        <rect width="360" height="260" fill="url(#sky)"/>
+        <g id="stars" fill="#fff"></g>
+        <g id="sun" opacity="0">
+          <circle r="60" fill="url(#sunGlow)"/>
+          <g id="sunRays" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity=".7"></g>
+          <circle r="16" fill="#ffd24a" stroke="#fff3b0" stroke-width="2"/>
+        </g>
+        <g id="moon">
+          <circle r="46" fill="url(#moonGlow)"/>
+          <circle r="17" fill="#fbefcf"/>
+          <circle cx="-6" cy="-5" r="3" fill="#e6d6ae"/><circle cx="5" cy="6" r="2.2" fill="#e6d6ae"/><circle cx="6" cy="-7" r="1.6" fill="#e6d6ae"/>
+        </g>
+        <g class="cloud" opacity=".55"><ellipse class="cl" cx="40" cy="70" rx="30" ry="6" fill="#4e5f98"/><ellipse class="cl" cx="52" cy="65" rx="14" ry="7" fill="#4e5f98"/></g>
+        <g class="cloud" opacity=".4" style="animation-duration:85s;animation-delay:-40s"><ellipse class="cl" cx="40" cy="96" rx="22" ry="5" fill="#6a6fa4"/><ellipse class="cl" cx="46" cy="92" rx="10" ry="5" fill="#6a6fa4"/></g>
+        <!-- dağlar -->
+        <path d="M0 178 L40 140 L75 160 L120 118 L165 158 L200 136 L245 165 L290 128 L330 156 L360 140 L360 200 L0 200Z" fill="#2a2450" id="mtnBack"/>
+        <path d="M0 190 L50 165 L95 182 L140 160 L190 186 L235 168 L280 188 L325 170 L360 182 L360 210 L0 210Z" fill="#3b2843" id="mtnFront"/>
+        <!-- zemin -->
+        <path d="M0 200 Q60 194 120 199 T240 197 T360 200 L360 260 L0 260Z" fill="url(#ground)"/>
+        <path d="M0 222 Q90 216 180 221 T360 220" stroke="#4a2c1a" stroke-width="3" fill="none"/>
+        <path d="M0 240 Q90 234 180 239 T360 238" stroke="#3a2214" stroke-width="3" fill="none"/>
+        <g fill="#2a170d"><ellipse cx="30" cy="230" rx="7" ry="3"/><ellipse cx="150" cy="248" rx="9" ry="3"/><ellipse cx="270" cy="232" rx="6" ry="2.5"/><ellipse cx="340" cy="250" rx="8" ry="3"/></g>
+
+        <!-- sondaj kulesi -->
+        <g id="derrick">
+          <g stroke="#c2493c" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="30" y1="204" x2="52" y2="78"/><line x1="86" y1="204" x2="64" y2="78"/>
+          </g>
+          <g stroke="#9a3830" stroke-width="1.6" fill="none">
+            <line x1="34" y1="180" x2="82" y2="180"/><line x1="38" y1="155" x2="78" y2="155"/><line x1="43" y1="130" x2="73" y2="130"/><line x1="47" y1="105" x2="69" y2="105"/>
+            <line x1="34" y1="180" x2="78" y2="155"/><line x1="82" y1="180" x2="38" y2="155"/>
+            <line x1="38" y1="155" x2="73" y2="130"/><line x1="78" y1="155" x2="43" y2="130"/>
+            <line x1="43" y1="130" x2="69" y2="105"/><line x1="73" y1="130" x2="47" y2="105"/>
+            <line x1="47" y1="105" x2="64" y2="80"/><line x1="69" y1="105" x2="52" y2="80"/>
+          </g>
+          <rect x="48" y="72" width="20" height="7" rx="2" fill="#e05a47" stroke="#7a2018"/>
+          <circle cx="58" cy="67" r="4" fill="#ff5a4a" class="lamp"/>
+          <circle cx="58" cy="67" r="9" fill="#ff5a4a" opacity=".25" class="lamp"/>
+          <rect x="22" y="202" width="72" height="7" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
+        </g>
+
+        <!-- boru hattı -->
+        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#4b5c78" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#1a1a1a" stroke-width="2" fill="none" class="flow" id="flowPath"/>
+
+        <!-- pompa (nodding donkey) -->
+        <g id="pumpjack">
+          <rect x="120" y="203" width="185" height="8" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
+          <!-- dişli kutusu -->
+          <rect x="136" y="178" width="34" height="26" rx="4" fill="url(#steel)" stroke="#11182a" stroke-width="1.5"/>
+          <circle cx="153" cy="186" r="5" fill="#1a2234" stroke="#e9a52b" stroke-width="1.5"/>
+          <!-- krank + karşı ağırlık (döner) -->
+          <g id="crank">
+            <path d="M153 186 L136 196 A22 22 0 0 0 148 207 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.5"/>
+            <line x1="153" y1="186" x2="170" y2="176" stroke="#8a97ad" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- pitman kolu (JS ile çizilir) -->
+          <line id="pitman" x1="0" y1="0" x2="0" y2="0" stroke="#aeb9cc" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- A ayağı -->
+          <g stroke="url(#steel)" stroke-width="5" stroke-linecap="round">
+            <line x1="200" y1="204" x2="222" y2="128"/><line x1="244" y1="204" x2="222" y2="128"/>
+          </g>
+          <line x1="207" y1="178" x2="237" y2="178" stroke="#3a4a66" stroke-width="3"/>
+          <!-- balans kolu (JS ile döner) -->
+          <g id="beam">
+            <rect x="158" y="121" width="130" height="12" rx="4" fill="#2c3a55" stroke="#e9a52b" stroke-width="2"/>
+            <line x1="166" y1="127" x2="280" y2="127" stroke="#e9a52b" stroke-width="1" opacity=".5"/>
+            <!-- at başı -->
+            <path d="M284 112 Q304 116 304 136 Q304 156 290 160 L284 160 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.8"/>
+            <path d="M289 120 Q299 124 299 136 Q299 148 291 152" fill="none" stroke="#ff8a6a" stroke-width="1.4" opacity=".7"/>
+            <rect x="160" y="133" width="8" height="8" rx="2" fill="#8a97ad"/>
+          </g>
+          <circle cx="222" cy="127" r="7" fill="#1a2234" stroke="#e9a52b" stroke-width="2.5"/>
+          <circle cx="222" cy="127" r="2.5" fill="#ffd76a"/>
+          <!-- askı teli ve parlak rot (JS ile hareket) -->
+          <line id="bridle" x1="302" y1="150" x2="293" y2="185" stroke="#cfd6e2" stroke-width="1.6"/>
+          <line id="rod" x1="293" y1="170" x2="293" y2="205" stroke="#e7ecf3" stroke-width="2.6"/>
+          <!-- kuyu başı -->
+          <rect x="286" y="196" width="14" height="9" rx="2" fill="#4b5c78" stroke="#11182a"/>
+          <rect x="283" y="192" width="20" height="5" rx="1.5" fill="#e9a52b" stroke="#7a4a0f"/>
+        </g>
+
+        <!-- tank -->
+        <g id="tank">
+          <rect x="306" y="132" width="40" height="76" rx="6" fill="#33405a" stroke="#e9a52b" stroke-width="2.2"/>
+          <g clip-path="url(#tankClip)">
+            <rect id="tankFill" x="306" y="208" width="40" height="0" fill="url(#oilFill)"/>
+            <rect id="tankSurf" x="306" y="207" width="40" height="2" fill="#6b4f22" opacity=".9"/>
+          </g>
+          <g stroke="#e9a52b" stroke-width="1" opacity=".6"><line x1="341" y1="145" x2="345" y2="145"/><line x1="341" y1="164" x2="345" y2="164"/><line x1="341" y1="183" x2="345" y2="183"/></g>
+          <rect x="304" y="128" width="44" height="6" rx="2" fill="#e9a52b" stroke="#7a4a0f"/>
+          <rect x="311" y="138" width="4" height="64" rx="2" fill="#fff" opacity=".08"/>
+          <text id="tankLabel" x="326" y="172" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" font-family="Rubik,sans-serif">0%</text>
+        </g>
+      </svg>
+      <div class="boost-tag" id="boostTag">⚡ 2X ÜRETİM</div>
+            <div class="stats">
+        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-bolt"/></svg>GÜÇ</div><div class="sv" id="power">0</div></div>
+        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-oil"/></svg>12 SAATTE</div><div class="sv" id="perCycle">0</div></div>
+        <div class="stat"><div class="sl" id="mkLbl">PİYASA</div><div class="sv" id="mkVal">1,00x</div><svg class="spark" viewBox="0 0 34 16"><polyline id="spark" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round" points=""/></svg></div>
+      </div>
+      <div class="energy"><div class="en-top"><span id="enLbl">⚡ DOKUN VE POMPALA</span><b id="enTxt">100/100</b></div><div class="en-bar"><i id="enFill"></i></div></div>
+      <div class="barrel" id="barrel"><svg viewBox="0 0 44 52" width="44" height="52">
+        <ellipse cx="22" cy="49" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
+        <rect x="6" y="6" width="32" height="42" rx="6" fill="#2f6fd4" stroke="#0f2f6a" stroke-width="2"/>
+        <rect x="6" y="14" width="32" height="3" fill="#ffc94d"/><rect x="6" y="37" width="32" height="3" fill="#ffc94d"/>
+        <ellipse cx="22" cy="7" rx="16" ry="3.5" fill="#4a8ae8" stroke="#0f2f6a" stroke-width="2"/>
+        <path d="M22 20s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9z" fill="#111" stroke="#ffc94d" stroke-width="1.2"/>
+      </svg></div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-orange btn-big" id="sellBtn">
+        <span>SAT</span><span class="sub" id="sellSub">0 petrol → 0 altın</span>
+      </button>
+      <button class="btn btn-teal btn-big" data-go="store">
+        <span>YÜKSELT</span><span class="sub">Gücünü artır</span>
+      </button>
+    </div>
+
+    <div class="timer idle" id="timer"><div class="fill" id="timerFill"></div><span id="timerTxt">▶ BAŞLAT · 12:00:00</span></div>
+  </section>
+
+  <!-- ================= GÖREVLER ================= -->
+  <section class="screen" id="s-tasks">
+    <div class="title">GÖREVLER</div>
+    <div class="panel"><h3>GÜNLÜK</h3><div id="tasksDaily"></div></div>
+    <div class="panel"><h3>BAŞARIMLAR</h3><div id="tasksMain"></div></div>
+  </section>
+
+  <!-- ================= SIRALAMA ================= -->
+  <section class="screen" id="s-rank">
+    <div class="title">SIRALAMA</div>
+    <div class="seg" id="rankSeg"><button class="on" data-r="week">BU HAFTA</button><button data-r="all">TÜM ZAMANLAR</button></div>
+    <div class="podium" id="podium"></div>
+    <div class="panel" style="padding:6px"><div id="lbList"></div>
+      <div class="lb-row me-row"><span class="rk" id="myRank">–</span><span class="nm" id="myName">Sen</span><span class="sc" id="myScore">0</span></div>
+    </div>
+    <div class="note">Bu liste şimdilik örnek oyunculardan oluşuyor. Sunucu bağlanınca gerçek oyuncular görünecek.</div>
+  </section>
+
+  <!-- ================= ARKADAŞLAR ================= -->
+  <section class="screen" id="s-friends">
+    <div class="title">ARKADAŞLAR</div>
+    <div class="panel">
+      <div class="bigreward">
+        <svg width="54" height="54"><use href="#i-gift"/></svg>
+        <div><div class="n">+5.000 <span style="font-size:15px">altın</span></div><div class="muted">Davet ettiğin her arkadaş için. Arkadaşın da +2.500 altınla başlar.</div></div>
+      </div>
+      <div class="reflink"><span id="refLink">…</span>
+        <button class="btn btn-teal btn-sm" id="copyRef" style="height:30px;padding:0 10px">KOPYALA</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn btn-orange btn-big" id="shareRef" style="height:50px">ARKADAŞINI DAVET ET</button></div>
+    </div>
+    <div class="panel">
+      <h3>DAVET ÖDÜLLERİ</h3>
+      <div id="refTiers"></div>
+    </div>
+    <div class="panel">
+      <h3>ARKADAŞLARIN <span class="badge" id="friendCount">0</span></h3>
+      <div class="empty">Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!</div>
+    </div>
+  </section>
+
+  <!-- ================= MAĞAZA ================= -->
+  <section class="screen" id="s-store">
+    <div class="title">MAĞAZA</div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-coin"/></svg> GELİŞTİRMELER</h3><div id="upgrades"></div></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> ALTIN PAKETLERİ</h3><div id="packs"></div></div>
+    <div class="panel">
+      <h3><svg width="14" height="14"><use href="#i-star"/></svg> HIZLANDIRICI</h3>
+      <div class="list-item">
+        <div class="li-ico" style="background:linear-gradient(180deg,#a855f7,#6d28d9);border-color:#c4a1ff"><svg><use href="#i-bolt"/></svg></div>
+        <div class="li-main"><div class="li-t">2X Üretim · 24 saat</div><div class="li-s" id="boostInfo">Pompan iki kat hızlı çalışır</div></div>
+        <button class="btn btn-purple btn-sm" id="buyBoost"><svg class="ico"><use href="#i-star"/></svg>50</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>POMPA GÖRÜNÜMÜ</h3>
+      <div class="skins" id="skins"></div>
+    </div>
+    <div class="note">⭐ Telegram Stars ödemeleri bot sunucusu bağlandığında çalışır.</div>
+  </section>
+
+  <!-- ================= ALT MENÜ ================= -->
+  <nav class="nav" id="nav">
+    <button data-go="tasks"><span class="dot" id="taskDot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l2 2 4-4M9 16h6"/></svg><b>GÖREVLER</b></button>
+    <button data-go="rank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="12" width="5" height="9" rx="1"/><rect x="9.5" y="6" width="5" height="15" rx="1"/><rect x="16" y="9" width="5" height="12" rx="1"/></svg><b>SIRALAMA</b></button>
+    <button data-go="petrol" class="center on">
+      <svg viewBox="0 0 32 32"><use href="#i-oil"/></svg><b>PETROL</b></button>
+    <button data-go="friends">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.7 0 4.5 1.9 4.5 4.6"/></svg><b>ARKADAŞLAR</b></button>
+    <button data-go="store">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9 5 4h14l2 5"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><b>MAĞAZA</b></button>
+  </nav>
+</div>
+
+<!-- AYARLAR -->
+<div class="sheet-bg" id="settings">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="title" style="font-size:20px;margin-top:0">AYARLAR</div>
+    <div class="set-row">Ses efektleri <button class="toggle" data-set="sound"></button></div>
+    <div class="set-row">Titreşim <button class="toggle" data-set="haptic"></button></div>
+    <div class="set-row">Saat dilimi <span class="muted" id="setTz">–</span></div>
+    <div class="set-row" style="border:none">Oyuncu <span class="muted" id="setUser">Misafir</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn btn-orange btn-big" id="resetBtn" style="height:46px;font-size:14px;background:linear-gradient(180deg,#e86a6a,#c23a3a);border-color:#ff9a9a;box-shadow:0 4px 0 #5a1414">İLERLEMEYİ SIFIRLA</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   AYARLAR — oyunun ekonomisini buradan değiştirebilirsin
+   ========================================================= */
+const CONFIG = {
+  BOT_USERNAME: "PetrolKraliTR_bot",   // BotFather'da açtığın botun kullanıcı adı
+  CYCLE_SECONDS: 12 * 60 * 60,      // bir üretim döngüsü: 12 saat
+  START_POWER: 1000,                // başlangıç gücü
+  OIL_PER_POWER_PER_HOUR: 0.03,     // 1000 güç = saatte 30 petrol
+  OIL_TO_COIN: 1,                   // 1 petrol = 1 altın
+  DAILY_REWARD: 150,
+  STORAGE_KEY: "petrol_save_v1",
+  ENERGY_MAX: 100,                  // dokunma enerjisi
+  ENERGY_REGEN_SEC: 4,              // 4 saniyede 1 enerji dolar
+  CRIT_CHANCE: 0.04,                // dokunuşta %4 ihtimalle 10 kat "fışkırma"
+  MARKET_SLOT_MIN: 5,               // petrol fiyatı 5 dakikada bir değişir
+  // Bot sunucusu Stars faturası ürettiğinde bağlantıları buraya gelir (createInvoiceLink)
+  INVOICE_LINKS: { boost:"", gold:"", pack_s:"", pack_m:"", pack_l:"" },
+};
+
+/* Geliştirmeler: altınla alınır, güç verir. Fiyat her seviyede katlanır. */
+const UPGRADES = [
+  { id:"motor",   name:"Pompa Motoru",   desc:"+250 güç",    power:250,   base:60,    mult:1.45, icon:"motor" },
+  { id:"drill",   name:"Derin Sondaj",   desc:"+1.200 güç",  power:1200,  base:400,   mult:1.55, icon:"drill" },
+  { id:"refine",  name:"Mini Rafineri",  desc:"+6.000 güç",  power:6000,  base:2500,  mult:1.65, icon:"refine" },
+  { id:"field",   name:"Petrol Sahası", desc:"+30.000 güç", power:30000, base:15000, mult:1.75, icon:"field" },
+];
+const SKINS = [
+  { id:"classic", name:"Klasik", main:"#c23a3a", base:"#e9a52b", price:0 },
+  { id:"ocean",   name:"Okyanus", main:"#2a7fd4", base:"#7fd0ff", price:0, unlockLevel:5 },
+  { id:"gold",    name:"Altın",   main:"#ffc94d", base:"#fff1b0", stars:100 },
+];
+
+/* 7 günlük seri: her gün bir öncekinden fazla. Bir gün kaçırılırsa 1. güne döner. */
+const STREAK = [150, 250, 400, 600, 900, 1300, 2000];
+/* Telegram Stars ile satılan altın paketleri (tek yönlü: Stars → altın) */
+const PACKS = [
+  { id:"pack_s", name:"Kese",   gold:3000,  stars:25 },
+  { id:"pack_m", name:"Sandık", gold:15000, stars:100, badge:"POPÜLER" },
+  { id:"pack_l", name:"Kasa",   gold:45000, stars:250, badge:"EN İYİ" },
+];
+
+/* ---------------- Telegram ---------------- */
+const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined ? window.Telegram.WebApp : null;
+const inTelegram = !!(tg && tg.initData);
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor("#2a170e"); tg.setBackgroundColor && tg.setBackgroundColor("#2a170e"); } catch(e){} }
+const tgUser = inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+const userId = tgUser ? tgUser.id : "demo";
+const userName = tgUser ? (tgUser.first_name || tgUser.username || "Oyuncu") : "Sen";
+
+/* ---------------- Kayıt ---------------- */
+const fresh = () => ({
+  coins: 0, oil: 0, power: CONFIG.START_POWER,
+  startTime: null, lastTick: null,
+  lvl: {}, totalOil: 0, totalSold: 0, weekScore: 0, weekId: weekKey(),
+  lastDaily: 0, boostUntil: 0, skin: "classic", ownedSkins: ["classic"],
+  claimed: {}, cycles: 0,
+  energy: 100, energyAt: 0, streak: 0, taps: 0, barrels: 0, bestPrice: 0,
+  settings: { sound: true, haptic: true },
+});
+function weekKey(){ const d=new Date(); const j=new Date(d.getFullYear(),0,1); return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7); }
+let S;
+function load(){
+  try { const raw = localStorage.getItem(CONFIG.STORAGE_KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); }
+  catch(e){ S = fresh(); }
+  if (S.weekId !== weekKey()) { S.weekId = weekKey(); S.weekScore = 0; }
+}
+function save(){ try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------------- Yardımcılar ---------------- */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.floor(n).toLocaleString("tr-TR");
+const fmt1 = n => n < 100 ? n.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1}) : fmt(n);
+const pad = n => String(n).padStart(2,"0");
+const hms = s => { s=Math.max(0,Math.ceil(s)); return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60); };
+const boosted = () => Date.now() < S.boostUntil;
+const ratePerSec = () => S.power * CONFIG.OIL_PER_POWER_PER_HOUR / 3600 * (boosted() ? 2 : 1);
+const capacity = () => S.power * CONFIG.OIL_PER_POWER_PER_HOUR * (CONFIG.CYCLE_SECONDS/3600) * (boosted()?2:1);
+const lvlOf = id => S.lvl[id] || 0;
+const costOf = u => Math.round(u.base * Math.pow(u.mult, lvlOf(u.id)));
+const totalLevels = () => UPGRADES.reduce((a,u)=>a+lvlOf(u.id),0);
+const energyNow = () => Math.min(CONFIG.ENERGY_MAX, S.energy + (Date.now()-S.energyAt)/1000/CONFIG.ENERGY_REGEN_SEC);
+const tapValue = () => Math.max(1, Math.round(S.power/1000)) * (boosted()?2:1);
+const slotNow = () => Math.floor(Date.now()/(CONFIG.MARKET_SLOT_MIN*60e3));
+/* Herkes için aynı fiyat: zamana bağlı, 0,60x – 1,60x arası dalgalanır */
+function marketMult(slot){
+  const n = Math.abs((Math.sin(slot*12.9898)*43758.5453)%1);
+  const m = 1 + 0.28*Math.sin(slot*0.7) + 0.16*Math.sin(slot*1.9+2) + 0.18*(n-0.5);
+  return Math.round(Math.min(1.6, Math.max(0.6, m))*100)/100;
+}
+const nextStreakDay = () => (!S.streak || Date.now()-S.lastDaily > 2*864e5) ? 1 : S.streak%7+1;
+
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2200); }
+function haptic(type="light"){ if(!S.settings.haptic) return; try{ if(tg&&tg.HapticFeedback){ type==="success"?tg.HapticFeedback.notificationOccurred("success"):tg.HapticFeedback.impactOccurred(type);} else if(navigator.vibrate) navigator.vibrate(type==="success"?[15,40,15]:10);}catch(e){} }
+let actx;
+function sfx(kind){
+  if(!S.settings.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = kind==="coin"?[880,1320]:kind==="up"?[523,659,784]:kind==="tap"?[240+Math.random()*80]:[440];
+    notes.forEach((f,i)=>{ const o=actx.createOscillator(), g=actx.createGain(); o.type="triangle"; o.frequency.value=f;
+      const t=actx.currentTime+i*0.07; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+0.18); });
+  }catch(e){}
+}
+function floatText(el, text){
+  const r = el.getBoundingClientRect(); const f=document.createElement("div");
+  f.className="floater"; f.textContent=text; f.style.left=(r.left+r.width/2)+"px"; f.style.top=(r.top-6)+"px";
+  document.body.appendChild(f); setTimeout(()=>f.remove(),1100);
+}
+
+/* ---------------- Üretim ---------------- */
+function produce(){
+  if (S.startTime == null) return;
+  const now = Date.now();
+  const end = Math.min(now, S.startTime + CONFIG.CYCLE_SECONDS*1000);
+  const from = S.lastTick ?? S.startTime;
+  if (end > from) {
+    const add = (end - from)/1000 * ratePerSec();
+    const cap = capacity();
+    if (S.oil < cap) S.oil = Math.min(S.oil + add, cap);   // tank dolunca üretim durur
+    S.lastTick = end;
+  }
+}
+const running = () => S.startTime != null && Date.now() < S.startTime + CONFIG.CYCLE_SECONDS*1000;
+const finished = () => S.startTime != null && !running();
+
+function startCycle(){
+  if (running()) return;
+  if (S.oil >= capacity()*0.999) { toast("Tank dolu! Önce petrolünü sat."); haptic("light"); return; }
+  S.startTime = Date.now(); S.lastTick = S.startTime; S.cycles++;
+  haptic("medium"); sfx("up"); toast("Pompa çalışıyor! 12 saat boyunca petrol çıkaracak.");
+  save(); render();
+}
+function sell(silent){
+  produce();
+  const amt = Math.floor(S.oil);
+  if (amt <= 0) { if(!silent) toast("Satacak petrol yok. Biraz bekle!"); return; }
+  const price = marketMult(slotNow());
+  const gain = Math.round(amt * CONFIG.OIL_TO_COIN * price);
+  S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += gain;
+  S.bestPrice = Math.max(S.bestPrice||0, price);
+  if(!silent){ floatText($("sellBtn"), "+"+fmt(gain)); haptic("success"); sfx("coin"); }
+  save(); render();
+}
+function buyUpgrade(u){
+  const c = costOf(u);
+  if (S.coins < c) { toast("Yeterli altının yok."); haptic("light"); return; }
+  produce();                 // eski hızla biriken petrolü önce hesapla
+  S.coins -= c; S.lvl[u.id] = lvlOf(u.id)+1; S.power += u.power;
+  haptic("success"); sfx("up"); toast(u.name+" seviye "+S.lvl[u.id]+"! +"+fmt(u.power)+" güç");
+  save(); render();
+}
+
+/* ---------------- Telegram Stars ---------------- */
+// Gerçek ödeme için: botun sunucusu createInvoiceLink ile bir fatura bağlantısı üretir,
+// burada tg.openInvoice(link) ile açılır. Sunucu yokken sadece bilgi gösteriyoruz.
+function buyWithStars(item, onPaid){
+  const link = (CONFIG.INVOICE_LINKS||{})[item.id];
+  if (inTelegram && link) {
+    tg.openInvoice(link, status => { if (status === "paid") onPaid(); });
+  } else {
+    toast("⭐ Stars ödemesi için bot sunucusu gerekiyor (sonraki adım).");
+  }
+}
+
+/* ---------------- Görevler ---------------- */
+function tasks(){
+  return {
+    daily: [
+      { id:"daily", t:"Günlük seri", s:"7 gün üst üste gel, ödül büyüsün", reward: Date.now()-S.lastDaily >= 864e5 ? STREAK[nextStreakDay()-1] : STREAK[S.streak%7], type:"coin",
+        ready: Date.now()-S.lastDaily >= 864e5, done: Date.now()-S.lastDaily < 864e5, action: claimDaily },
+    ],
+    main: [
+      { id:"first", t:"İlk üretim", s:"Pompayı bir kez çalıştır", reward:100, prog:Math.min(S.cycles,1), goal:1 },
+      { id:"tap100", t:"Pompacı", s:"Pompaya 100 kez dokun", reward:200, prog:S.taps, goal:100 },
+      { id:"barrel3", t:"Fıçı Avcısı", s:"Düşen 3 fıçıyı yakala", reward:600, prog:S.barrels, goal:3 },
+      { id:"trader", t:"Fırsatçı", s:"Piyasa 1,30x üstündeyken sat", reward:1000, prog:S.bestPrice>=1.3?1:0, goal:1 },
+      { id:"tap1000", t:"Demir Bilek", s:"Pompaya 1.000 kez dokun", reward:3000, prog:S.taps, goal:1000 },
+      { id:"sell500", t:"Tüccar", s:"Toplam 500 petrol sat", reward:300, prog:S.totalSold, goal:500 },
+      { id:"lvl5", t:"Mühendis", s:"5 geliştirme satın al", reward:800, prog:totalLevels(), goal:5 },
+      { id:"channel", t:"Kanala katıl", s:"Duyuru kanalımızı takip et", reward:500, link:"https://t.me/telegram" },
+      { id:"sell5k", t:"Petrol Baronu", s:"Toplam 5.000 petrol sat", reward:2500, prog:S.totalSold, goal:5000 },
+      { id:"power10k", t:"Güç Merkezi", s:"10.000 güce ulaş", reward:4000, prog:S.power, goal:10000 },
+    ]
+  };
+}
+function claimDaily(){
+  if (Date.now()-S.lastDaily < 864e5) return;
+  const day = nextStreakDay(), rw = STREAK[day-1];
+  S.streak = day; S.lastDaily = Date.now(); S.coins += rw;
+  floatText($("daily"), "+"+fmt(rw)); toast("Gün "+day+"/7 ödülü: +"+fmt(rw)+" altın"); haptic("success"); sfx("coin"); save(); render();
+}
+function claimTask(t){
+  if (S.claimed[t.id]) return;
+  if (t.link && !S.claimed["_open_"+t.id]) {
+    S.claimed["_open_"+t.id] = true; save();
+    if (inTelegram) tg.openTelegramLink(t.link); else window.open(t.link,"_blank");
+    setTimeout(render, 400); return;
+  }
+  S.claimed[t.id] = true; S.coins += t.reward;
+  haptic("success"); sfx("coin"); toast("+"+fmt(t.reward)+" altın kazandın!"); save(); render();
+}
+function taskHTML(t){
+  const isLink = !!t.link;
+  const complete = isLink ? !!S.claimed["_open_"+t.id] : (t.goal ? t.prog >= t.goal : t.ready);
+  const claimed = t.id==="daily" ? t.done : !!S.claimed[t.id];
+  let right;
+  if (claimed) right = `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${t.id==="daily"?hms((864e5-(Date.now()-S.lastDaily))/1000):"ALINDI"}</span>`;
+  else if (complete) right = `<button class="btn btn-green btn-sm" data-task="${t.id}">AL</button>`;
+  else if (isLink) right = `<button class="btn btn-teal btn-sm" data-task="${t.id}">GİT</button>`;
+  else right = `<span class="badge">${fmt(Math.min(t.prog,t.goal))}/${fmt(t.goal)}</span>`;
+  const bar = t.goal && !claimed ? `<div class="bar"><i style="width:${Math.min(100,t.prog/t.goal*100)}%"></i></div>` : "";
+  return `<div class="list-item">
+    <div class="li-ico"><svg><use href="#i-${t.id==="daily"?"gift":"coin"}"/></svg></div>
+    <div class="li-main"><div class="li-t">${t.t}</div><div class="li-s">${t.s} · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(t.reward)}</span></div>${bar}</div>
+    ${right}</div>`;
+}
+function renderTasks(){
+  const T = tasks();
+  $("tasksDaily").innerHTML = T.daily.map(taskHTML).join("");
+  $("tasksMain").innerHTML = T.main.map(taskHTML).join("");
+  const all = [...T.daily, ...T.main];
+  document.querySelectorAll("[data-task]").forEach(b => b.onclick = () => {
+    const t = all.find(x=>x.id===b.dataset.task); if (t.action) t.action(); else claimTask(t);
+  });
+}
+function hasClaimable(){
+  const T = tasks();
+  return T.daily.some(t=>t.ready) || T.main.some(t => !S.claimed[t.id] && (t.link ? S.claimed["_open_"+t.id] : t.prog>=t.goal));
+}
+
+/* ---------------- Mağaza ---------------- */
+const upIcons = {
+  motor:`<svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="10" rx="2" fill="#4b5c78" stroke="#ffc94d" stroke-width="1.4"/><circle cx="9.5" cy="13" r="3" fill="#ffc94d"/><path d="M16 11h3l2-2v8l-2-2h-3" fill="#8a97ad"/></svg>`,
+  drill:`<svg viewBox="0 0 24 24"><path d="M8 2h8l-2 6h-4z" fill="#c2493c"/><path d="M10 8h4l-1 11-1 3-1-3z" fill="#cfd6e2" stroke="#8a97ad"/><path d="M10 11l4 1M10 14l4 1M10.5 17l3 1" stroke="#4b5c78"/></svg>`,
+  refine:`<svg viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="12" rx="1.5" fill="#4b5c78" stroke="#ffc94d"/><rect x="12" y="5" width="5" height="16" rx="1.5" fill="#33405a" stroke="#ffc94d"/><path d="M14.5 5V2" stroke="#8a97ad" stroke-width="2"/><circle cx="14.5" cy="1.8" r="1.4" fill="#ff8a4a"/><rect x="18" y="13" width="3" height="8" fill="#8a97ad"/></svg>`,
+  field:`<svg viewBox="0 0 24 24"><path d="M2 20h20" stroke="#ffc94d" stroke-width="2"/><path d="M5 20 8 6l3 14M6 14h4" stroke="#c2493c" stroke-width="1.6" fill="none"/><path d="M13 12h8l-1 3h-6z" fill="#c23a3a"/><path d="M16 15v5" stroke="#cfd6e2" stroke-width="1.6"/></svg>`,
+};
+function coinStack(n){
+  const L = { 1:[[3,3,18]], 2:[[0,6,16],[8,1,16]], 3:[[0,9,14],[10,9,14],[5,0,14]] }[n];
+  return `<svg viewBox="0 0 24 24">${L.map(([x,y,w])=>`<use href="#i-coin" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join("")}</svg>`;
+}
+function renderPacks(){
+  $("packs").innerHTML = PACKS.map((k,i) => `<div class="list-item">
+    <div class="li-ico">${coinStack(i+1)}</div>
+    <div class="li-main"><div class="li-t">${fmt(k.gold)} altın${k.badge?`<span class="pack-badge">${k.badge}</span>`:""}</div><div class="li-s">${k.name} · ⭐ başına ${fmt(k.gold/k.stars)} altın</div></div>
+    <button class="btn btn-purple btn-sm" data-pack="${k.id}"><svg class="ico"><use href="#i-star"/></svg>${k.stars}</button></div>`).join("");
+  document.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => {
+    const k = PACKS.find(p=>p.id===b.dataset.pack);
+    buyWithStars(k, () => { S.coins += k.gold; save(); render(); toast("+"+fmt(k.gold)+" altın eklendi!"); });
+  });
+}
+function renderStore(){
+  renderPacks();
+  $("upgrades").innerHTML = UPGRADES.map(u => {
+    const c = costOf(u), ok = S.coins >= c;
+    return `<div class="list-item upg">
+      <div class="li-ico">${upIcons[u.icon]}</div>
+      <div class="li-main"><div class="li-t">${u.name}<span class="lvl">SV ${lvlOf(u.id)}</span></div><div class="li-s"><svg width="11" height="11" style="vertical-align:-1px"><use href="#i-bolt"/></svg> ${u.desc}</div></div>
+      <button class="btn btn-orange btn-sm" data-up="${u.id}" ${ok?"":"disabled"}><svg class="ico"><use href="#i-coin"/></svg>${fmt(c)}</button>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => buyUpgrade(UPGRADES.find(u=>u.id===b.dataset.up)));
+
+  $("boostInfo").textContent = boosted() ? "Aktif · kalan "+hms((S.boostUntil-Date.now())/1000) : "Pompan iki kat hızlı çalışır";
+
+  $("skins").innerHTML = SKINS.map(k => {
+    const owned = S.ownedSkins.includes(k.id) || (k.unlockLevel && totalLevels() >= k.unlockLevel);
+    const price = owned ? (S.skin===k.id?"Seçili":"Seç") : k.stars ? `<svg width="11" height="11"><use href="#i-star"/></svg>${k.stars}` : `🔒 ${k.unlockLevel} geliştirme`;
+    return `<div class="skin ${S.skin===k.id?"on":""}" data-skin="${k.id}">
+      <div class="sw" style="background:linear-gradient(135deg,${k.main},${k.base})"></div>
+      <div class="sn">${k.name}</div><div class="sp">${price}</div></div>`;
+  }).join("");
+  document.querySelectorAll("[data-skin]").forEach(el => el.onclick = () => {
+    const k = SKINS.find(x=>x.id===el.dataset.skin);
+    const owned = S.ownedSkins.includes(k.id) || (k.unlockLevel && totalLevels() >= k.unlockLevel);
+    if (owned) { S.skin = k.id; haptic(); save(); render(); }
+    else if (k.stars) buyWithStars(k, () => { S.ownedSkins.push(k.id); S.skin=k.id; save(); render(); });
+    else toast(k.unlockLevel+" geliştirme satın alınca açılır.");
+  });
+}
+function applySkin(){
+  const k = SKINS.find(x=>x.id===S.skin) || SKINS[0];
+  document.querySelectorAll(".skin-main").forEach(e=>e.setAttribute("fill",k.main));
+  document.querySelectorAll(".skin-base").forEach(e=>e.setAttribute("fill",k.base));
+}
+
+/* ---------------- Sıralama (örnek veri) ---------------- */
+const DEMO_PLAYERS = [
+  ["Kaptan Derrick",48210],["Ayşe K.",39875],["Mert_Oil",31540],["Zeynep",24300],["Burak",18760],
+  ["Elif",14220],["Can D.",9980],["Deniz",7450],["Hakan",5120],["Selin",3380],["Oğuz",1960],["Ece",820]
+];
+let rankMode = "week";
+function renderRank(){
+  const my = rankMode==="week" ? S.weekScore : S.totalSold*CONFIG.OIL_TO_COIN;
+  const scale = rankMode==="week" ? 1 : 6.5;
+  const list = DEMO_PLAYERS.map(([n,s])=>({n,s:Math.round(s*scale)}));
+  list.push({n:userName, s:my, me:true});
+  list.sort((a,b)=>b.s-a.s);
+  const cols = [["#c0c7d4","#7d8696"],["#ffc94d","#c98a0c"],["#d98a4a","#8a4f1f"]];
+  const order = [1,0,2];
+  $("podium").innerHTML = order.map(i => { const p=list[i]; const h=[78,58,46][i];
+    return `<div class="pod"><div class="av" style="border-color:${cols[i===0?1:i===1?0:2][0]};background:linear-gradient(180deg,#5a3720,#3a2214)">${p.n[0].toUpperCase()}</div>
+      <div class="nm">${p.me?"Sen":p.n}</div><div class="sc">${fmt(p.s)}</div>
+      <div class="stand" style="height:${h}px;background:linear-gradient(180deg,${cols[i===0?1:i===1?0:2][0]},${cols[i===0?1:i===1?0:2][1]})">${i+1}</div></div>`;
+  }).join("");
+  $("lbList").innerHTML = list.slice(3,10).map((p,i)=>`<div class="lb-row"><span class="rk">${i+4}</span><span class="nm">${p.me?"<b style='color:var(--gold)'>Sen</b>":p.n}</span><span class="sc">${fmt(p.s)}</span></div>`).join("");
+  const r = list.findIndex(p=>p.me)+1;
+  $("myRank").textContent = r; $("myName").textContent = tgUser ? userName+" (sen)" : "Sen"; $("myScore").textContent = fmt(my);
+}
+$("rankSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; rankMode=b.dataset.r; document.querySelectorAll("#rankSeg button").forEach(x=>x.classList.toggle("on",x===b)); renderRank(); };
+
+/* ---------------- Arkadaşlar ---------------- */
+const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;
+$("refLink").textContent = refLink;
+$("copyRef").onclick = async () => { try{ await navigator.clipboard.writeText(refLink); toast("Bağlantı kopyalandı!"); }catch(e){ toast(refLink); } haptic(); };
+$("shareRef").onclick = () => {
+  const text = "Benimle petrol çıkar! 🛢 Başlangıçta +2.500 altın hediye.";
+  const url = "https://t.me/share/url?url="+encodeURIComponent(refLink)+"&text="+encodeURIComponent(text);
+  if (inTelegram) tg.openTelegramLink(url); else window.open(url,"_blank");
+};
+$("refTiers").innerHTML = [[1,"İlk arkadaşın",3000],[3,"3 arkadaş",10000],[10,"10 arkadaş",50000]].map(([n,t,r])=>
+  `<div class="list-item"><div class="li-ico"><svg><use href="#i-gift"/></svg></div><div class="li-main"><div class="li-t">${t}</div><div class="li-s">Ekstra ödül · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(r)}</span></div><div class="bar"><i style="width:0%"></i></div></div><span class="badge">0/${n}</span></div>`).join("");
+
+/* ---------------- Ekran çizimi ---------------- */
+function renderPetrol(){
+  produce();
+  $("coins").textContent = fmt(S.coins);
+  $("oilTop").textContent = fmt(S.oil);
+  $("power").textContent = fmt(S.power);
+  $("perCycle").textContent = fmt(capacity());
+  const amt = Math.floor(S.oil);
+  const sl = slotNow(), m = marketMult(sl), prev = marketMult(sl-1);
+  $("sellSub").textContent = fmt(amt)+" petrol → "+fmt(Math.round(amt*CONFIG.OIL_TO_COIN*m))+" altın";
+  $("sellBtn").disabled = amt <= 0;
+
+  // tank seviyesi
+  const pct = Math.min(1, S.oil / capacity());
+  const h = 76*pct; $("tankFill").setAttribute("y", 208-h); $("tankFill").setAttribute("height", h);
+  $("tankSurf").setAttribute("y", 207-h); $("tankLabel").textContent = Math.round(pct*100)+"%";
+
+  // sayaç
+  const tm = $("timer"); tm.classList.remove("idle","full");
+  if (running()) {
+    const left = (S.startTime + CONFIG.CYCLE_SECONDS*1000 - Date.now())/1000;
+    $("timerFill").style.width = (100 - left/CONFIG.CYCLE_SECONDS*100)+"%";
+    $("timerTxt").textContent = hms(left);
+  } else if (finished()) {
+    tm.classList.add("full"); $("timerTxt").textContent = "✓ DÖNGÜ BİTTİ · YENİDEN BAŞLAT";
+  } else {
+    tm.classList.add("idle"); $("timerTxt").textContent = "▶ BAŞLAT · " + hms(CONFIG.CYCLE_SECONDS);
+  }
+  $("scene").classList.toggle("paused", !running());
+  $("boostTag").classList.toggle("on", boosted());
+
+  // günlük bant
+  const left = 864e5-(Date.now()-S.lastDaily);
+  const d = $("daily");
+  let filled;
+  if (left <= 0) { const nd = nextStreakDay(); filled = nd-1; d.classList.remove("done");
+    $("dailyT").textContent="GÜN "+nd+"/7 ÖDÜLÜ HAZIR!"; $("dailyS").textContent="Dokun: +"+fmt(STREAK[nd-1])+" altın"; $("dailyCd").textContent="AL"; }
+  else { filled = Math.max(1,S.streak); d.classList.add("done");
+    $("dailyT").textContent="GÜN "+filled+"/7 ALINDI"; $("dailyS").textContent="Yarın: +"+fmt(STREAK[S.streak%7])+" altın"; $("dailyCd").textContent=hms(left/1000); }
+  $("streakDots").innerHTML = Array.from({length:7},(_,i)=>`<i class="${i<filled?"on":""}"></i>`).join("");
+
+  // piyasa fiyatı
+  const mv = $("mkVal");
+  mv.textContent = m.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+"x "+(m>prev?"▲":m<prev?"▼":"•");
+  mv.className = "sv "+(m>prev?"up":m<prev?"down":"");
+  const nextIn = ((sl+1)*CONFIG.MARKET_SLOT_MIN*60e3 - Date.now())/1000;
+  $("mkLbl").textContent = "PİYASA · "+pad(Math.floor(nextIn/60))+":"+pad(Math.floor(nextIn%60));
+  const pts = []; for (let k=0;k<12;k++){ const v = marketMult(sl-11+k); pts.push((k*3).toFixed(1)+","+(15-(v-0.6)*14).toFixed(1)); }
+  $("spark").setAttribute("points", pts.join(" ")); $("spark").setAttribute("stroke", m>=prev?"#5ee391":"#ff7a7a");
+
+  // enerji
+  const en = energyNow();
+  $("enTxt").textContent = Math.floor(en)+"/"+CONFIG.ENERGY_MAX;
+  $("enFill").style.width = (en/CONFIG.ENERGY_MAX*100)+"%";
+  $("enLbl").textContent = "⚡ DOKUN VE POMPALA · +"+fmt(tapValue())+" / dokunuş";
+}
+let current = "petrol";
+function render(){
+  renderPetrol();
+  if (current==="tasks") renderTasks();
+  if (current==="store") renderStore();
+  if (current==="rank") renderRank();
+  $("taskDot").classList.toggle("on", hasClaimable());
+  applySkin();
+}
+function go(name){
+  current = name;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active", s.id==="s-"+name));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===name));
+  haptic(); render();
+}
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+$("sellBtn").onclick = () => sell(false);
+$("timer").onclick = () => running() ? toast("Pompa zaten çalışıyor.") : startCycle();
+$("daily").onclick = claimDaily;
+$("buyBoost").onclick = () => buyWithStars({id:"boost"}, () => { S.boostUntil = Math.max(Date.now(),S.boostUntil)+864e5; save(); render(); });
+
+/* ayarlar */
+$("openSettings").onclick = () => { $("settings").classList.add("on"); syncToggles(); };
+$("settings").onclick = e => { if (e.target.id==="settings") $("settings").classList.remove("on"); };
+function syncToggles(){ document.querySelectorAll("[data-set]").forEach(t=>t.classList.toggle("on", !!S.settings[t.dataset.set])); $("setUser").textContent = tgUser ? userName+" · "+userId : "Misafir (tarayıcı)"; }
+document.querySelectorAll("[data-set]").forEach(t => t.onclick = () => { S.settings[t.dataset.set] = !S.settings[t.dataset.set]; save(); syncToggles(); haptic(); });
+$("resetBtn").onclick = () => {
+  const doReset = ok => { if(!ok) return; S = fresh(); save(); $("settings").classList.remove("on"); render(); toast("İlerleme sıfırlandı."); };
+  if (inTelegram && tg.showConfirm) tg.showConfirm("Tüm ilerlemen silinecek. Emin misin?", doReset); else doReset(window.confirm("Tüm ilerlemen silinecek. Emin misin?"));
+};
+
+/* ---------------- Yıldızlar ---------------- */
+(function(){ const g=$("stars"); let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<38;i++){ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",(rnd()*360).toFixed(1)); c.setAttribute("cy",(rnd()*120).toFixed(1)); c.setAttribute("r",(rnd()*1.1+.4).toFixed(2));
+    if(rnd()>.4){ c.setAttribute("class","twinkle"); c.style.animationDelay=(-rnd()*3).toFixed(2)+"s"; }
+    g.appendChild(c);} })();
+
+/* ---------------- Pompa animasyonu (gerçek bağlantı geometrisi) ---------------- */
+const P = { pivot:[222,127], crankC:[153,186], crankR:17, beamBack:[164,137], head:[302,140] };
+let theta = 0, speed = 0, lastT = performance.now(), tapKick = 0;
+function rot([x,y],[cx,cy],a){ const c=Math.cos(a), s=Math.sin(a); return [cx+(x-cx)*c-(y-cy)*s, cy+(x-cx)*s+(y-cy)*c]; }
+function anim(t){
+  const dt = Math.min(0.05,(t-lastT)/1000); lastT = t;
+  tapKick = Math.max(0, tapKick - dt*1.6);
+  const target = (running() ? (boosted()?4.2:2.8) : 0) + tapKick*2;   // dokununca pompa hızlanır
+  speed += (target - speed) * Math.min(1, dt*4);
+  theta += speed * dt;
+  const tilt = Math.sin(theta) * 0.17;              // balans kolunun açısı
+  const deg = tilt*180/Math.PI;
+  $("beam").setAttribute("transform", `rotate(${deg} ${P.pivot[0]} ${P.pivot[1]})`);
+  $("crank").setAttribute("transform", `rotate(${theta*180/Math.PI} ${P.crankC[0]} ${P.crankC[1]})`);
+  // pitman: krank pimi → balansın arka ucu
+  const pin = rot([P.crankC[0]+P.crankR*Math.cos(-0.53), P.crankC[1]+P.crankR*Math.sin(-0.53)], P.crankC, theta);
+  const back = rot(P.beamBack, P.pivot, tilt);
+  const pm=$("pitman"); pm.setAttribute("x1",pin[0]); pm.setAttribute("y1",pin[1]); pm.setAttribute("x2",back[0]); pm.setAttribute("y2",back[1]);
+  // at başından sarkan tel + rot
+  const tip = rot(P.head, P.pivot, tilt);
+  const rodTop = tip[1] + 34;
+  const br=$("bridle"); br.setAttribute("x1",tip[0]); br.setAttribute("y1",tip[1]); br.setAttribute("x2",293); br.setAttribute("y2",rodTop);
+  const rd=$("rod"); rd.setAttribute("y1",rodTop); rd.setAttribute("y2",Math.max(rodTop+4,196));
+  requestAnimationFrame(anim);
+}
+
+/* ---------------- Gündüz / Gece ----------------
+   Telefonun yerel saati, kullanıcının saat dilimine göre zaten ayarlıdır.
+   Test için adresin sonuna ?saat=13 gibi ekleyebilirsin.                     */
+const SKY_KEYS = [
+  // saat, gökyüzü (4 renk), arka dağ, ön dağ, zemin üst/alt, bulut, yıldız
+  { h:0,    sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
+  { h:5,    sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
+  { h:6.5,  sky:["#2b3a7a","#c86f96","#ffa878","#ffd59a"], mb:"#5a4a7a", mf:"#7a5068", g:["#8a5634","#3e2414"], cl:"#ffc6b0", st:.15 },
+  { h:9,    sky:["#2f86dc","#5fb2ee","#a2d9f7","#e6f6ff"], mb:"#7193bd", mf:"#9a8492", g:["#b8774a","#5a3520"], cl:"#ffffff", st:0 },
+  { h:16.5, sky:["#2f86dc","#5fb2ee","#a2d9f7","#e6f6ff"], mb:"#7193bd", mf:"#9a8492", g:["#b8774a","#5a3520"], cl:"#ffffff", st:0 },
+  { h:18.5, sky:["#262c6a","#b9557a","#ff8a4a","#ffc56a"], mb:"#4a3a6a", mf:"#6a3e58", g:["#7a4a2c","#34200f"], cl:"#e8a0a0", st:.25 },
+  { h:20,   sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
+  { h:24,   sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
+];
+const hex2rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix = (a,b,t) => { const A=hex2rgb(a),B=hex2rgb(b); return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
+(function(){ const g=$("sunRays"); for(let i=0;i<12;i++){ const a=i*Math.PI/6, l=document.createElementNS("http://www.w3.org/2000/svg","line");
+  l.setAttribute("x1",Math.cos(a)*22); l.setAttribute("y1",Math.sin(a)*22); l.setAttribute("x2",Math.cos(a)*30); l.setAttribute("y2",Math.sin(a)*30); g.appendChild(l);} })();
+function localHour(){
+  const q = new URLSearchParams(location.search).get("saat");
+  if (q !== null && !isNaN(parseFloat(q))) return ((parseFloat(q)%24)+24)%24;
+  const d = new Date(); return d.getHours() + d.getMinutes()/60;
+}
+function updateSky(){
+  const h = localHour();
+  let i = 0; while (i < SKY_KEYS.length-2 && h >= SKY_KEYS[i+1].h) i++;
+  const A = SKY_KEYS[i], B = SKY_KEYS[i+1], t = (h-A.h)/(B.h-A.h || 1);
+  A.sky.forEach((c,k)=>$("sk"+k).setAttribute("stop-color", mix(c,B.sky[k],t)));
+  $("gr0").setAttribute("stop-color", mix(A.g[0],B.g[0],t)); $("gr1").setAttribute("stop-color", mix(A.g[1],B.g[1],t));
+  $("mtnBack").setAttribute("fill", mix(A.mb,B.mb,t)); $("mtnFront").setAttribute("fill", mix(A.mf,B.mf,t));
+  document.querySelectorAll(".cl").forEach(e=>e.setAttribute("fill", mix(A.cl,B.cl,t)));
+  const st = A.st + (B.st-A.st)*t;
+  $("stars").setAttribute("opacity", st);
+  $("scene").style.background = mix(A.sky[0],B.sky[0],t);
+  // güneş: 06:00 doğar, 19:00 batar, gökyüzünde yay çizer
+  const dayP = (h-6)/13;
+  const sunVis = dayP>0 && dayP<1 ? Math.min(1, Math.sin(Math.PI*dayP)*4) : 0;
+  $("sun").setAttribute("transform", `translate(${30+dayP*300} ${150-Math.sin(Math.PI*Math.max(0,Math.min(1,dayP)))*105})`);
+  $("sun").setAttribute("opacity", sunVis);
+  // ay: 19:00 doğar, 06:00 batar
+  const nightP = ((h-19+24)%24)/11;
+  const moonVis = nightP<1 ? Math.min(1, Math.sin(Math.PI*nightP)*4) : 0;
+  $("moon").setAttribute("transform", `translate(${30+nightP*300} ${150-Math.sin(Math.PI*Math.min(1,nightP))*105})`);
+  $("moon").setAttribute("opacity", moonVis);
+  let tz = "–"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "–"; } catch(e){}
+  $("setTz").textContent = tz + " · " + (st>.6 ? "Gece" : st>.1 ? (h<12?"Sabah":"Akşam") : "Gündüz");
+}
+
+/* ---------------- Dokunma ---------------- */
+let saveT; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 800); };
+let lastTapSfx = 0;
+function tapFx(x,y,text,crit){ const f=document.createElement("div"); f.className="tapfx"+(crit?" crit":""); f.textContent=text; f.style.left=x+"px"; f.style.top=y+"px"; document.body.appendChild(f); setTimeout(()=>f.remove(),800); }
+function drops(x,y,n){ for(let i=0;i<n;i++){ const d=document.createElement("div"); d.className="drop"; d.style.left=(x-5)+"px"; d.style.top=(y-6)+"px"; d.style.setProperty("--dx",(Math.random()*60-30)+"px"); d.style.animationDelay=(i*0.03)+"s"; document.body.appendChild(d); setTimeout(()=>d.remove(),900);} }
+$("scene").addEventListener("pointerdown", e => {
+  if (e.target.closest("#barrel")) return;
+  const en = energyNow();
+  if (en < 1) { tapFx(e.clientX, e.clientY, "Enerji doluyor…"); return; }
+  S.energy = en - 1; S.energyAt = Date.now();
+  const crit = Math.random() < CONFIG.CRIT_CHANCE;
+  const v = tapValue() * (crit ? 10 : 1);
+  S.oil += v; S.totalOil += v; S.taps = (S.taps||0) + 1;
+  tapKick = Math.min(4, tapKick + 1.1);
+  tapFx(e.clientX, e.clientY, (crit ? "FIŞKIRMA! +" : "+") + fmt(v), crit);
+  drops(e.clientX, e.clientY, crit ? 8 : 2);
+  if (crit) { const sc=$("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); haptic("heavy"); sfx("up"); }
+  else { haptic("light"); const now=performance.now(); if (now-lastTapSfx>70){ sfx("tap"); lastTapSfx=now; } }
+  renderPetrol(); saveSoon();
+});
+
+/* ---------------- Bonus fıçı: arada bir gökten düşer, 9 saniye içinde yakala ---------------- */
+let barrelOn = false, nextBarrel = Date.now() + 15000, barrelT;
+function spawnBarrel(){
+  const b = $("barrel"); b.style.left = (10 + Math.random()*72) + "%";
+  b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+  barrelOn = true; clearTimeout(barrelT); barrelT = setTimeout(hideBarrel, 9000);
+}
+function hideBarrel(){ $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (35 + Math.random()*40)*1000; }
+$("barrel").addEventListener("pointerdown", e => {
+  e.stopPropagation(); if (!barrelOn) return;
+  const rw = Math.max(50, Math.round(capacity()*0.15));
+  S.coins += rw; S.barrels = (S.barrels||0) + 1;
+  floatText($("barrel"), "+"+fmt(rw)); toast("Fıçı yakalandı! +"+fmt(rw)+" altın"); haptic("success"); sfx("coin");
+  clearTimeout(barrelT); hideBarrel(); save(); render();
+});
+
+/* ---------------- Başlat ---------------- */
+load();
+if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param && !S.claimed._welcome) {
+  // davetle gelen oyuncuya hoş geldin hediyesi (gerçek sistemde sunucu doğrulamalı)
+  S.claimed._welcome = true; S.coins += 2500; save();
+  setTimeout(()=>toast("Davet hediyesi: +2.500 altın!"), 600);
+}
+updateSky();
+setInterval(updateSky, 60000);
+render();
+requestAnimationFrame(anim);
+setInterval(() => {
+  render(); if (Math.random() < 0.2) save();
+  if (current==="petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel) spawnBarrel();
+}, 1000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) { produce(); save(); } else render(); });
+</script>
+</body>
+</html>
