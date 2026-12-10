@@ -455,6 +455,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 <div class="sheet-bg" id="settings"><div class="sheet">
   <div class="grab"></div>
   <div class="title" style="font-size:20px;margin-top:0" data-i18n="tSettings"></div>
+  <div class="set-row"><span data-i18n="sAmbient"></span><button class="toggle" data-set="ambient"></button></div>
   <div class="set-row"><span data-i18n="sSound"></span><button class="toggle" data-set="sound"></button></div>
   <div class="set-row"><span data-i18n="sHaptic"></span><button class="toggle" data-set="haptic"></button></div>
   <div class="set-row"><span data-i18n="sLang"></span><div class="seg" id="langSeg" style="width:120px"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
@@ -727,7 +728,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "3";
+const CLIENT_VERSION = "4";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -765,7 +766,7 @@ tr: {
   pack_s:"Kese", pack_m:"Sandık", pack_l:"Kasa", perStar:"⭐ başına {n} altın", popular:"POPÜLER", best:"EN İYİ", packGold:"{n} altın",
   boostT:"2X Üretim · 24 saat", boostS:"Pompan iki kat hızlı çalışır", boostActive:"Aktif · kalan {t}",
   skin_classic:"Klasik", skin_ocean:"Okyanus", skin_gold:"Altın", select:"Seç", selected:"Seçili", lockUpg:"🔒 {n} geliştirme",
-  sSound:"Ses efektleri", sHaptic:"Titreşim", sLang:"Dil", sTz:"Saat dilimi", sPlayer:"Oyuncu", sServer:"Sunucu", sVersion:"Sürüm",
+  sSound:"Ses efektleri", sAmbient:"Ortam sesi", sHaptic:"Titreşim", sLang:"Dil", sTz:"Saat dilimi", sPlayer:"Oyuncu", sServer:"Sunucu", sVersion:"Sürüm",
   srvOnline:"Bağlı ✓", srvOffline:"Çevrimdışı · tekrar deneniyor", srvLocal:"Yok · kayıt Telegram hesabında", srvLocalDev:"Yok · kayıt bu cihazda", srvAuth:"Oturum doldu · oyunu yeniden aç",
   howTo:"NASIL OYNANIR?", reset:"İLERLEMEYİ SIFIRLA", resetConfirm:"Tüm ilerlemen silinecek. Emin misin?", resetDone:"İlerleme sıfırlandı.",
   guest:"Misafir (tarayıcı)", day:"Gündüz", night:"Gece", morning:"Sabah", evening:"Akşam",
@@ -812,7 +813,7 @@ en: {
   pack_s:"Pouch", pack_m:"Chest", pack_l:"Vault", perStar:"{n} gold per ⭐", popular:"POPULAR", best:"BEST VALUE", packGold:"{n} gold",
   boostT:"2X Production · 24h", boostS:"Your pump works twice as fast", boostActive:"Active · {t} left",
   skin_classic:"Classic", skin_ocean:"Ocean", skin_gold:"Gold", select:"Select", selected:"Selected", lockUpg:"🔒 {n} upgrades",
-  sSound:"Sound effects", sHaptic:"Vibration", sLang:"Language", sTz:"Time zone", sPlayer:"Player", sServer:"Server", sVersion:"Version",
+  sSound:"Sound effects", sAmbient:"Ambient sound", sHaptic:"Vibration", sLang:"Language", sTz:"Time zone", sPlayer:"Player", sServer:"Server", sVersion:"Version",
   srvOnline:"Connected ✓", srvOffline:"Offline · retrying", srvLocal:"None · saved to your Telegram account", srvLocalDev:"None · saved on this device", srvAuth:"Session expired · reopen the game",
   howTo:"HOW TO PLAY?", reset:"RESET PROGRESS", resetConfirm:"All your progress will be deleted. Are you sure?", resetDone:"Progress reset.",
   guest:"Guest (browser)", day:"Day", night:"Night", morning:"Morning", evening:"Evening",
@@ -863,7 +864,7 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
-const PREFS = Object.assign({ sound: true, haptic: true, lang: null, seenLevel: 0, visitedChannel: false }, LS.get("petrol_prefs_" + userId, {}));
+const PREFS = Object.assign({ sound: true, ambient: true, haptic: true, lang: null, seenLevel: 0, visitedChannel: false }, LS.get("petrol_prefs_" + userId, {}));
 const savePrefs = () => LS.set("petrol_prefs_" + userId, PREFS);
 let LANG = PREFS.lang || (String((tgUser && tgUser.language_code) || navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
 function t(k, vars) {
@@ -892,19 +893,116 @@ function haptic(type) {
     else if (navigator.vibrate) navigator.vibrate(type === "success" ? [15, 40, 15] : 10);
   } catch (e) {}
 }
-let actx;
-function sfx(kind) {
-  if (!PREFS.sound) return;
+/* =========================================================
+   SES — dosya yok, hepsi tarayıcıda üretiliyor (Web Audio)
+   Ortam: rüzgâr / dalga, pompa ritmi, gece cırcır böceği, gündüz kuşlar
+   ========================================================= */
+const AU = { ctx: null, sfx: null, amb: null, noise: null, wind: null, windF: null, sea: null, night: 1, theme: "desert" };
+function makeNoise(ctx, sec, brown) {
+  const len = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
+  return buf;
+}
+function audioInit() {
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = kind === "coin" ? [880, 1320] : kind === "up" ? [523, 659, 784] : kind === "tap" ? [240 + Math.random() * 80] : kind === "level" ? [523, 659, 784, 1046] : [440];
-    notes.forEach((f, i) => {
-      const o = actx.createOscillator(), g = actx.createGain(); o.type = "triangle"; o.frequency.value = f;
-      const tt = actx.currentTime + i * 0.08; g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(0.12, tt + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.18);
-      o.connect(g).connect(actx.destination); o.start(tt); o.stop(tt + 0.2);
-    });
+    if (AU.ctx) { if (AU.ctx.state === "suspended" && !document.hidden) AU.ctx.resume(); return AU.ctx; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    const ctx = AU.ctx = new C();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4; comp.connect(ctx.destination);
+    AU.sfx = ctx.createGain(); AU.sfx.gain.value = 0.55; AU.sfx.connect(comp);
+    AU.amb = ctx.createGain(); AU.amb.gain.value = 0; AU.amb.connect(comp);
+    AU.noise = makeNoise(ctx, 2, false); AU.brown = makeNoise(ctx, 4, true);
+    // rüzgâr: kahverengi gürültü → bant geçiren filtre, yavaşça dalgalanır
+    const wind = ctx.createBufferSource(); wind.buffer = AU.brown; wind.loop = true;
+    AU.windF = ctx.createBiquadFilter(); AU.windF.type = "bandpass"; AU.windF.frequency.value = 420; AU.windF.Q.value = 0.6;
+    AU.wind = ctx.createGain(); AU.wind.gain.value = 0.10;
+    const lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.frequency.value = 0.07; lfoG.gain.value = 0.05; lfo.connect(lfoG).connect(AU.wind.gain); lfo.start();
+    const lfo2 = ctx.createOscillator(), lfo2G = ctx.createGain(); lfo2.frequency.value = 0.05; lfo2G.gain.value = 180; lfo2.connect(lfo2G).connect(AU.windF.frequency); lfo2.start();
+    wind.connect(AU.windF).connect(AU.wind).connect(AU.amb); wind.start();
+    // dalga (sadece deniz sahasında duyulur)
+    const sea = ctx.createBufferSource(); sea.buffer = AU.brown; sea.loop = true; sea.playbackRate.value = 0.7;
+    const seaF = ctx.createBiquadFilter(); seaF.type = "lowpass"; seaF.frequency.value = 520;
+    AU.sea = ctx.createGain(); AU.sea.gain.value = 0;
+    AU.seaSwell = ctx.createGain(); AU.seaSwell.gain.value = 0.5;
+    const sl = ctx.createOscillator(), slG = ctx.createGain(); sl.frequency.value = 0.11; slG.gain.value = 0.45; sl.connect(slG).connect(AU.seaSwell.gain); sl.start();
+    sea.connect(seaF).connect(AU.seaSwell).connect(AU.sea).connect(AU.amb); sea.start();
+    audioApplyPrefs(); audioTheme(AU.theme, AU.night);
+    return ctx;
+  } catch (e) { return null; }
+}
+function audioApplyPrefs() {
+  if (!AU.ctx) return; const t0 = AU.ctx.currentTime;
+  AU.sfx.gain.setTargetAtTime(PREFS.sound ? 0.55 : 0, t0, 0.05);
+  AU.amb.gain.setTargetAtTime(PREFS.ambient ? 0.55 : 0, t0, 0.6);
+}
+function audioTheme(theme, night) {
+  AU.theme = theme; AU.night = night; if (!AU.ctx) return; const t0 = AU.ctx.currentTime;
+  const f = theme === "arctic" ? 900 : theme === "sea" ? 320 : 420, w = theme === "arctic" ? 0.16 : theme === "sea" ? 0.05 : 0.10;
+  AU.windF.frequency.setTargetAtTime(f, t0, 1.5); AU.wind.gain.setTargetAtTime(w, t0, 1.5);
+  AU.sea.gain.setTargetAtTime(theme === "sea" ? 0.5 : 0, t0, 1.5);
+}
+/* tek bir ton: frekans, başlangıç, süre, dalga tipi, ses, bitiş frekansı */
+function tone(f, t0, dur, type, vol, f2, dest) {
+  const c = AU.ctx, o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(dest || AU.sfx); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+function hiss(t0, dur, ftype, f, vol, f2, q, dest) {
+  const c = AU.ctx, src = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = AU.noise; fl.type = ftype; fl.frequency.setValueAtTime(f, t0); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t0 + dur); fl.Q.value = q || 1;
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(fl).connect(g).connect(dest || AU.sfx); src.start(t0, Math.random()); src.stop(t0 + dur + 0.02);
+}
+function sfx(kind) {
+  if (!PREFS.sound || !audioInit()) return;
+  try {
+    const t = AU.ctx.currentTime + 0.01, r = Math.random();
+    switch (kind) {
+      case "tap":   tone(150 + r * 40, t, 0.09, "sine", 0.22, 70); hiss(t, 0.04, "lowpass", 1400, 0.08); break;      // yumuşak "tok"
+      case "coin":  tone(1318, t, 0.12, "sine", 0.10); tone(1760, t + 0.07, 0.35, "sine", 0.10); tone(3520, t + 0.07, 0.15, "sine", 0.02); break;
+      case "up":    [392, 523, 659].forEach((f, i) => tone(f, t + i * 0.07, 0.22, "triangle", 0.08)); break;
+      case "level": [523, 659, 784, 1046].forEach((f, i) => { tone(f, t + i * 0.09, 0.4, "sine", 0.09); tone(f * 2, t + i * 0.09, 0.2, "sine", 0.02); }); hiss(t + 0.3, 0.6, "highpass", 6000, 0.03); break;
+      case "crit":  tone(90, t, 0.35, "sine", 0.3, 38); hiss(t, 0.45, "bandpass", 300, 0.22, 2600, 0.8); break;  // fışkırma: gümbürtü + fış
+      case "barrel":tone(320, t, 0.09, "sine", 0.14, 900); setTimeout(() => sfx("coin"), 90); break;
+      case "click": tone(1000, t, 0.035, "sine", 0.04); break;
+      case "error": tone(240, t, 0.14, "triangle", 0.06, 180); break;
+      default:      tone(660, t, 0.15, "sine", 0.06);
+    }
   } catch (e) {}
 }
+/* pompa her tur attığında hafif bir "güm" ve metal tıkırtısı */
+function pumpThump(speed) {
+  if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running") return;
+  try {
+    const t = AU.ctx.currentTime + 0.01, v = Math.min(1, speed / 3);
+    tone(62, t, 0.22, "sine", 0.16 * v, 42, AU.amb);
+    hiss(t + 0.02, 0.05, "highpass", 2500, 0.025 * v, null, 1, AU.amb);
+  } catch (e) {}
+}
+function pumpClank(speed) {
+  if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running") return;
+  try { const t = AU.ctx.currentTime + 0.01; hiss(t, 0.06, "bandpass", 3200, 0.018 * Math.min(1, speed / 3), null, 4, AU.amb); } catch (e) {}
+}
+/* gece cırcır böceği, gündüz kuş */
+setInterval(() => {
+  if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running" || document.hidden) return;
+  try {
+    const t = AU.ctx.currentTime + 0.05;
+    if (AU.night > 0.6 && AU.theme !== "sea") {
+      if (Math.random() < 0.55) for (let k = 0; k < 3; k++) tone(4300 + Math.random() * 200, t + k * 0.06, 0.035, "sine", 0.012, null, AU.amb);
+    } else if (AU.night < 0.3 && AU.theme === "desert" && Math.random() < 0.18) {
+      const b = 2400 + Math.random() * 600; tone(b, t, 0.09, "sine", 0.02, b * 1.4, AU.amb); tone(b * 1.2, t + 0.13, 0.08, "sine", 0.016, b * 0.9, AU.amb);
+    } else if (AU.theme === "sea" && AU.night < 0.5 && Math.random() < 0.08) {
+      const b = 1800 + Math.random() * 300; tone(b, t, 0.18, "sine", 0.012, b * 0.7, AU.amb); tone(b, t + 0.25, 0.14, "sine", 0.01, b * 0.75, AU.amb);   // martı
+    }
+  } catch (e) {}
+}, 1200);
+/* telefonlar sesi ancak ilk dokunuştan sonra açar */
+["pointerdown", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, () => audioInit(), { passive: true }));
+document.addEventListener("visibilitychange", () => { if (!AU.ctx) return; if (document.hidden) AU.ctx.suspend(); else AU.ctx.resume(); });
+
 function floatText(el, text) {
   const r = el.getBoundingClientRect(); const f = document.createElement("div");
   f.className = "floater"; f.textContent = text; f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top - 6) + "px";
@@ -1009,7 +1107,7 @@ async function sync(force) {
 /* ---------------- hamle yap ---------------- */
 function act(a, quiet) {
   const res = apply(S, a, now(), { trustVisit: !SERVER });
-  if (!res.ok) { if (!quiet && I18N.tr["err_" + res.err]) { toast(t("err_" + res.err)); haptic("light"); } return res; }
+  if (!res.ok) { if (!quiet && I18N.tr["err_" + res.err]) { toast(t("err_" + res.err)); haptic("light"); sfx("error"); } return res; }
   enqueue(a); saveLocal(); render();
   return res;
 }
@@ -1026,7 +1124,7 @@ $("scene").addEventListener("pointerdown", e => {
   tapKick = Math.min(4, tapKick + 1.1);
   tapFx(e.clientX, e.clientY, (crit ? t("crit") + " +" : "+") + fmt(res.gain), crit);
   drops(e.clientX, e.clientY, crit ? 8 : 2);
-  if (crit) { const sc = $("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); haptic("heavy"); sfx("up"); }
+  if (crit) { const sc = $("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); haptic("heavy"); sfx("crit"); }
   else { haptic("light"); const n = performance.now(); if (n - lastTapSfx > 70) { sfx("tap"); lastTapSfx = n; } }
 });
 
@@ -1041,7 +1139,7 @@ function hideBarrel() { $("barrel").classList.remove("on"); barrelOn = false; ne
 $("barrel").addEventListener("pointerdown", e => {
   e.stopPropagation(); if (!barrelOn) return;
   const res = act({ type: "barrel" }, true);
-  if (res.ok) { floatText($("barrel"), "+" + fmt(res.gain)); toast(t("barrelCaught", { n: fmt(res.gain) })); haptic("success"); sfx("coin"); }
+  if (res.ok) { floatText($("barrel"), "+" + fmt(res.gain)); toast(t("barrelCaught", { n: fmt(res.gain) })); haptic("success"); sfx("barrel"); }
   clearTimeout(barrelT); hideBarrel();
 });
 
@@ -1300,7 +1398,7 @@ function renderSettings() {
 }
 $("openSettings").onclick = () => { $("settings").classList.add("on"); renderSettings(); };
 $("settings").onclick = e => { if (e.target.id === "settings") $("settings").classList.remove("on"); };
-document.querySelectorAll("[data-set]").forEach(x => x.onclick = () => { PREFS[x.dataset.set] = !PREFS[x.dataset.set]; savePrefs(); renderSettings(); haptic(); });
+document.querySelectorAll("[data-set]").forEach(x => x.onclick = () => { PREFS[x.dataset.set] = !PREFS[x.dataset.set]; savePrefs(); audioInit(); audioApplyPrefs(); renderSettings(); haptic(); sfx("click"); });
 $("langSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; LANG = PREFS.lang = b.dataset.l; savePrefs(); applyI18n(); renderSettings(); render(); };
 $("howTo").onclick = () => { $("settings").classList.remove("on"); go("petrol"); startTutorial(); };
 $("resetBtn").onclick = () => {
@@ -1337,7 +1435,7 @@ function go(name) {
   current = name;
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "s-" + name));
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === name));
-  haptic(); render();
+  haptic(); sfx("click"); render();
   if (name === "rank") renderRank();
   if (name === "friends") renderFriends();
 }
@@ -1433,6 +1531,7 @@ function updateSky() {
   $("snow").style.display = theme === "arctic" ? "" : "none";
   document.querySelectorAll(".cl").forEach(e => e.setAttribute("fill", mix(A.cl, B.cl, k)));
   $("stars").setAttribute("opacity", night);
+  audioTheme(theme, night);
   $("scene").style.background = mix(A.sky[0], B.sky[0], k);
   const dayP = (h - 6) / 13, sunVis = dayP > 0 && dayP < 1 ? Math.min(1, Math.sin(Math.PI * dayP) * 4) : 0;
   $("sun").setAttribute("transform", `translate(${30 + dayP * 300} ${150 - Math.sin(Math.PI * Math.max(0, Math.min(1, dayP))) * 105})`); $("sun").setAttribute("opacity", sunVis);
@@ -1451,7 +1550,9 @@ function anim(tt) {
   tapKick = Math.max(0, tapKick - dt * 1.6);
   const n = now();
   const target = (S && running(S, n) ? (boosted(S, n) ? 4.2 : 2.8) : 0) + tapKick * 2;
-  speed += (target - speed) * Math.min(1, dt * 4); theta += speed * dt;
+  speed += (target - speed) * Math.min(1, dt * 4);
+  const halfBefore = Math.floor(theta / Math.PI); theta += speed * dt;
+  if (Math.floor(theta / Math.PI) !== halfBefore && speed > 0.4) { if (Math.floor(theta / Math.PI) % 2 === 0) pumpThump(speed); else pumpClank(speed); }
   const tilt = Math.sin(theta) * 0.17;
   $("beam").setAttribute("transform", `rotate(${tilt * 180 / Math.PI} ${P.pivot[0]} ${P.pivot[1]})`);
   $("crank").setAttribute("transform", `rotate(${theta * 180 / Math.PI} ${P.crankC[0]} ${P.crankC[1]})`);
