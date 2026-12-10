@@ -461,6 +461,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   <div class="set-row"><span data-i18n="sTz"></span><span class="muted" id="setTz">–</span></div>
   <div class="set-row"><span data-i18n="sPlayer"></span><span class="muted" id="setUser">–</span></div>
   <div class="set-row"><span data-i18n="sServer"></span><span class="muted" id="setSrv">–</span></div>
+  <div class="set-row"><span data-i18n="sVersion"></span><span class="muted" id="setVer">–</span></div>
   <div class="row" style="margin-top:12px"><button class="btn btn-teal btn-big" id="howTo" style="height:46px;font-size:14px" data-i18n="howTo"></button></div>
   <div class="row" style="margin-top:12px" id="resetRow"><button class="btn btn-red btn-big" id="resetBtn" style="height:46px;font-size:14px" data-i18n="reset"></button></div>
 </div></div>
@@ -726,6 +727,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
+const CLIENT_VERSION = "3";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -763,7 +765,7 @@ tr: {
   pack_s:"Kese", pack_m:"Sandık", pack_l:"Kasa", perStar:"⭐ başına {n} altın", popular:"POPÜLER", best:"EN İYİ", packGold:"{n} altın",
   boostT:"2X Üretim · 24 saat", boostS:"Pompan iki kat hızlı çalışır", boostActive:"Aktif · kalan {t}",
   skin_classic:"Klasik", skin_ocean:"Okyanus", skin_gold:"Altın", select:"Seç", selected:"Seçili", lockUpg:"🔒 {n} geliştirme",
-  sSound:"Ses efektleri", sHaptic:"Titreşim", sLang:"Dil", sTz:"Saat dilimi", sPlayer:"Oyuncu", sServer:"Sunucu",
+  sSound:"Ses efektleri", sHaptic:"Titreşim", sLang:"Dil", sTz:"Saat dilimi", sPlayer:"Oyuncu", sServer:"Sunucu", sVersion:"Sürüm",
   srvOnline:"Bağlı ✓", srvOffline:"Çevrimdışı · tekrar deneniyor", srvLocal:"Yok · kayıt Telegram hesabında", srvLocalDev:"Yok · kayıt bu cihazda", srvAuth:"Oturum doldu · oyunu yeniden aç",
   howTo:"NASIL OYNANIR?", reset:"İLERLEMEYİ SIFIRLA", resetConfirm:"Tüm ilerlemen silinecek. Emin misin?", resetDone:"İlerleme sıfırlandı.",
   guest:"Misafir (tarayıcı)", day:"Gündüz", night:"Gece", morning:"Sabah", evening:"Akşam",
@@ -810,7 +812,7 @@ en: {
   pack_s:"Pouch", pack_m:"Chest", pack_l:"Vault", perStar:"{n} gold per ⭐", popular:"POPULAR", best:"BEST VALUE", packGold:"{n} gold",
   boostT:"2X Production · 24h", boostS:"Your pump works twice as fast", boostActive:"Active · {t} left",
   skin_classic:"Classic", skin_ocean:"Ocean", skin_gold:"Gold", select:"Select", selected:"Selected", lockUpg:"🔒 {n} upgrades",
-  sSound:"Sound effects", sHaptic:"Vibration", sLang:"Language", sTz:"Time zone", sPlayer:"Player", sServer:"Server",
+  sSound:"Sound effects", sHaptic:"Vibration", sLang:"Language", sTz:"Time zone", sPlayer:"Player", sServer:"Server", sVersion:"Version",
   srvOnline:"Connected ✓", srvOffline:"Offline · retrying", srvLocal:"None · saved to your Telegram account", srvLocalDev:"None · saved on this device", srvAuth:"Session expired · reopen the game",
   howTo:"HOW TO PLAY?", reset:"RESET PROGRESS", resetConfirm:"All your progress will be deleted. Are you sure?", resetDone:"Progress reset.",
   guest:"Guest (browser)", day:"Day", night:"Night", morning:"Morning", evening:"Evening",
@@ -838,12 +840,18 @@ if (tg) {
   try { tg.ready(); tg.expand(); } catch (e) {}
   try { tg.setHeaderColor && tg.setHeaderColor("#2a170e"); tg.setBackgroundColor && tg.setBackgroundColor("#2a170e"); } catch (e) {}
   try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}   // aşağı kaydırınca oyun kapanmasın
-  // Telefonda tam ekran (Telegram 8.0+). Bilgisayarda normal pencere kalır.
+  goFullscreen();
+  // Bazı telefonlarda tam ekran ancak ilk dokunuştan sonra açılabiliyor
+  document.addEventListener("pointerdown", function once() { goFullscreen(); document.removeEventListener("pointerdown", once, true); }, true);
+  try { tg.onEvent && tg.onEvent("fullscreenFailed", e => console.log("fullscreenFailed", e && e.error)); } catch (e) {}
+}
+/* Telefonda tam ekran (Telegram 8.0+). Bilgisayarda normal pencere kalır. */
+function goFullscreen() {
   try {
-    if (["android", "ios"].includes(tg.platform) && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")) {
-      if (!tg.isFullscreen) tg.requestFullscreen();
-      if (window.innerHeight > window.innerWidth && tg.lockOrientation) tg.lockOrientation();   // dik ekranda sabitle
-    }
+    if (!tg || !["android", "ios"].includes(tg.platform)) return;
+    if (!(tg.isVersionAtLeast && tg.isVersionAtLeast("8.0"))) return;
+    if (!tg.isFullscreen && tg.requestFullscreen) tg.requestFullscreen();
+    if (window.innerHeight > window.innerWidth && tg.lockOrientation && !tg.isOrientationLocked) tg.lockOrientation();
   } catch (e) {}
 }
 const tgUser = inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -1287,6 +1295,7 @@ function renderSettings() {
   $("setUser").textContent = tgUser ? userName + " · " + userId : t("guest");
   $("setSrv").textContent = { online: t("srvOnline"), offline: t("srvOffline"), local: t(inTelegram ? "srvLocal" : "srvLocalDev"), auth: t("srvAuth") }[serverStatus];
   $("resetRow").style.display = SERVER ? "none" : "";
+  $("setVer").textContent = CLIENT_VERSION + (tg && tg.platform ? " · " + tg.platform + " · API " + (tg.version || "?") + (tg.isFullscreen ? " · ⛶" : "") : "");
   updateSky();
 }
 $("openSettings").onclick = () => { $("settings").classList.add("on"); renderSettings(); };
