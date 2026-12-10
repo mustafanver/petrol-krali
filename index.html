@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Petrol Kralı</title>
-<!-- Telegram Mini App kütüphanesi: Telegram içinde açılınca kullanıcı bilgisi, titreşim vb. sağlar -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,65 +11,46 @@
 <style>
 :root{
   --bg1:#4a2c1b; --bg2:#2a170e; --bg3:#1a0e08;
-  --panel:#2b1a11; --panel2:#3a2417; --line:#6b4428; --line2:#8a5a33;
+  --line:#6b4428; --line2:#8a5a33;
   --gold:#ffc94d; --gold2:#e9a52b; --orange:#f39136; --orange2:#d4701c;
   --teal:#23c0b4; --teal2:#14928a; --green:#2fc96f; --green2:#1d9a50;
   --text:#fff4e6; --muted:#c9a888; --dim:#8c6a52; --red:#e5484d;
-  --nav-h:68px;
-  --safe-b:env(safe-area-inset-bottom,0px);
+  --nav-h:68px; --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{
-  font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(120% 60% at 20% 0%, #6a3f24 0%, transparent 60%),
-    radial-gradient(90% 50% at 100% 30%, #5a321c 0%, transparent 60%),
-    linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
+  background:radial-gradient(120% 60% at 20% 0%,#6a3f24 0%,transparent 60%),radial-gradient(90% 50% at 100% 30%,#5a321c 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
-/* taş dokusu */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(0,0,0,.35) 0 2px, transparent 3px),
-    radial-gradient(circle at 72% 42%, rgba(0,0,0,.3) 0 3px, transparent 4px),
-    radial-gradient(circle at 40% 76%, rgba(255,200,150,.08) 0 2px, transparent 3px),
-    radial-gradient(circle at 88% 88%, rgba(0,0,0,.3) 0 2px, transparent 3px);
-  background-size:140px 140px, 190px 190px, 120px 120px, 160px 160px;
-}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(circle at 12% 18%,rgba(0,0,0,.35) 0 2px,transparent 3px),radial-gradient(circle at 72% 42%,rgba(0,0,0,.3) 0 3px,transparent 4px),radial-gradient(circle at 40% 76%,rgba(255,200,150,.08) 0 2px,transparent 3px),radial-gradient(circle at 88% 88%,rgba(0,0,0,.3) 0 2px,transparent 3px);
+  background-size:140px 140px,190px 190px,120px 120px,160px 160px}
 #app{position:relative;height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
 .screen{flex:1;min-height:0;display:none;flex-direction:column;padding:10px 12px calc(var(--nav-h) + var(--safe-b) + 10px);overflow-y:auto;overscroll-behavior:contain}
 .screen.active{display:flex}
 .screen::-webkit-scrollbar{display:none}
 
-/* ---------- ÜST BAR ---------- */
-.topbar{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-shrink:0}
-.chip{
-  display:flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;border-radius:12px;
-  background:linear-gradient(180deg,#22130b,#160c07);border:1.5px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);min-width:0;
-}
+/* üst bar */
+.topbar{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-shrink:0}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;border-radius:12px;background:linear-gradient(180deg,#22130b,#160c07);border:1.5px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);min-width:0}
 .chip .ico{width:26px;height:26px;flex-shrink:0}
-.chip .lbl{font-size:9px;font-weight:800;letter-spacing:.6px;color:var(--muted);line-height:1}
+.lbl{font-size:9px;font-weight:800;letter-spacing:.6px;color:var(--muted);line-height:1}
 .chip .val{font-size:15px;font-weight:800;line-height:1.15;white-space:nowrap}
 .spacer{flex:1}
-.iconbtn{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
-  background:linear-gradient(180deg,#5a3720,#3a2214);border:1.5px solid var(--line2);
-  box-shadow:0 3px 0 #1a0d06, inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;
-}
+.lvchip{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:12px;background:linear-gradient(180deg,#22130b,#160c07);border:1.5px solid var(--line);cursor:pointer}
+.lv-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#3a2006;background:linear-gradient(180deg,#ffe08a,var(--gold2));border:2px solid #7a4a0f}
+.lv-bar{width:44px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:4px;overflow:hidden}
+.lv-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(180deg,#5a3720,#3a2214);border:1.5px solid var(--line2);box-shadow:0 3px 0 #1a0d06,inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;position:relative}
 .iconbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0d06}
 .iconbtn svg{width:20px;height:20px}
+.iconbtn .off{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #1a0e07;display:none}
+.iconbtn .off.on{display:block}
 
-/* ---------- GÜNLÜK BANT ---------- */
-.banner{
-  position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;flex-shrink:0;
-  border-radius:12px;border:1.5px solid #ff8a7a;
-  background:linear-gradient(90deg,#b8323d,#d9463f 60%,#b8323d);
-  box-shadow:0 3px 0 #6e1a20, 0 0 18px rgba(229,72,77,.35);cursor:pointer;overflow:hidden;
-}
+/* günlük bant */
+.banner{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;flex-shrink:0;border-radius:12px;border:1.5px solid #ff8a7a;background:linear-gradient(90deg,#b8323d,#d9463f 60%,#b8323d);box-shadow:0 3px 0 #6e1a20,0 0 18px rgba(229,72,77,.35);cursor:pointer;overflow:hidden}
 .banner.done{background:linear-gradient(90deg,#3a2417,#4a2e1c);border-color:var(--line2);box-shadow:0 3px 0 #1a0d06}
 .banner .gift{width:30px;height:30px;flex-shrink:0}
 .banner .bt{font-size:13px;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
@@ -79,14 +59,15 @@ body::before{
 .banner::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
 .banner.done::after{display:none}
 @keyframes shine{0%{left:-40%}60%,100%{left:130%}}
+.streak{display:flex;gap:4px;margin-top:4px}
+.streak i{width:14px;height:5px;border-radius:3px;background:rgba(0,0,0,.3)}
+.streak i.on{background:#ffe08a}
 
-/* ---------- SAHNE ---------- */
-.scene{
-  position:relative;flex:1;min-height:230px;border-radius:14px;overflow:hidden;margin-bottom:8px;
-  border:2px solid #1d2a55;box-shadow:0 0 0 1.5px var(--line), 0 6px 16px rgba(0,0,0,.4);
-  background:#070c2e;
-}
+/* sahne */
+.scene{position:relative;flex:1;min-height:230px;border-radius:14px;overflow:hidden;margin-bottom:8px;border:2px solid #1d2a55;box-shadow:0 0 0 1.5px var(--line),0 6px 16px rgba(0,0,0,.4);background:#070c2e;cursor:pointer;touch-action:manipulation}
 .scene > svg{position:absolute;inset:0;width:100%;height:100%}
+.scene.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
 .twinkle{animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
 .lamp{animation:blink 1.4s steps(1) infinite}
@@ -96,151 +77,18 @@ body::before{
 .paused .flow{animation-play-state:paused;opacity:.35}
 .cloud{animation:drift 60s linear infinite}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+.waves path{animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-20px)}to{transform:translate(18px,280px)}}
 .stats{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;z-index:2}
-.stat{
-  flex:1;padding:5px 8px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);
-  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-}
-.stat .sl{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:4px}
-.stat .sv{font-size:15px;font-weight:800;margin-top:1px}
-.boost-tag{position:absolute;top:58px;left:8px;z-index:2;font-size:10px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);border:1px solid #c4a1ff;display:none}
-.boost-tag.on{display:block}
-.tank-label{position:absolute;z-index:2;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;transform:translate(-50%,-50%);pointer-events:none}
-
-/* ---------- BUTONLAR ---------- */
-.row{display:flex;gap:8px;flex-shrink:0}
-.btn{
-  position:relative;flex:1;border:none;border-radius:13px;color:#fff;font-family:inherit;font-weight:900;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  text-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .06s, filter .15s;
-}
-.btn:active:not(:disabled){transform:translateY(3px)}
-.btn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
-.btn-orange{background:linear-gradient(180deg,#ffad5c,var(--orange) 45%,var(--orange2));border:1.5px solid #ffc88a;box-shadow:0 4px 0 #8a4210,0 6px 12px rgba(0,0,0,.3)}
-.btn-orange:active:not(:disabled){box-shadow:0 1px 0 #8a4210}
-.btn-teal{background:linear-gradient(180deg,#4fe0d4,var(--teal) 45%,var(--teal2));border:1.5px solid #8df0e7;box-shadow:0 4px 0 #0b5c57,0 6px 12px rgba(0,0,0,.3)}
-.btn-teal:active:not(:disabled){box-shadow:0 1px 0 #0b5c57}
-.btn-green{background:linear-gradient(180deg,#5ee391,var(--green) 45%,var(--green2));border:1.5px solid #9af0bb;box-shadow:0 4px 0 #0f5e2f,0 6px 12px rgba(0,0,0,.3)}
-.btn-green:active:not(:disabled){box-shadow:0 1px 0 #0f5e2f}
-.btn-purple{background:linear-gradient(180deg,#c084fc,#a855f7 45%,#7c3aed);border:1.5px solid #d8b4fe;box-shadow:0 4px 0 #4c1d95}
-.btn-purple:active:not(:disabled){box-shadow:0 1px 0 #4c1d95}
-.btn-big{height:56px;font-size:17px}
-.btn .sub{font-size:10px;font-weight:700;opacity:.92;text-shadow:none}
-.btn-sm{flex:none;height:36px;padding:0 14px;font-size:13px;border-radius:10px;flex-direction:row;gap:6px}
-.btn-sm .ico{width:16px;height:16px}
-
-.timer{
-  position:relative;flex-shrink:0;margin-top:10px;height:44px;border-radius:13px;overflow:hidden;cursor:pointer;
-  background:#123a24;border:1.5px solid #7be7a5;box-shadow:0 4px 0 #0b3a1d;
-  display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:.6px;
-}
-.timer .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(180deg,#5ee391,var(--green) 50%,var(--green2));transition:width .9s linear}
-.timer span{position:relative;text-shadow:0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;gap:8px}
-.timer.idle .fill{width:100%!important}
-.timer.idle{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 4px 0 #0b3a1d,0 0 0 0 rgba(47,201,111,.5)}50%{box-shadow:0 4px 0 #0b3a1d,0 0 0 8px rgba(47,201,111,0)}}
-.timer.full{background:#4a3410;border-color:var(--gold);box-shadow:0 4px 0 #2a1d08}
-.timer.full .fill{background:linear-gradient(180deg,#ffd76a,var(--gold2));width:100%!important}
-
-/* ---------- PANELLER (diğer ekranlar) ---------- */
-.title{
-  text-align:center;font-size:24px;font-weight:900;letter-spacing:1px;margin:4px 0 10px;
-  color:#ffe2b0;text-shadow:0 2px 0 #7a3f12, 0 4px 10px rgba(0,0,0,.4);
-}
-.panel{
-  background:linear-gradient(180deg,rgba(58,36,23,.95),rgba(36,22,14,.95));
-  border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:10px;
-  box-shadow:0 4px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
-}
-.panel h3{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.muted{color:var(--muted);font-size:12px;font-weight:500;line-height:1.4}
-.list-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
-.list-item + .list-item{margin-top:8px}
-.li-ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(180deg,#5a3720,#3a2214);border:1px solid var(--line2)}
-.li-ico svg{width:28px;height:28px}
-.li-main{flex:1;min-width:0}
-.li-t{font-size:14px;font-weight:800}
-.li-s{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
-.reward{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--gold)}
-.reward svg{width:14px;height:14px}
-.bar{height:6px;border-radius:6px;background:rgba(0,0,0,.4);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px}
-.badge{font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;background:rgba(255,201,77,.15);color:var(--gold);border:1px solid rgba(255,201,77,.3)}
-.done-tag{font-size:11px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:4px}
-
-/* referans */
-.reflink{display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;color:#ffe2b0}
-.reflink span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bigreward{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.bigreward .n{font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 2px 0 #7a3f12}
-.empty{text-align:center;padding:18px 8px;color:var(--dim);font-size:13px;font-weight:600}
-
-/* sıralama */
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 12px}
-.pod{flex:1;max-width:110px;text-align:center}
-.pod .av{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid}
-.pod .nm{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pod .sc{font-size:11px;font-weight:700;color:var(--gold)}
-.pod .stand{margin-top:6px;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-.lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
-.lb-row:nth-child(odd){background:rgba(0,0,0,.18)}
-.lb-row .rk{width:24px;text-align:center;font-weight:900;color:var(--muted)}
-.lb-row .nm{flex:1;font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb-row .sc{font-weight:800;font-size:13px;color:var(--gold)}
-.me-row{position:sticky;bottom:0;margin-top:8px;background:linear-gradient(180deg,#6a4220,#4a2c16);border:1.5px solid var(--gold2);border-radius:12px}
-.seg{display:flex;background:rgba(0,0,0,.35);border-radius:11px;padding:3px;margin-bottom:10px}
-.seg button{flex:1;border:none;background:none;color:var(--muted);font-family:inherit;font-weight:800;font-size:12px;padding:8px;border-radius:9px;cursor:pointer}
-.seg button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2006}
-
-/* mağaza */
-.upg .lvl{font-size:10px;font-weight:900;color:#3a2006;background:var(--gold);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
-.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.skin{border-radius:12px;padding:8px 6px;text-align:center;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.08);cursor:pointer}
-.skin.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.25)}
-.skin .sw{height:34px;border-radius:8px;margin-bottom:6px;display:grid;place-items:center}
-.skin .sn{font-size:11px;font-weight:800}
-.skin .sp{font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:3px}
-.note{font-size:11px;color:var(--dim);text-align:center;margin:4px 0 8px;line-height:1.4}
-
-/* ---------- ALT MENÜ ---------- */
-.nav{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
-  display:flex;max-width:520px;margin:0 auto;
-  background:linear-gradient(180deg,#1f120a,#140b06);border-top:1.5px solid var(--line);
-  box-shadow:0 -6px 18px rgba(0,0,0,.45);
-}
-.nav button{flex:1;border:none;background:none;color:var(--dim);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative}
-.nav svg{width:24px;height:24px;transition:transform .15s}
-.nav b{font-size:9.5px;font-weight:800;letter-spacing:.4px}
-.nav button.on{color:#fff}
-.nav button.on svg{transform:translateY(-2px) scale(1.08)}
-.nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
-.nav .center svg{width:30px;height:30px}
-.nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #1a0e07;display:none}
-.nav .dot.on{display:block}
-
-/* ---------- AYARLAR / TOAST ---------- */
-.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
-.sheet-bg.on{display:flex}
-.sheet{width:100%;max-width:520px;padding:16px 14px calc(16px + var(--safe-b));border-radius:20px 20px 0 0;background:linear-gradient(180deg,#3a2417,#24160e);border-top:2px solid var(--line2);animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(100%)}to{transform:none}}
-.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line2);margin:-4px auto 12px}
-.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-weight:700}
-.toggle{width:50px;height:28px;border-radius:28px;background:#5a3d2a;position:relative;cursor:pointer;transition:background .15s;border:none}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
-.toggle.on{background:var(--green)}
-.toggle.on::after{left:25px}
-.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-120%);transition:transform .25s;max-width:90%;padding:10px 16px;border-radius:12px;background:#140b06;border:1.5px solid var(--gold2);font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5);text-align:center}
-.toast.on{transform:translate(-50%,0);visibility:visible}
-.toast{visibility:hidden}
-.floater{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #7a3f12,0 0 10px rgba(255,201,77,.6);animation:floatup 1.1s ease-out forwards}
-@keyframes floatup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
-.stat{position:relative}
+.stat{position:relative;flex:1;min-width:0;padding:5px 8px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.stat .sl{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.stat .sv{font-size:15px;font-weight:800;margin-top:1px;white-space:nowrap}
 .stat .sv.up{color:#5ee391}.stat .sv.down{color:#ff7a7a}
 .spark{position:absolute;right:6px;bottom:6px;width:34px;height:16px}
-.scene{cursor:pointer;touch-action:manipulation}
-.scene.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
+.boost-tag{position:absolute;top:58px;left:8px;z-index:2;font-size:10px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);border:1px solid #c4a1ff;display:none}
+.boost-tag.on{display:block}
 .energy{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:5px 8px 6px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);pointer-events:none}
 .en-top{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px}
 .en-top b{color:#fff}
@@ -252,22 +100,142 @@ body::before{
 .drop{position:fixed;z-index:49;width:10px;height:13px;pointer-events:none;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#1a1a1a;border:1.5px solid var(--gold);animation:dropfall .7s ease-in forwards}
 @keyframes dropfall{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),40px)}}
 .barrel{position:absolute;z-index:3;width:44px;height:52px;bottom:46px;display:none;cursor:pointer}
-.barrel.on{display:block;animation:bdrop .7s cubic-bezier(.3,1.4,.6,1) both, wob 1.2s .7s ease-in-out infinite}
+.barrel.on{display:block;animation:bdrop .7s cubic-bezier(.3,1.4,.6,1) both,wob 1.2s .7s ease-in-out infinite}
 .barrel::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(rgba(255,201,77,.6),transparent 65%);animation:pulse2 1s infinite}
 .barrel svg{position:relative}
 @keyframes bdrop{from{transform:translateY(-260px)}to{transform:none}}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes pulse2{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+
+/* butonlar */
+.row{display:flex;gap:8px;flex-shrink:0}
+.btn{position:relative;flex:1;border:none;border-radius:13px;color:#fff;font-family:inherit;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .06s,filter .15s}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.btn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
+.btn-orange{background:linear-gradient(180deg,#ffad5c,var(--orange) 45%,var(--orange2));border:1.5px solid #ffc88a;box-shadow:0 4px 0 #8a4210,0 6px 12px rgba(0,0,0,.3)}
+.btn-teal{background:linear-gradient(180deg,#4fe0d4,var(--teal) 45%,var(--teal2));border:1.5px solid #8df0e7;box-shadow:0 4px 0 #0b5c57,0 6px 12px rgba(0,0,0,.3)}
+.btn-green{background:linear-gradient(180deg,#5ee391,var(--green) 45%,var(--green2));border:1.5px solid #9af0bb;box-shadow:0 4px 0 #0f5e2f,0 6px 12px rgba(0,0,0,.3)}
+.btn-purple{background:linear-gradient(180deg,#c084fc,#a855f7 45%,#7c3aed);border:1.5px solid #d8b4fe;box-shadow:0 4px 0 #4c1d95}
+.btn-red{background:linear-gradient(180deg,#e86a6a,#c23a3a);border:1.5px solid #ff9a9a;box-shadow:0 4px 0 #5a1414}
+.btn:active:not(:disabled){box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.btn-big{height:56px;font-size:17px}
+.btn .sub{font-size:10px;font-weight:700;opacity:.92;text-shadow:none}
+.btn-sm{flex:none;height:36px;padding:0 12px;font-size:13px;border-radius:10px;flex-direction:row;gap:6px;white-space:nowrap}
+.btn-sm .ico{width:16px;height:16px}
+.timer{position:relative;flex-shrink:0;margin-top:10px;height:44px;border-radius:13px;overflow:hidden;cursor:pointer;background:#123a24;border:1.5px solid #7be7a5;box-shadow:0 4px 0 #0b3a1d;display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:.6px}
+.timer .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(180deg,#5ee391,var(--green) 50%,var(--green2));transition:width .9s linear}
+.timer span{position:relative;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.timer.idle .fill,.timer.full .fill{width:100%!important}
+.timer.idle{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 #0b3a1d,0 0 0 0 rgba(47,201,111,.5)}50%{box-shadow:0 4px 0 #0b3a1d,0 0 0 8px rgba(47,201,111,0)}}
+.timer.full{background:#4a3410;border-color:var(--gold);box-shadow:0 4px 0 #2a1d08}
+.timer.full .fill{background:linear-gradient(180deg,#ffd76a,var(--gold2))}
+
+/* paneller */
+.title{text-align:center;font-size:24px;font-weight:900;letter-spacing:1px;margin:4px 0 10px;color:#ffe2b0;text-shadow:0 2px 0 #7a3f12,0 4px 10px rgba(0,0,0,.4)}
+.panel{background:linear-gradient(180deg,rgba(58,36,23,.95),rgba(36,22,14,.95));border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.panel h3{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.muted{color:var(--muted);font-size:12px;font-weight:500;line-height:1.4}
+.list-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
+.list-item + .list-item{margin-top:8px}
+.li-ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(180deg,#5a3720,#3a2214);border:1px solid var(--line2);overflow:hidden}
+.li-ico svg{width:28px;height:28px}
+.li-main{flex:1;min-width:0}
+.li-t{font-size:14px;font-weight:800}
+.li-s{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.reward{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--gold)}
+.reward svg{width:14px;height:14px}
+.bar{height:6px;border-radius:6px;background:rgba(0,0,0,.4);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px}
+.badge{font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;background:rgba(255,201,77,.15);color:var(--gold);border:1px solid rgba(255,201,77,.3);white-space:nowrap}
+.done-tag{font-size:11px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.lvl{font-size:10px;font-weight:900;color:#3a2006;background:var(--gold);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
 .pack-badge{font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;background:var(--red);color:#fff;margin-left:6px;vertical-align:2px}
-.streak{display:flex;gap:4px;margin-top:4px}
-.streak i{width:14px;height:5px;border-radius:3px;background:rgba(0,0,0,.3)}
-.streak i.on{background:#ffe08a}
+.reflink{display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;color:#ffe2b0}
+.reflink span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bigreward{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bigreward .n{font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 2px 0 #7a3f12}
+.empty{text-align:center;padding:18px 8px;color:var(--dim);font-size:13px;font-weight:600;line-height:1.5}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 12px;min-height:150px}
+.pod{flex:1;max-width:110px;text-align:center}
+.pod .av{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid;background:linear-gradient(180deg,#5a3720,#3a2214)}
+.pod .nm{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:11px;font-weight:700;color:var(--gold)}
+.pod .stand{margin-top:6px;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.lb-row:nth-child(odd){background:rgba(0,0,0,.18)}
+.lb-row .rk{width:28px;text-align:center;font-weight:900;color:var(--muted)}
+.lb-row .nm{flex:1;font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .sc{font-weight:800;font-size:13px;color:var(--gold)}
+.me-row{margin-top:8px;background:linear-gradient(180deg,#6a4220,#4a2c16)!important;border:1.5px solid var(--gold2);border-radius:12px}
+.seg{display:flex;background:rgba(0,0,0,.35);border-radius:11px;padding:3px}
+.seg button{flex:1;border:none;background:none;color:var(--muted);font-family:inherit;font-weight:800;font-size:12px;padding:8px;border-radius:9px;cursor:pointer}
+.seg button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2006}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.skin{border-radius:12px;padding:8px 6px;text-align:center;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.08);cursor:pointer}
+.skin.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.25)}
+.skin .sw{height:34px;border-radius:8px;margin-bottom:6px}
+.skin .sn{font-size:11px;font-weight:800}
+.skin .sp{font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:3px}
+.field-sw{width:42px;height:42px;border-radius:11px;flex-shrink:0;border:1px solid var(--line2);position:relative;overflow:hidden}
+.note{font-size:11px;color:var(--dim);text-align:center;margin:4px 0 8px;line-height:1.4}
+
+/* alt menü */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);display:flex;max-width:520px;margin:0 auto;background:linear-gradient(180deg,#1f120a,#140b06);border-top:1.5px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+.nav button{flex:1;border:none;background:none;color:var(--dim);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative;min-width:0}
+.nav svg{width:24px;height:24px;transition:transform .15s}
+.nav b{font-size:9px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.nav button.on{color:#fff}
+.nav button.on svg{transform:translateY(-2px) scale(1.08)}
+.nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+.nav .center svg{width:30px;height:30px}
+.nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #1a0e07;display:none}
+.nav .dot.on{display:block}
+
+/* katmanlar */
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:520px;max-height:90%;overflow-y:auto;padding:16px 14px calc(16px + var(--safe-b));border-radius:20px 20px 0 0;background:linear-gradient(180deg,#3a2417,#24160e);border-top:2px solid var(--line2);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line2);margin:-4px auto 12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:14px}
+.set-row .muted{text-align:right}
+.toggle{width:50px;height:28px;border-radius:28px;background:#5a3d2a;position:relative;cursor:pointer;transition:background .15s;border:none;flex-shrink:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle.on{background:var(--green)}
+.toggle.on::after{left:25px}
+.modal-bg{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex}
+.modal{width:100%;max-width:340px;text-align:center;padding:20px 18px 18px;border-radius:22px;background:radial-gradient(120% 80% at 50% 0%,#6a4220,#2a1810 70%);border:2px solid var(--gold2);box-shadow:0 0 40px rgba(255,201,77,.35);animation:pop .35s cubic-bezier(.3,1.5,.6,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.modal .king{width:110px;height:130px;margin:-6px auto 4px;display:block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.modal h2{font-size:28px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #7a3f12;margin-bottom:6px}
+.modal p{font-size:14px;font-weight:600;color:#ffe2b0;margin-bottom:6px;line-height:1.4}
+.modal .btn{margin-top:12px;height:48px;width:100%}
+.tut{position:fixed;inset:0;z-index:70;display:none}
+.tut.on{display:block}
+.tut-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.74);border:2px solid var(--gold);transition:all .3s ease;pointer-events:none}
+.tut-card{position:fixed;left:12px;right:12px;max-width:496px;margin:0 auto;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:linear-gradient(180deg,#4a2e1c,#2a1810);border:2px solid var(--gold2);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:top .3s ease}
+.tut-card .king{width:56px;height:66px;flex-shrink:0}
+.tut-text{font-size:14px;font-weight:600;line-height:1.45;color:#fff4e6}
+.tut-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tut-dots{display:flex;gap:4px;flex:1}
+.tut-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}
+.tut-dots i.on{background:var(--gold)}
+.tut-skip{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;padding:6px}
+.loading{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(80% 60% at 50% 45%,#7a3a22,#2a170e 70%)}
+.loading.on{display:flex}
+.loading .king{width:130px;height:154px;animation:bob 1.2s ease-in-out infinite}
+.loading p{font-weight:800;color:#ffe2b0;letter-spacing:.4px}
+.toast{position:fixed;left:50%;top:14px;z-index:90;transform:translate(-50%,-120%);visibility:hidden;transition:transform .25s;max-width:90%;padding:10px 16px;border-radius:12px;background:#140b06;border:1.5px solid var(--gold2);font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.floater{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #7a3f12,0 0 10px rgba(255,201,77,.6);animation:floatup 1.1s ease-out forwards}
+@keyframes floatup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
 </style>
 </head>
 <body>
 <div id="app">
-
-  <!-- Paylaşılan ikonlar -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <symbol id="i-coin" viewBox="0 0 32 32">
@@ -288,31 +256,50 @@ body::before{
         <path d="M16 9c-3-6-9-5-8-1 .5 1.6 4 1.5 8 1zm0 0c3-6 9-5 8-1-.5 1.6-4 1.5-8 1z" fill="#e5484d" stroke="#8a1a1a" stroke-width="1.2"/>
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <linearGradient id="kOil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset=".55" stop-color="#121218"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <linearGradient id="kGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#ffc94d"/><stop offset="1" stop-color="#d98a1c"/></linearGradient>
+      <symbol id="i-king" viewBox="170 40 300 520">
+        <path d="M320 150 C300 200 188 310 188 402 A132 132 0 0 0 452 402 C452 310 340 200 320 150Z" fill="url(#kOil)" stroke="#1a0e05" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M320 150 C300 200 188 310 188 402 A132 132 0 0 0 452 402 C452 310 340 200 320 150Z" fill="none" stroke="url(#kGold)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M232 370 C236 320 266 272 296 236" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="276" cy="398" rx="27" ry="33" fill="#fff"/><ellipse cx="364" cy="398" rx="27" ry="33" fill="#fff"/>
+        <circle cx="282" cy="404" r="15" fill="#1a1a1a"/><circle cx="370" cy="404" r="15" fill="#1a1a1a"/>
+        <circle cx="288" cy="396" r="6" fill="#fff"/><circle cx="376" cy="396" r="6" fill="#fff"/>
+        <path d="M248 356 Q272 344 298 354" fill="none" stroke="#ffc94d" stroke-width="8" stroke-linecap="round"/>
+        <path d="M342 354 Q368 344 392 356" fill="none" stroke="#ffc94d" stroke-width="8" stroke-linecap="round"/>
+        <path d="M282 458 Q320 494 358 458" fill="#7a1f1f" stroke="#ffc94d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="240" cy="448" rx="16" ry="9" fill="#ff6a5a" opacity=".45"/><ellipse cx="400" cy="448" rx="16" ry="9" fill="#ff6a5a" opacity=".45"/>
+        <g transform="rotate(-8 320 160)">
+          <path d="M228 196 L214 96 L268 138 L320 70 L372 138 L426 96 L412 196 Z" fill="url(#kGold)" stroke="#6a3a08" stroke-width="9" stroke-linejoin="round"/>
+          <rect x="222" y="180" width="196" height="30" rx="10" fill="url(#kGold)" stroke="#6a3a08" stroke-width="9"/>
+          <circle cx="214" cy="92" r="13" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/><circle cx="320" cy="64" r="15" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/><circle cx="426" cy="92" r="13" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/>
+          <circle cx="320" cy="150" r="17" fill="#e5484d" stroke="#6a3a08" stroke-width="5"/>
+          <circle cx="264" cy="164" r="10" fill="#2a8ae8" stroke="#6a3a08" stroke-width="4"/><circle cx="376" cy="164" r="10" fill="#2fc96f" stroke="#6a3a08" stroke-width="4"/>
+        </g>
+      </symbol>
     </defs>
   </svg>
 
-  <!-- ================= PETROL EKRANI ================= -->
+  <!-- ================= PETROL ================= -->
   <section class="screen active" id="s-petrol">
     <div class="topbar">
-      <div class="chip"><svg class="ico"><use href="#i-coin"/></svg><div><div class="lbl">ALTIN</div><div class="val" id="coins">0</div></div></div>
-      <div class="chip"><svg class="ico"><use href="#i-oil"/></svg><div><div class="lbl">PETROL</div><div class="val" id="oilTop">0</div></div></div>
+      <div class="chip"><svg class="ico"><use href="#i-coin"/></svg><div><div class="lbl" data-i18n="coins"></div><div class="val" id="coins">0</div></div></div>
+      <div class="chip"><svg class="ico"><use href="#i-oil"/></svg><div><div class="lbl" data-i18n="oil"></div><div class="val" id="oilTop">0</div></div></div>
       <div class="spacer"></div>
-      <div class="iconbtn" data-go="rank" aria-label="Sıralama"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffc94d" stroke="#8a4f0a" stroke-width="1.4"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" fill="none" stroke="#ffc94d" stroke-width="1.6"/><path d="M10 14h4l1 4H9z" fill="#e9a52b"/><rect x="7" y="18" width="10" height="3" rx="1" fill="#ffc94d"/></svg></div>
-      <div class="iconbtn" id="openSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe2b0" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke-linecap="round"/></svg></div>
+      <div class="lvchip" id="lvChip"><div class="lv-n" id="lvNum">1</div><div><div class="lbl" data-i18n="level"></div><div class="lv-bar"><i id="lvBar"></i></div></div></div>
+      <div class="iconbtn" id="openSettings"><span class="off" id="offDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="#ffe2b0" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke-linecap="round"/></svg></div>
     </div>
 
     <div class="banner" id="daily">
       <svg class="gift"><use href="#i-gift"/></svg>
-      <div><div class="bt" id="dailyT">GÜNLÜK ÖDÜL HAZIR!</div><div class="bs" id="dailyS">Dokun ve topla</div><div class="streak" id="streakDots"></div></div>
-      <div class="cd" id="dailyCd">AL</div>
+      <div><div class="bt" id="dailyT"></div><div class="bs" id="dailyS"></div><div class="streak" id="streakDots"></div></div>
+      <div class="cd" id="dailyCd"></div>
     </div>
 
     <div class="scene" id="scene">
-      <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMax meet" id="sceneSvg">
+      <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMax meet">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop id="sk0" offset="0" stop-color="#070c2e"/><stop id="sk1" offset=".55" stop-color="#1c2b6b"/><stop id="sk2" offset=".85" stop-color="#5a3d78"/><stop id="sk3" offset="1" stop-color="#a0586a"/>
-          </linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#070c2e"/><stop id="sk1" offset=".55" stop-color="#1c2b6b"/><stop id="sk2" offset=".85" stop-color="#5a3d78"/><stop id="sk3" offset="1" stop-color="#a0586a"/></linearGradient>
           <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff6c0" stop-opacity=".9"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
           <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
           <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop id="gr0" offset="0" stop-color="#6b4128"/><stop id="gr1" offset="1" stop-color="#2e1a0f"/></linearGradient>
@@ -322,106 +309,74 @@ body::before{
         </defs>
         <rect width="360" height="260" fill="url(#sky)"/>
         <g id="stars" fill="#fff"></g>
-        <g id="sun" opacity="0">
-          <circle r="60" fill="url(#sunGlow)"/>
-          <g id="sunRays" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity=".7"></g>
-          <circle r="16" fill="#ffd24a" stroke="#fff3b0" stroke-width="2"/>
-        </g>
-        <g id="moon">
-          <circle r="46" fill="url(#moonGlow)"/>
-          <circle r="17" fill="#fbefcf"/>
-          <circle cx="-6" cy="-5" r="3" fill="#e6d6ae"/><circle cx="5" cy="6" r="2.2" fill="#e6d6ae"/><circle cx="6" cy="-7" r="1.6" fill="#e6d6ae"/>
-        </g>
+        <g id="sun" opacity="0"><circle r="60" fill="url(#sunGlow)"/><g id="sunRays" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity=".7"></g><circle r="16" fill="#ffd24a" stroke="#fff3b0" stroke-width="2"/></g>
+        <g id="moon"><circle r="46" fill="url(#moonGlow)"/><circle r="17" fill="#fbefcf"/><circle cx="-6" cy="-5" r="3" fill="#e6d6ae"/><circle cx="5" cy="6" r="2.2" fill="#e6d6ae"/><circle cx="6" cy="-7" r="1.6" fill="#e6d6ae"/></g>
         <g class="cloud" opacity=".55"><ellipse class="cl" cx="40" cy="70" rx="30" ry="6" fill="#4e5f98"/><ellipse class="cl" cx="52" cy="65" rx="14" ry="7" fill="#4e5f98"/></g>
         <g class="cloud" opacity=".4" style="animation-duration:85s;animation-delay:-40s"><ellipse class="cl" cx="40" cy="96" rx="22" ry="5" fill="#6a6fa4"/><ellipse class="cl" cx="46" cy="92" rx="10" ry="5" fill="#6a6fa4"/></g>
-        <!-- dağlar -->
-        <path d="M0 178 L40 140 L75 160 L120 118 L165 158 L200 136 L245 165 L290 128 L330 156 L360 140 L360 200 L0 200Z" fill="#2a2450" id="mtnBack"/>
-        <path d="M0 190 L50 165 L95 182 L140 160 L190 186 L235 168 L280 188 L325 170 L360 182 L360 210 L0 210Z" fill="#3b2843" id="mtnFront"/>
-        <!-- zemin -->
+        <path id="mtnBack" d="M0 178 L40 140 L75 160 L120 118 L165 158 L200 136 L245 165 L290 128 L330 156 L360 140 L360 200 L0 200Z" fill="#2a2450"/>
+        <path id="mtnFront" d="M0 190 L50 165 L95 182 L140 160 L190 186 L235 168 L280 188 L325 170 L360 182 L360 210 L0 210Z" fill="#3b2843"/>
         <path d="M0 200 Q60 194 120 199 T240 197 T360 200 L360 260 L0 260Z" fill="url(#ground)"/>
-        <path d="M0 222 Q90 216 180 221 T360 220" stroke="#4a2c1a" stroke-width="3" fill="none"/>
-        <path d="M0 240 Q90 234 180 239 T360 238" stroke="#3a2214" stroke-width="3" fill="none"/>
-        <g fill="#2a170d"><ellipse cx="30" cy="230" rx="7" ry="3"/><ellipse cx="150" cy="248" rx="9" ry="3"/><ellipse cx="270" cy="232" rx="6" ry="2.5"/><ellipse cx="340" cy="250" rx="8" ry="3"/></g>
-
-        <!-- sondaj kulesi -->
+        <g id="groundLines" fill="none" stroke-width="3">
+          <path id="gl1" d="M-10 222 Q90 216 180 221 T370 220" stroke="#4a2c1a"/>
+          <path id="gl2" d="M-10 240 Q90 234 180 239 T370 238" stroke="#3a2214"/>
+        </g>
+        <g id="rocks" fill="#2a170d"><ellipse cx="30" cy="230" rx="7" ry="3"/><ellipse cx="150" cy="248" rx="9" ry="3"/><ellipse cx="270" cy="232" rx="6" ry="2.5"/><ellipse cx="340" cy="250" rx="8" ry="3"/></g>
+        <g id="seaDeck" style="display:none">
+          <g fill="#3b4a5e" stroke="#1b2433" stroke-width="1.5"><rect x="24" y="214" width="10" height="50"/><rect x="104" y="214" width="10" height="50"/><rect x="194" y="214" width="10" height="50"/><rect x="284" y="214" width="10" height="50"/><rect x="336" y="214" width="10" height="50"/></g>
+          <g stroke="#2b3646" stroke-width="3"><line x1="29" y1="222" x2="109" y2="252"/><line x1="109" y1="222" x2="29" y2="252"/><line x1="199" y1="222" x2="289" y2="252"/><line x1="289" y1="222" x2="199" y2="252"/></g>
+          <rect x="8" y="208" width="346" height="9" rx="2" fill="#5b6b80" stroke="#e9a52b" stroke-width="1.5"/>
+        </g>
         <g id="derrick">
-          <g stroke="#c2493c" stroke-width="3" stroke-linecap="round" fill="none">
-            <line x1="30" y1="204" x2="52" y2="78"/><line x1="86" y1="204" x2="64" y2="78"/>
-          </g>
+          <g stroke="#c2493c" stroke-width="3" stroke-linecap="round" fill="none"><line x1="30" y1="204" x2="52" y2="78"/><line x1="86" y1="204" x2="64" y2="78"/></g>
           <g stroke="#9a3830" stroke-width="1.6" fill="none">
             <line x1="34" y1="180" x2="82" y2="180"/><line x1="38" y1="155" x2="78" y2="155"/><line x1="43" y1="130" x2="73" y2="130"/><line x1="47" y1="105" x2="69" y2="105"/>
-            <line x1="34" y1="180" x2="78" y2="155"/><line x1="82" y1="180" x2="38" y2="155"/>
-            <line x1="38" y1="155" x2="73" y2="130"/><line x1="78" y1="155" x2="43" y2="130"/>
-            <line x1="43" y1="130" x2="69" y2="105"/><line x1="73" y1="130" x2="47" y2="105"/>
-            <line x1="47" y1="105" x2="64" y2="80"/><line x1="69" y1="105" x2="52" y2="80"/>
+            <line x1="34" y1="180" x2="78" y2="155"/><line x1="82" y1="180" x2="38" y2="155"/><line x1="38" y1="155" x2="73" y2="130"/><line x1="78" y1="155" x2="43" y2="130"/>
+            <line x1="43" y1="130" x2="69" y2="105"/><line x1="73" y1="130" x2="47" y2="105"/><line x1="47" y1="105" x2="64" y2="80"/><line x1="69" y1="105" x2="52" y2="80"/>
           </g>
           <rect x="48" y="72" width="20" height="7" rx="2" fill="#e05a47" stroke="#7a2018"/>
-          <circle cx="58" cy="67" r="4" fill="#ff5a4a" class="lamp"/>
-          <circle cx="58" cy="67" r="9" fill="#ff5a4a" opacity=".25" class="lamp"/>
+          <circle cx="58" cy="67" r="4" fill="#ff5a4a" class="lamp"/><circle cx="58" cy="67" r="9" fill="#ff5a4a" opacity=".25" class="lamp"/>
           <rect x="22" y="202" width="72" height="7" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
         </g>
-
-        <!-- boru hattı -->
         <path d="M293 205 L293 214 L326 214 L326 208" stroke="#4b5c78" stroke-width="5" fill="none" stroke-linejoin="round"/>
-        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#1a1a1a" stroke-width="2" fill="none" class="flow" id="flowPath"/>
-
-        <!-- pompa (nodding donkey) -->
+        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#1a1a1a" stroke-width="2" fill="none" class="flow"/>
         <g id="pumpjack">
           <rect x="120" y="203" width="185" height="8" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
-          <!-- dişli kutusu -->
           <rect x="136" y="178" width="34" height="26" rx="4" fill="url(#steel)" stroke="#11182a" stroke-width="1.5"/>
           <circle cx="153" cy="186" r="5" fill="#1a2234" stroke="#e9a52b" stroke-width="1.5"/>
-          <!-- krank + karşı ağırlık (döner) -->
-          <g id="crank">
-            <path d="M153 186 L136 196 A22 22 0 0 0 148 207 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.5"/>
-            <line x1="153" y1="186" x2="170" y2="176" stroke="#8a97ad" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <!-- pitman kolu (JS ile çizilir) -->
+          <g id="crank"><path d="M153 186 L136 196 A22 22 0 0 0 148 207 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.5"/><line x1="153" y1="186" x2="170" y2="176" stroke="#8a97ad" stroke-width="4" stroke-linecap="round"/></g>
           <line id="pitman" x1="0" y1="0" x2="0" y2="0" stroke="#aeb9cc" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- A ayağı -->
-          <g stroke="url(#steel)" stroke-width="5" stroke-linecap="round">
-            <line x1="200" y1="204" x2="222" y2="128"/><line x1="244" y1="204" x2="222" y2="128"/>
-          </g>
+          <g stroke="url(#steel)" stroke-width="5" stroke-linecap="round"><line x1="200" y1="204" x2="222" y2="128"/><line x1="244" y1="204" x2="222" y2="128"/></g>
           <line x1="207" y1="178" x2="237" y2="178" stroke="#3a4a66" stroke-width="3"/>
-          <!-- balans kolu (JS ile döner) -->
           <g id="beam">
             <rect x="158" y="121" width="130" height="12" rx="4" fill="#2c3a55" stroke="#e9a52b" stroke-width="2"/>
             <line x1="166" y1="127" x2="280" y2="127" stroke="#e9a52b" stroke-width="1" opacity=".5"/>
-            <!-- at başı -->
             <path d="M284 112 Q304 116 304 136 Q304 156 290 160 L284 160 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.8"/>
             <path d="M289 120 Q299 124 299 136 Q299 148 291 152" fill="none" stroke="#ff8a6a" stroke-width="1.4" opacity=".7"/>
             <rect x="160" y="133" width="8" height="8" rx="2" fill="#8a97ad"/>
           </g>
-          <circle cx="222" cy="127" r="7" fill="#1a2234" stroke="#e9a52b" stroke-width="2.5"/>
-          <circle cx="222" cy="127" r="2.5" fill="#ffd76a"/>
-          <!-- askı teli ve parlak rot (JS ile hareket) -->
+          <circle cx="222" cy="127" r="7" fill="#1a2234" stroke="#e9a52b" stroke-width="2.5"/><circle cx="222" cy="127" r="2.5" fill="#ffd76a"/>
           <line id="bridle" x1="302" y1="150" x2="293" y2="185" stroke="#cfd6e2" stroke-width="1.6"/>
           <line id="rod" x1="293" y1="170" x2="293" y2="205" stroke="#e7ecf3" stroke-width="2.6"/>
-          <!-- kuyu başı -->
           <rect x="286" y="196" width="14" height="9" rx="2" fill="#4b5c78" stroke="#11182a"/>
           <rect x="283" y="192" width="20" height="5" rx="1.5" fill="#e9a52b" stroke="#7a4a0f"/>
         </g>
-
-        <!-- tank -->
         <g id="tank">
           <rect x="306" y="132" width="40" height="76" rx="6" fill="#33405a" stroke="#e9a52b" stroke-width="2.2"/>
-          <g clip-path="url(#tankClip)">
-            <rect id="tankFill" x="306" y="208" width="40" height="0" fill="url(#oilFill)"/>
-            <rect id="tankSurf" x="306" y="207" width="40" height="2" fill="#6b4f22" opacity=".9"/>
-          </g>
+          <g clip-path="url(#tankClip)"><rect id="tankFill" x="306" y="208" width="40" height="0" fill="url(#oilFill)"/><rect id="tankSurf" x="306" y="207" width="40" height="2" fill="#6b4f22" opacity=".9"/></g>
           <g stroke="#e9a52b" stroke-width="1" opacity=".6"><line x1="341" y1="145" x2="345" y2="145"/><line x1="341" y1="164" x2="345" y2="164"/><line x1="341" y1="183" x2="345" y2="183"/></g>
           <rect x="304" y="128" width="44" height="6" rx="2" fill="#e9a52b" stroke="#7a4a0f"/>
           <rect x="311" y="138" width="4" height="64" rx="2" fill="#fff" opacity=".08"/>
           <text id="tankLabel" x="326" y="172" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" font-family="Rubik,sans-serif">0%</text>
         </g>
+        <g id="snow" fill="#fff" style="display:none"></g>
       </svg>
-      <div class="boost-tag" id="boostTag">⚡ 2X ÜRETİM</div>
-            <div class="stats">
-        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-bolt"/></svg>GÜÇ</div><div class="sv" id="power">0</div></div>
-        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-oil"/></svg>12 SAATTE</div><div class="sv" id="perCycle">0</div></div>
-        <div class="stat"><div class="sl" id="mkLbl">PİYASA</div><div class="sv" id="mkVal">1,00x</div><svg class="spark" viewBox="0 0 34 16"><polyline id="spark" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round" points=""/></svg></div>
+      <div class="boost-tag" id="boostTag"></div>
+      <div class="stats">
+        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-bolt"/></svg><span data-i18n="power"></span></div><div class="sv" id="power">0</div></div>
+        <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-oil"/></svg><span data-i18n="perCycle"></span></div><div class="sv" id="perCycle">0</div></div>
+        <div class="stat"><div class="sl" id="mkLbl"></div><div class="sv" id="mkVal">1,00x</div><svg class="spark" viewBox="0 0 34 16"><polyline id="spark" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linejoin="round" points=""/></svg></div>
       </div>
-      <div class="energy"><div class="en-top"><span id="enLbl">⚡ DOKUN VE POMPALA</span><b id="enTxt">100/100</b></div><div class="en-bar"><i id="enFill"></i></div></div>
+      <div class="energy"><div class="en-top"><span id="enLbl"></span><b id="enTxt">100/100</b></div><div class="en-bar"><i id="enFill"></i></div></div>
       <div class="barrel" id="barrel"><svg viewBox="0 0 44 52" width="44" height="52">
         <ellipse cx="22" cy="49" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
         <rect x="6" y="6" width="32" height="42" rx="6" fill="#2f6fd4" stroke="#0f2f6a" stroke-width="2"/>
@@ -431,654 +386,1100 @@ body::before{
       </svg></div>
     </div>
 
-    <div class="row">
-      <button class="btn btn-orange btn-big" id="sellBtn">
-        <span>SAT</span><span class="sub" id="sellSub">0 petrol → 0 altın</span>
-      </button>
-      <button class="btn btn-teal btn-big" data-go="store">
-        <span>YÜKSELT</span><span class="sub">Gücünü artır</span>
-      </button>
+    <div class="row" id="sellRow">
+      <button class="btn btn-orange btn-big" id="sellBtn"><span data-i18n="sell"></span><span class="sub" id="sellSub"></span></button>
+      <button class="btn btn-teal btn-big" data-go="store"><span data-i18n="upgrade"></span><span class="sub" data-i18n="upgradeSub"></span></button>
     </div>
-
-    <div class="timer idle" id="timer"><div class="fill" id="timerFill"></div><span id="timerTxt">▶ BAŞLAT · 12:00:00</span></div>
+    <div class="timer idle" id="timer"><div class="fill" id="timerFill"></div><span id="timerTxt"></span></div>
   </section>
 
   <!-- ================= GÖREVLER ================= -->
   <section class="screen" id="s-tasks">
-    <div class="title">GÖREVLER</div>
-    <div class="panel"><h3>GÜNLÜK</h3><div id="tasksDaily"></div></div>
-    <div class="panel"><h3>BAŞARIMLAR</h3><div id="tasksMain"></div></div>
+    <div class="title" data-i18n="tTasks"></div>
+    <div class="panel"><h3 data-i18n="hDaily"></h3><div id="tasksDaily"></div></div>
+    <div class="panel"><h3 data-i18n="hAch"></h3><div id="tasksMain"></div></div>
   </section>
 
   <!-- ================= SIRALAMA ================= -->
   <section class="screen" id="s-rank">
-    <div class="title">SIRALAMA</div>
-    <div class="seg" id="rankSeg"><button class="on" data-r="week">BU HAFTA</button><button data-r="all">TÜM ZAMANLAR</button></div>
+    <div class="title" data-i18n="tRank"></div>
+    <div class="seg" id="rankSeg" style="margin-bottom:10px"><button class="on" data-r="week" data-i18n="week"></button><button data-r="all" data-i18n="allTime"></button></div>
     <div class="podium" id="podium"></div>
     <div class="panel" style="padding:6px"><div id="lbList"></div>
-      <div class="lb-row me-row"><span class="rk" id="myRank">–</span><span class="nm" id="myName">Sen</span><span class="sc" id="myScore">0</span></div>
+      <div class="lb-row me-row"><span class="rk" id="myRank">–</span><span class="nm" id="myName"></span><span class="sc" id="myScore">0</span></div>
     </div>
-    <div class="note">Bu liste şimdilik örnek oyunculardan oluşuyor. Sunucu bağlanınca gerçek oyuncular görünecek.</div>
+    <div class="note" id="rankNote"></div>
   </section>
 
   <!-- ================= ARKADAŞLAR ================= -->
   <section class="screen" id="s-friends">
-    <div class="title">ARKADAŞLAR</div>
+    <div class="title" data-i18n="tFriends"></div>
     <div class="panel">
-      <div class="bigreward">
-        <svg width="54" height="54"><use href="#i-gift"/></svg>
-        <div><div class="n">+5.000 <span style="font-size:15px">altın</span></div><div class="muted">Davet ettiğin her arkadaş için. Arkadaşın da +2.500 altınla başlar.</div></div>
-      </div>
-      <div class="reflink"><span id="refLink">…</span>
-        <button class="btn btn-teal btn-sm" id="copyRef" style="height:30px;padding:0 10px">KOPYALA</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn btn-orange btn-big" id="shareRef" style="height:50px">ARKADAŞINI DAVET ET</button></div>
+      <div class="bigreward"><svg width="54" height="54"><use href="#i-gift"/></svg>
+        <div><div class="n" id="refBig"></div><div class="muted" id="refDesc"></div></div></div>
+      <div class="reflink"><span id="refLink">…</span><button class="btn btn-teal btn-sm" id="copyRef" style="height:30px;padding:0 10px" data-i18n="copy"></button></div>
+      <div class="row" style="margin-top:10px"><button class="btn btn-orange btn-big" id="shareRef" style="height:50px" data-i18n="invite"></button></div>
     </div>
-    <div class="panel">
-      <h3>DAVET ÖDÜLLERİ</h3>
-      <div id="refTiers"></div>
-    </div>
-    <div class="panel">
-      <h3>ARKADAŞLARIN <span class="badge" id="friendCount">0</span></h3>
-      <div class="empty">Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!</div>
-    </div>
+    <div class="panel"><h3 data-i18n="hRefRewards"></h3><div id="refTiers"></div></div>
+    <div class="panel"><h3><span data-i18n="hFriends"></span> <span class="badge" id="friendCount">0</span></h3><div id="friendList"></div></div>
   </section>
 
   <!-- ================= MAĞAZA ================= -->
   <section class="screen" id="s-store">
-    <div class="title">MAĞAZA</div>
-    <div class="panel"><h3><svg width="14" height="14"><use href="#i-coin"/></svg> GELİŞTİRMELER</h3><div id="upgrades"></div></div>
-    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> ALTIN PAKETLERİ</h3><div id="packs"></div></div>
-    <div class="panel">
-      <h3><svg width="14" height="14"><use href="#i-star"/></svg> HIZLANDIRICI</h3>
+    <div class="title" data-i18n="tStore"></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-coin"/></svg> <span data-i18n="hUpg"></span></h3><div id="upgrades"></div></div>
+    <div class="panel"><h3>🗺 <span data-i18n="hFields"></span></h3><div id="fields"></div></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hPacks"></span></h3><div id="packs"></div></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hBoost"></span></h3>
       <div class="list-item">
         <div class="li-ico" style="background:linear-gradient(180deg,#a855f7,#6d28d9);border-color:#c4a1ff"><svg><use href="#i-bolt"/></svg></div>
-        <div class="li-main"><div class="li-t">2X Üretim · 24 saat</div><div class="li-s" id="boostInfo">Pompan iki kat hızlı çalışır</div></div>
+        <div class="li-main"><div class="li-t" data-i18n="boostT"></div><div class="li-s" id="boostInfo"></div></div>
         <button class="btn btn-purple btn-sm" id="buyBoost"><svg class="ico"><use href="#i-star"/></svg>50</button>
       </div>
     </div>
-    <div class="panel">
-      <h3>POMPA GÖRÜNÜMÜ</h3>
-      <div class="skins" id="skins"></div>
-    </div>
-    <div class="note">⭐ Telegram Stars ödemeleri bot sunucusu bağlandığında çalışır.</div>
+    <div class="panel"><h3 data-i18n="hSkins"></h3><div class="skins" id="skins"></div></div>
+    <div class="note" data-i18n="starsNote"></div>
   </section>
 
-  <!-- ================= ALT MENÜ ================= -->
   <nav class="nav" id="nav">
-    <button data-go="tasks"><span class="dot" id="taskDot"></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l2 2 4-4M9 16h6"/></svg><b>GÖREVLER</b></button>
-    <button data-go="rank">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="12" width="5" height="9" rx="1"/><rect x="9.5" y="6" width="5" height="15" rx="1"/><rect x="16" y="9" width="5" height="12" rx="1"/></svg><b>SIRALAMA</b></button>
-    <button data-go="petrol" class="center on">
-      <svg viewBox="0 0 32 32"><use href="#i-oil"/></svg><b>PETROL</b></button>
-    <button data-go="friends">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.7 0 4.5 1.9 4.5 4.6"/></svg><b>ARKADAŞLAR</b></button>
-    <button data-go="store">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9 5 4h14l2 5"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><b>MAĞAZA</b></button>
+    <button data-go="tasks"><span class="dot" id="taskDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l2 2 4-4M9 16h6"/></svg><b data-i18n="navTasks"></b></button>
+    <button data-go="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="12" width="5" height="9" rx="1"/><rect x="9.5" y="6" width="5" height="15" rx="1"/><rect x="16" y="9" width="5" height="12" rx="1"/></svg><b data-i18n="navRank"></b></button>
+    <button data-go="petrol" class="center on"><svg viewBox="0 0 32 32"><use href="#i-oil"/></svg><b data-i18n="navOil"></b></button>
+    <button data-go="friends"><span class="dot" id="friendDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.7 0 4.5 1.9 4.5 4.6"/></svg><b data-i18n="navFriends"></b></button>
+    <button data-go="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9 5 4h14l2 5"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><b data-i18n="navStore"></b></button>
   </nav>
 </div>
 
-<!-- AYARLAR -->
-<div class="sheet-bg" id="settings">
-  <div class="sheet">
-    <div class="grab"></div>
-    <div class="title" style="font-size:20px;margin-top:0">AYARLAR</div>
-    <div class="set-row">Ses efektleri <button class="toggle" data-set="sound"></button></div>
-    <div class="set-row">Titreşim <button class="toggle" data-set="haptic"></button></div>
-    <div class="set-row">Saat dilimi <span class="muted" id="setTz">–</span></div>
-    <div class="set-row" style="border:none">Oyuncu <span class="muted" id="setUser">Misafir</span></div>
-    <div class="row" style="margin-top:12px"><button class="btn btn-orange btn-big" id="resetBtn" style="height:46px;font-size:14px;background:linear-gradient(180deg,#e86a6a,#c23a3a);border-color:#ff9a9a;box-shadow:0 4px 0 #5a1414">İLERLEMEYİ SIFIRLA</button></div>
-  </div>
+<div class="sheet-bg" id="settings"><div class="sheet">
+  <div class="grab"></div>
+  <div class="title" style="font-size:20px;margin-top:0" data-i18n="tSettings"></div>
+  <div class="set-row"><span data-i18n="sSound"></span><button class="toggle" data-set="sound"></button></div>
+  <div class="set-row"><span data-i18n="sHaptic"></span><button class="toggle" data-set="haptic"></button></div>
+  <div class="set-row"><span data-i18n="sLang"></span><div class="seg" id="langSeg" style="width:120px"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
+  <div class="set-row"><span data-i18n="sTz"></span><span class="muted" id="setTz">–</span></div>
+  <div class="set-row"><span data-i18n="sPlayer"></span><span class="muted" id="setUser">–</span></div>
+  <div class="set-row"><span data-i18n="sServer"></span><span class="muted" id="setSrv">–</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn btn-teal btn-big" id="howTo" style="height:46px;font-size:14px" data-i18n="howTo"></button></div>
+  <div class="row" style="margin-top:12px" id="resetRow"><button class="btn btn-red btn-big" id="resetBtn" style="height:46px;font-size:14px" data-i18n="reset"></button></div>
+</div></div>
+
+<div class="modal-bg" id="modal"><div class="modal" id="modalBox"></div></div>
+
+<div class="tut" id="tut"><div class="tut-hole" id="tutHole"></div>
+  <div class="tut-card" id="tutCard"><svg class="king"><use href="#i-king"/></svg>
+    <div style="flex:1"><div class="tut-text" id="tutText"></div>
+      <div class="tut-foot"><span class="tut-dots" id="tutDots"></span><button class="tut-skip" id="tutSkip" data-i18n="skip"></button><button class="btn btn-green btn-sm" id="tutNext"></button></div></div></div>
 </div>
+
+<div class="loading" id="loading"><svg class="king"><use href="#i-king"/></svg><p data-i18n="loading"></p></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   AYARLAR — oyunun ekonomisini buradan değiştirebilirsin
-   ========================================================= */
-const CONFIG = {
-  BOT_USERNAME: "PetrolKraliTR_bot",   // BotFather'da açtığın botun kullanıcı adı
-  CYCLE_SECONDS: 12 * 60 * 60,      // bir üretim döngüsü: 12 saat
-  START_POWER: 1000,                // başlangıç gücü
-  OIL_PER_POWER_PER_HOUR: 0.03,     // 1000 güç = saatte 30 petrol
-  OIL_TO_COIN: 1,                   // 1 petrol = 1 altın
-  DAILY_REWARD: 150,
-  STORAGE_KEY: "petrol_save_v1",
-  ENERGY_MAX: 100,                  // dokunma enerjisi
-  ENERGY_REGEN_SEC: 4,              // 4 saniyede 1 enerji dolar
-  CRIT_CHANCE: 0.04,                // dokunuşta %4 ihtimalle 10 kat "fışkırma"
-  MARKET_SLOT_MIN: 5,               // petrol fiyatı 5 dakikada bir değişir
-  // Bot sunucusu Stars faturası ürettiğinde bağlantıları buraya gelir (createInvoiceLink)
-  INVOICE_LINKS: { boost:"", gold:"", pack_s:"", pack_m:"", pack_l:"" },
+/* =====================================================================
+   OYUN ÇEKİRDEĞİ — oyun (index.html) ve sunucu (worker.js) AYNI kodu kullanır.
+   Ekonomiyi değiştirmek istersen burayı değiştir, sonra iki dosyayı da güncelle.
+   ===================================================================== */
+const ECON = {
+  CYCLE_SECONDS: 12 * 60 * 60,     // bir üretim döngüsü: 12 saat
+  START_POWER: 1000,               // başlangıç gücü
+  OIL_PER_POWER_PER_HOUR: 0.03,    // 1000 güç = saatte 30 petrol
+  OIL_TO_COIN: 1,                  // 1 petrol = 1 altın (piyasa çarpanından önce)
+  ENERGY_MAX: 100,                 // dokunma enerjisi
+  ENERGY_REGEN_SEC: 4,             // 4 saniyede 1 enerji
+  CRIT_CHANCE: 0.04,               // dokunuşta %4 "fışkırma"
+  CRIT_MULT: 10,                   // fışkırma = 10 kat
+  MARKET_SLOT_MIN: 5,              // petrol fiyatı 5 dakikada bir değişir
+  BARREL_MIN_GAP_SEC: 30,          // iki fıçı arasında en az 30 sn
+  REF_BONUS_NEW: 2500,             // davetle gelen oyuncuya
+  REF_BONUS_INVITER: 5000,         // davet edene
+  MAX_LEVEL: 50,
 };
 
-/* Geliştirmeler: altınla alınır, güç verir. Fiyat her seviyede katlanır. */
+/* Geliştirmeler (altınla). kind: power = güç, tap = dokunuş, energy = enerji deposu */
 const UPGRADES = [
-  { id:"motor",   name:"Pompa Motoru",   desc:"+250 güç",    power:250,   base:60,    mult:1.45, icon:"motor" },
-  { id:"drill",   name:"Derin Sondaj",   desc:"+1.200 güç",  power:1200,  base:400,   mult:1.55, icon:"drill" },
-  { id:"refine",  name:"Mini Rafineri",  desc:"+6.000 güç",  power:6000,  base:2500,  mult:1.65, icon:"refine" },
-  { id:"field",   name:"Petrol Sahası", desc:"+30.000 güç", power:30000, base:15000, mult:1.75, icon:"field" },
+  { id: "motor",  kind: "power",  power: 250,   base: 60,    mult: 1.45 },
+  { id: "drill",  kind: "power",  power: 1200,  base: 400,   mult: 1.55 },
+  { id: "refine", kind: "power",  power: 6000,  base: 2500,  mult: 1.65 },
+  { id: "rig",    kind: "power",  power: 30000, base: 15000, mult: 1.75 },
+  { id: "hands",  kind: "tap",    base: 150, mult: 1.9, max: 15 },   // her seviye dokunuş +%50
+  { id: "tank",   kind: "energy", base: 300, mult: 1.8, max: 10 },   // her seviye +25 enerji
 ];
+
+/* Sahalar: her saha tüm üretimi ve dokunuşu katlar, sahne görünümü değişir */
+const FIELDS = [
+  { id: "desert", mult: 1,   cost: 0,      level: 1 },
+  { id: "sea",    mult: 2.5, cost: 12000,  level: 5 },
+  { id: "arctic", mult: 6,   cost: 120000, level: 15 },
+];
+
+/* Pompa görünümleri */
 const SKINS = [
-  { id:"classic", name:"Klasik", main:"#c23a3a", base:"#e9a52b", price:0 },
-  { id:"ocean",   name:"Okyanus", main:"#2a7fd4", base:"#7fd0ff", price:0, unlockLevel:5 },
-  { id:"gold",    name:"Altın",   main:"#ffc94d", base:"#fff1b0", stars:100 },
+  { id: "classic", main: "#c23a3a", base: "#e9a52b" },
+  { id: "ocean",   main: "#2a7fd4", base: "#7fd0ff", unlockLevel: 5 },   // 5 geliştirme
+  { id: "gold",    main: "#ffc94d", base: "#fff1b0", stars: 100 },
 ];
 
-/* 7 günlük seri: her gün bir öncekinden fazla. Bir gün kaçırılırsa 1. güne döner. */
+/* Telegram Stars ile satılanlar (tek yönlü: Stars → oyun içi) */
+const STARS_ITEMS = {
+  boost:  { stars: 50 },
+  gold:   { stars: 100 },               // altın pompa görünümü
+  pack_s: { stars: 25,  coins: 3000 },
+  pack_m: { stars: 100, coins: 15000 },
+  pack_l: { stars: 250, coins: 45000 },
+};
+
+/* 7 günlük seri */
 const STREAK = [150, 250, 400, 600, 900, 1300, 2000];
-/* Telegram Stars ile satılan altın paketleri (tek yönlü: Stars → altın) */
-const PACKS = [
-  { id:"pack_s", name:"Kese",   gold:3000,  stars:25 },
-  { id:"pack_m", name:"Sandık", gold:15000, stars:100, badge:"POPÜLER" },
-  { id:"pack_l", name:"Kasa",   gold:45000, stars:250, badge:"EN İYİ" },
+
+/* Görevler */
+const TASKS = [
+  { id: "first",    goal: 1,     reward: 100,   prog: S => Math.min(S.cycles, 1) },
+  { id: "tap100",   goal: 100,   reward: 200,   prog: S => S.taps },
+  { id: "barrel3",  goal: 3,     reward: 600,   prog: S => S.barrels },
+  { id: "sell500",  goal: 500,   reward: 300,   prog: S => S.totalSold },
+  { id: "trader",   goal: 1,     reward: 1000,  prog: S => (S.bestPrice >= 1.3 ? 1 : 0) },
+  { id: "lvl5",     goal: 5,     reward: 800,   prog: S => totalLevels(S) },
+  { id: "channel",  goal: 1,     reward: 500,   prog: S => (S.flags.channel ? 1 : 0), link: true },
+  { id: "sell5k",   goal: 5000,  reward: 2500,  prog: S => S.totalSold },
+  { id: "tap1000",  goal: 1000,  reward: 3000,  prog: S => S.taps },
+  { id: "power10k", goal: 10000, reward: 4000,  prog: S => powerOf(S) },
+  { id: "sea",      goal: 1,     reward: 5000,  prog: S => (S.fields.includes("sea") ? 1 : 0) },
+  { id: "ref1",     goal: 1,     reward: 3000,  prog: S => S.refCount, ref: true },
+  { id: "ref3",     goal: 3,     reward: 10000, prog: S => S.refCount, ref: true },
+  { id: "ref10",    goal: 10,    reward: 50000, prog: S => S.refCount, ref: true },
 ];
 
-/* ---------------- Telegram ---------------- */
-const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined ? window.Telegram.WebApp : null;
-const inTelegram = !!(tg && tg.initData);
-if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor("#2a170e"); tg.setBackgroundColor && tg.setBackgroundColor("#2a170e"); } catch(e){} }
-const tgUser = inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-const userId = tgUser ? tgUser.id : "demo";
-const userName = tgUser ? (tgUser.first_name || tgUser.username || "Oyuncu") : "Sen";
-
-/* ---------------- Kayıt ---------------- */
-const fresh = () => ({
-  coins: 0, oil: 0, power: CONFIG.START_POWER,
-  startTime: null, lastTick: null,
-  lvl: {}, totalOil: 0, totalSold: 0, weekScore: 0, weekId: weekKey(),
-  lastDaily: 0, boostUntil: 0, skin: "classic", ownedSkins: ["classic"],
-  claimed: {}, cycles: 0,
-  energy: 100, energyAt: 0, streak: 0, taps: 0, barrels: 0, bestPrice: 0,
-  settings: { sound: true, haptic: true },
-});
-function weekKey(){ const d=new Date(); const j=new Date(d.getFullYear(),0,1); return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7); }
-let S;
-function load(){
-  try { const raw = localStorage.getItem(CONFIG.STORAGE_KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); }
-  catch(e){ S = fresh(); }
-  if (S.weekId !== weekKey()) { S.weekId = weekKey(); S.weekScore = 0; }
+/* ---------- yardımcılar ---------- */
+function weekKey(now) { return Math.floor((now / 864e5 + 3) / 7); }   // pazartesi başlayan hafta no
+function lvlOf(S, id) { return (S.lvl && S.lvl[id]) || 0; }
+function costOf(S, u) { return Math.round(u.base * Math.pow(u.mult, lvlOf(S, u.id))); }
+function totalLevels(S) { return UPGRADES.reduce((a, u) => a + lvlOf(S, u.id), 0); }
+function powerOf(S) { return UPGRADES.reduce((a, u) => a + (u.kind === "power" ? lvlOf(S, u.id) * u.power : 0), ECON.START_POWER); }
+function bestField(S) { let f = FIELDS[0]; for (const x of FIELDS) if (S.fields.includes(x.id)) f = x; return f; }
+function fieldMult(S) { return bestField(S).mult; }
+function boosted(S, now) { return now < (S.boostUntil || 0); }
+function ratePerSec(S, now) { return powerOf(S) * ECON.OIL_PER_POWER_PER_HOUR / 3600 * fieldMult(S) * (boosted(S, now) ? 2 : 1); }
+function capacity(S, now) { return ratePerSec(S, now) * ECON.CYCLE_SECONDS; }
+function energyMax(S) { return ECON.ENERGY_MAX + 25 * lvlOf(S, "tank"); }
+function energyNow(S, now) { return Math.min(energyMax(S), S.energy + Math.max(0, now - S.energyAt) / 1000 / ECON.ENERGY_REGEN_SEC); }
+function tapValue(S, now) {
+  return Math.max(1, Math.round(Math.max(1, Math.round(powerOf(S) / 1000)) * (1 + 0.5 * lvlOf(S, "hands")) * fieldMult(S))) * (boosted(S, now) ? 2 : 1);
 }
-function save(){ try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(S)); } catch(e){} }
-
-/* ---------------- Yardımcılar ---------------- */
-const $ = id => document.getElementById(id);
-const fmt = n => Math.floor(n).toLocaleString("tr-TR");
-const fmt1 = n => n < 100 ? n.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1}) : fmt(n);
-const pad = n => String(n).padStart(2,"0");
-const hms = s => { s=Math.max(0,Math.ceil(s)); return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60); };
-const boosted = () => Date.now() < S.boostUntil;
-const ratePerSec = () => S.power * CONFIG.OIL_PER_POWER_PER_HOUR / 3600 * (boosted() ? 2 : 1);
-const capacity = () => S.power * CONFIG.OIL_PER_POWER_PER_HOUR * (CONFIG.CYCLE_SECONDS/3600) * (boosted()?2:1);
-const lvlOf = id => S.lvl[id] || 0;
-const costOf = u => Math.round(u.base * Math.pow(u.mult, lvlOf(u.id)));
-const totalLevels = () => UPGRADES.reduce((a,u)=>a+lvlOf(u.id),0);
-const energyNow = () => Math.min(CONFIG.ENERGY_MAX, S.energy + (Date.now()-S.energyAt)/1000/CONFIG.ENERGY_REGEN_SEC);
-const tapValue = () => Math.max(1, Math.round(S.power/1000)) * (boosted()?2:1);
-const slotNow = () => Math.floor(Date.now()/(CONFIG.MARKET_SLOT_MIN*60e3));
-/* Herkes için aynı fiyat: zamana bağlı, 0,60x – 1,60x arası dalgalanır */
-function marketMult(slot){
-  const n = Math.abs((Math.sin(slot*12.9898)*43758.5453)%1);
-  const m = 1 + 0.28*Math.sin(slot*0.7) + 0.16*Math.sin(slot*1.9+2) + 0.18*(n-0.5);
-  return Math.round(Math.min(1.6, Math.max(0.6, m))*100)/100;
+function running(S, now) { return S.startTime != null && now < S.startTime + ECON.CYCLE_SECONDS * 1000; }
+function finished(S, now) { return S.startTime != null && !running(S, now); }
+function slotAt(now) { return Math.floor(now / (ECON.MARKET_SLOT_MIN * 60e3)); }
+/* Herkes için aynı fiyat: zamana bağlı, 0,60x – 1,60x */
+function marketMult(slot) {
+  const n = Math.abs((Math.sin(slot * 12.9898) * 43758.5453) % 1);
+  const m = 1 + 0.28 * Math.sin(slot * 0.7) + 0.16 * Math.sin(slot * 1.9 + 2) + 0.18 * (n - 0.5);
+  return Math.round(Math.min(1.6, Math.max(0.6, m)) * 100) / 100;
 }
-const nextStreakDay = () => (!S.streak || Date.now()-S.lastDaily > 2*864e5) ? 1 : S.streak%7+1;
+function xpNeed(level) { return level <= 1 ? 0 : Math.round(300 * Math.pow(level - 1, 2.2)); }
+function nextStreakDay(S, now) { return (!S.streak || now - S.lastDaily > 2 * 864e5) ? 1 : (S.streak % 7) + 1; }
+function skinOwned(S, k) { return S.ownedSkins.includes(k.id) || (!!k.unlockLevel && totalLevels(S) >= k.unlockLevel); }
 
-let toastT;
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2200); }
-function haptic(type="light"){ if(!S.settings.haptic) return; try{ if(tg&&tg.HapticFeedback){ type==="success"?tg.HapticFeedback.notificationOccurred("success"):tg.HapticFeedback.impactOccurred(type);} else if(navigator.vibrate) navigator.vibrate(type==="success"?[15,40,15]:10);}catch(e){} }
-let actx;
-function sfx(kind){
-  if(!S.settings.sound) return;
-  try{
-    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    const notes = kind==="coin"?[880,1320]:kind==="up"?[523,659,784]:kind==="tap"?[240+Math.random()*80]:[440];
-    notes.forEach((f,i)=>{ const o=actx.createOscillator(), g=actx.createGain(); o.type="triangle"; o.frequency.value=f;
-      const t=actx.currentTime+i*0.07; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+0.18); });
-  }catch(e){}
+function newState(now) {
+  return {
+    v: 2, coins: 0, oil: 0, startTime: null, lastTick: null,
+    lvl: {}, fields: ["desert"], xp: 0, level: 1,
+    totalSold: 0, weekScore: 0, weekId: weekKey(now),
+    lastDaily: 0, streak: 0, boostUntil: 0,
+    skin: "classic", ownedSkins: ["classic"],
+    claimed: {}, flags: {}, cycles: 0,
+    energy: ECON.ENERGY_MAX, energyAt: now,
+    taps: 0, barrels: 0, lastBarrel: 0, bestPrice: 0,
+    refCount: 0, tutorial: 0, created: now, savedAt: now,
+  };
 }
-function floatText(el, text){
-  const r = el.getBoundingClientRect(); const f=document.createElement("div");
-  f.className="floater"; f.textContent=text; f.style.left=(r.left+r.width/2)+"px"; f.style.top=(r.top-6)+"px";
-  document.body.appendChild(f); setTimeout(()=>f.remove(),1100);
+/* Eksik alanları tamamlar, haftalık puanı sıfırlar */
+function normalize(S, now) {
+  const d = newState(now);
+  for (const k in d) if (S[k] === undefined || S[k] === null && d[k] !== null) S[k] = d[k];
+  if (S.lvl.field && !S.lvl.rig) { S.lvl.rig = S.lvl.field; delete S.lvl.field; }   // eski kayıt
+  if (!S.fields.includes("desert")) S.fields.unshift("desert");
+  if (S.weekId !== weekKey(now)) { S.weekId = weekKey(now); S.weekScore = 0; }
+  return S;
 }
-
-/* ---------------- Üretim ---------------- */
-function produce(){
+/* Pompa üretimi: son hesaplamadan bu yana geçen süre kadar petrol ekler (tank dolunca durur) */
+function produce(S, now) {
   if (S.startTime == null) return;
-  const now = Date.now();
-  const end = Math.min(now, S.startTime + CONFIG.CYCLE_SECONDS*1000);
-  const from = S.lastTick ?? S.startTime;
+  const end = Math.min(now, S.startTime + ECON.CYCLE_SECONDS * 1000);
+  const from = S.lastTick == null ? S.startTime : S.lastTick;
   if (end > from) {
-    const add = (end - from)/1000 * ratePerSec();
-    const cap = capacity();
-    if (S.oil < cap) S.oil = Math.min(S.oil + add, cap);   // tank dolunca üretim durur
+    const cap = capacity(S, now);
+    if (S.oil < cap) S.oil = Math.min(S.oil + (end - from) / 1000 * ratePerSec(S, now), cap);
     S.lastTick = end;
   }
 }
-const running = () => S.startTime != null && Date.now() < S.startTime + CONFIG.CYCLE_SECONDS*1000;
-const finished = () => S.startTime != null && !running();
-
-function startCycle(){
-  if (running()) return;
-  if (S.oil >= capacity()*0.999) { toast("Tank dolu! Önce petrolünü sat."); haptic("light"); return; }
-  S.startTime = Date.now(); S.lastTick = S.startTime; S.cycles++;
-  haptic("medium"); sfx("up"); toast("Pompa çalışıyor! 12 saat boyunca petrol çıkaracak.");
-  save(); render();
+function levelUps(S) {
+  const got = [];
+  while (S.level < ECON.MAX_LEVEL && S.xp >= xpNeed(S.level + 1)) { S.level++; S.coins += 100 * S.level; got.push(S.level); }
+  return got;
 }
-function sell(silent){
-  produce();
-  const amt = Math.floor(S.oil);
-  if (amt <= 0) { if(!silent) toast("Satacak petrol yok. Biraz bekle!"); return; }
-  const price = marketMult(slotNow());
-  const gain = Math.round(amt * CONFIG.OIL_TO_COIN * price);
-  S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += gain;
-  S.bestPrice = Math.max(S.bestPrice||0, price);
-  if(!silent){ floatText($("sellBtn"), "+"+fmt(gain)); haptic("success"); sfx("coin"); }
-  save(); render();
-}
-function buyUpgrade(u){
-  const c = costOf(u);
-  if (S.coins < c) { toast("Yeterli altının yok."); haptic("light"); return; }
-  produce();                 // eski hızla biriken petrolü önce hesapla
-  S.coins -= c; S.lvl[u.id] = lvlOf(u.id)+1; S.power += u.power;
-  haptic("success"); sfx("up"); toast(u.name+" seviye "+S.lvl[u.id]+"! +"+fmt(u.power)+" güç");
-  save(); render();
+/* Stars ile alınan bir ürünü oyuncuya verir */
+function grant(S, item, now) {
+  normalize(S, now);
+  const it = STARS_ITEMS[item]; if (!it) return false;
+  if (it.coins) S.coins += it.coins;
+  if (item === "boost") { produce(S, now); S.boostUntil = Math.max(now, S.boostUntil || 0) + 864e5; }
+  if (item === "gold") { if (!S.ownedSkins.includes("gold")) S.ownedSkins.push("gold"); S.skin = "gold"; }
+  return true;
 }
 
-/* ---------------- Telegram Stars ---------------- */
-// Gerçek ödeme için: botun sunucusu createInvoiceLink ile bir fatura bağlantısı üretir,
-// burada tg.openInvoice(link) ile açılır. Sunucu yokken sadece bilgi gösteriyoruz.
-function buyWithStars(item, onPaid){
-  const link = (CONFIG.INVOICE_LINKS||{})[item.id];
-  if (inTelegram && link) {
-    tg.openInvoice(link, status => { if (status === "paid") onPaid(); });
-  } else {
-    toast("⭐ Stars ödemesi için bot sunucusu gerekiyor (sonraki adım).");
+/* ---------- AKSİYONLAR: oyuncunun yapabileceği her şey buradan geçer ----------
+   Sunucu aynı fonksiyonu kendi saatiyle çalıştırır; böylece hile yapılamaz.     */
+function apply(S, a, now, opts) {
+  opts = opts || {};
+  normalize(S, now);
+  const ok = x => Object.assign({ ok: true }, x || {});
+  const err = e => ({ ok: false, err: e });
+  switch (a && a.type) {
+    case "start": {
+      produce(S, now);
+      if (running(S, now)) return err("running");
+      if (S.oil >= capacity(S, now) * 0.999) return err("tankFull");
+      S.startTime = now; S.lastTick = now; S.cycles++;
+      return ok();
+    }
+    case "taps": {
+      let n = Math.max(0, Math.floor(Number(a.n) || 0));
+      const en = energyNow(S, now);
+      n = Math.min(n, Math.floor(en + 1e-6));
+      if (n <= 0) return err("noEnergy");
+      const c = Math.min(Math.max(0, Math.floor(Number(a.crits) || 0)), Math.floor(n * 0.12) + 1, n);
+      produce(S, now);
+      S.energy = en - n; S.energyAt = now;
+      const v = tapValue(S, now);
+      const gain = v * (n - c) + v * ECON.CRIT_MULT * c;
+      S.oil += gain; S.taps += n;
+      return ok({ gain });
+    }
+    case "sell": {
+      produce(S, now);
+      const amt = Math.floor(S.oil);
+      if (amt <= 0) return err("nothingToSell");
+      const price = marketMult(slotAt(now));
+      const gain = Math.round(amt * ECON.OIL_TO_COIN * price);
+      S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += gain; S.xp += gain;
+      S.bestPrice = Math.max(S.bestPrice || 0, price);
+      return ok({ gain, price, amt, levels: levelUps(S) });
+    }
+    case "buy": {
+      const u = UPGRADES.find(x => x.id === a.id); if (!u) return err("bad");
+      if (u.max && lvlOf(S, u.id) >= u.max) return err("maxed");
+      const c = costOf(S, u); if (S.coins < c) return err("noCoins");
+      produce(S, now);                            // eski hızla biriken petrolü önce hesapla
+      S.coins -= c; S.lvl[u.id] = lvlOf(S, u.id) + 1;
+      return ok();
+    }
+    case "field": {
+      const f = FIELDS.find(x => x.id === a.id); if (!f) return err("bad");
+      if (S.fields.includes(f.id)) return err("owned");
+      if (S.level < f.level) return err("needLevel");
+      if (S.coins < f.cost) return err("noCoins");
+      produce(S, now);
+      S.coins -= f.cost; S.fields.push(f.id);
+      return ok();
+    }
+    case "daily": {
+      if (now - S.lastDaily < 864e5) return err("notYet");
+      const d = nextStreakDay(S, now), gain = STREAK[d - 1];
+      S.streak = d; S.lastDaily = now; S.coins += gain;
+      return ok({ gain, day: d });
+    }
+    case "task": {
+      const t = TASKS.find(x => x.id === a.id); if (!t) return err("bad");
+      if (S.claimed[t.id]) return err("claimed");
+      if (t.prog(S) < t.goal) return err("notDone");
+      S.claimed[t.id] = true; S.coins += t.reward;
+      return ok({ gain: t.reward });
+    }
+    case "visit": {
+      if (a.id === "channel" && opts.trustVisit) S.flags.channel = true;
+      return ok();
+    }
+    case "barrel": {
+      if (now - S.lastBarrel < ECON.BARREL_MIN_GAP_SEC * 1000) return err("tooSoon");
+      const gain = Math.max(50, Math.round(capacity(S, now) * 0.15));
+      S.coins += gain; S.barrels++; S.lastBarrel = now;
+      return ok({ gain });
+    }
+    case "skin": {
+      const k = SKINS.find(x => x.id === a.id); if (!k) return err("bad");
+      if (!skinOwned(S, k)) return err("locked");
+      S.skin = k.id; return ok();
+    }
+    case "tutorial": { S.tutorial = Math.max(S.tutorial || 0, Math.floor(Number(a.step) || 0)); return ok(); }
+    case "reset": {
+      const keep = { refCount: S.refCount, ownedSkins: S.ownedSkins, created: S.created, tutorial: S.tutorial };
+      for (const k of Object.keys(S)) delete S[k];
+      Object.assign(S, newState(now), keep, { skin: "classic" });
+      return ok();
+    }
   }
+  return err("bad");
 }
 
-/* ---------------- Görevler ---------------- */
-function tasks(){
-  return {
-    daily: [
-      { id:"daily", t:"Günlük seri", s:"7 gün üst üste gel, ödül büyüsün", reward: Date.now()-S.lastDaily >= 864e5 ? STREAK[nextStreakDay()-1] : STREAK[S.streak%7], type:"coin",
-        ready: Date.now()-S.lastDaily >= 864e5, done: Date.now()-S.lastDaily < 864e5, action: claimDaily },
-    ],
-    main: [
-      { id:"first", t:"İlk üretim", s:"Pompayı bir kez çalıştır", reward:100, prog:Math.min(S.cycles,1), goal:1 },
-      { id:"tap100", t:"Pompacı", s:"Pompaya 100 kez dokun", reward:200, prog:S.taps, goal:100 },
-      { id:"barrel3", t:"Fıçı Avcısı", s:"Düşen 3 fıçıyı yakala", reward:600, prog:S.barrels, goal:3 },
-      { id:"trader", t:"Fırsatçı", s:"Piyasa 1,30x üstündeyken sat", reward:1000, prog:S.bestPrice>=1.3?1:0, goal:1 },
-      { id:"tap1000", t:"Demir Bilek", s:"Pompaya 1.000 kez dokun", reward:3000, prog:S.taps, goal:1000 },
-      { id:"sell500", t:"Tüccar", s:"Toplam 500 petrol sat", reward:300, prog:S.totalSold, goal:500 },
-      { id:"lvl5", t:"Mühendis", s:"5 geliştirme satın al", reward:800, prog:totalLevels(), goal:5 },
-      { id:"channel", t:"Kanala katıl", s:"Duyuru kanalımızı takip et", reward:500, link:"https://t.me/telegram" },
-      { id:"sell5k", t:"Petrol Baronu", s:"Toplam 5.000 petrol sat", reward:2500, prog:S.totalSold, goal:5000 },
-      { id:"power10k", t:"Güç Merkezi", s:"10.000 güce ulaş", reward:4000, prog:S.power, goal:10000 },
-    ]
-  };
-}
-function claimDaily(){
-  if (Date.now()-S.lastDaily < 864e5) return;
-  const day = nextStreakDay(), rw = STREAK[day-1];
-  S.streak = day; S.lastDaily = Date.now(); S.coins += rw;
-  floatText($("daily"), "+"+fmt(rw)); toast("Gün "+day+"/7 ödülü: +"+fmt(rw)+" altın"); haptic("success"); sfx("coin"); save(); render();
-}
-function claimTask(t){
-  if (S.claimed[t.id]) return;
-  if (t.link && !S.claimed["_open_"+t.id]) {
-    S.claimed["_open_"+t.id] = true; save();
-    if (inTelegram) tg.openTelegramLink(t.link); else window.open(t.link,"_blank");
-    setTimeout(render, 400); return;
-  }
-  S.claimed[t.id] = true; S.coins += t.reward;
-  haptic("success"); sfx("coin"); toast("+"+fmt(t.reward)+" altın kazandın!"); save(); render();
-}
-function taskHTML(t){
-  const isLink = !!t.link;
-  const complete = isLink ? !!S.claimed["_open_"+t.id] : (t.goal ? t.prog >= t.goal : t.ready);
-  const claimed = t.id==="daily" ? t.done : !!S.claimed[t.id];
-  let right;
-  if (claimed) right = `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${t.id==="daily"?hms((864e5-(Date.now()-S.lastDaily))/1000):"ALINDI"}</span>`;
-  else if (complete) right = `<button class="btn btn-green btn-sm" data-task="${t.id}">AL</button>`;
-  else if (isLink) right = `<button class="btn btn-teal btn-sm" data-task="${t.id}">GİT</button>`;
-  else right = `<span class="badge">${fmt(Math.min(t.prog,t.goal))}/${fmt(t.goal)}</span>`;
-  const bar = t.goal && !claimed ? `<div class="bar"><i style="width:${Math.min(100,t.prog/t.goal*100)}%"></i></div>` : "";
-  return `<div class="list-item">
-    <div class="li-ico"><svg><use href="#i-${t.id==="daily"?"gift":"coin"}"/></svg></div>
-    <div class="li-main"><div class="li-t">${t.t}</div><div class="li-s">${t.s} · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(t.reward)}</span></div>${bar}</div>
-    ${right}</div>`;
-}
-function renderTasks(){
-  const T = tasks();
-  $("tasksDaily").innerHTML = T.daily.map(taskHTML).join("");
-  $("tasksMain").innerHTML = T.main.map(taskHTML).join("");
-  const all = [...T.daily, ...T.main];
-  document.querySelectorAll("[data-task]").forEach(b => b.onclick = () => {
-    const t = all.find(x=>x.id===b.dataset.task); if (t.action) t.action(); else claimTask(t);
-  });
-}
-function hasClaimable(){
-  const T = tasks();
-  return T.daily.some(t=>t.ready) || T.main.some(t => !S.claimed[t.id] && (t.link ? S.claimed["_open_"+t.id] : t.prog>=t.goal));
-}
 
-/* ---------------- Mağaza ---------------- */
-const upIcons = {
-  motor:`<svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="10" rx="2" fill="#4b5c78" stroke="#ffc94d" stroke-width="1.4"/><circle cx="9.5" cy="13" r="3" fill="#ffc94d"/><path d="M16 11h3l2-2v8l-2-2h-3" fill="#8a97ad"/></svg>`,
-  drill:`<svg viewBox="0 0 24 24"><path d="M8 2h8l-2 6h-4z" fill="#c2493c"/><path d="M10 8h4l-1 11-1 3-1-3z" fill="#cfd6e2" stroke="#8a97ad"/><path d="M10 11l4 1M10 14l4 1M10.5 17l3 1" stroke="#4b5c78"/></svg>`,
-  refine:`<svg viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="12" rx="1.5" fill="#4b5c78" stroke="#ffc94d"/><rect x="12" y="5" width="5" height="16" rx="1.5" fill="#33405a" stroke="#ffc94d"/><path d="M14.5 5V2" stroke="#8a97ad" stroke-width="2"/><circle cx="14.5" cy="1.8" r="1.4" fill="#ff8a4a"/><rect x="18" y="13" width="3" height="8" fill="#8a97ad"/></svg>`,
-  field:`<svg viewBox="0 0 24 24"><path d="M2 20h20" stroke="#ffc94d" stroke-width="2"/><path d="M5 20 8 6l3 14M6 14h4" stroke="#c2493c" stroke-width="1.6" fill="none"/><path d="M13 12h8l-1 3h-6z" fill="#c23a3a"/><path d="M16 15v5" stroke="#cfd6e2" stroke-width="1.6"/></svg>`,
-};
-function coinStack(n){
-  const L = { 1:[[3,3,18]], 2:[[0,6,16],[8,1,16]], 3:[[0,9,14],[10,9,14],[5,0,14]] }[n];
-  return `<svg viewBox="0 0 24 24">${L.map(([x,y,w])=>`<use href="#i-coin" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join("")}</svg>`;
-}
-function renderPacks(){
-  $("packs").innerHTML = PACKS.map((k,i) => `<div class="list-item">
-    <div class="li-ico">${coinStack(i+1)}</div>
-    <div class="li-main"><div class="li-t">${fmt(k.gold)} altın${k.badge?`<span class="pack-badge">${k.badge}</span>`:""}</div><div class="li-s">${k.name} · ⭐ başına ${fmt(k.gold/k.stars)} altın</div></div>
-    <button class="btn btn-purple btn-sm" data-pack="${k.id}"><svg class="ico"><use href="#i-star"/></svg>${k.stars}</button></div>`).join("");
-  document.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => {
-    const k = PACKS.find(p=>p.id===b.dataset.pack);
-    buyWithStars(k, () => { S.coins += k.gold; save(); render(); toast("+"+fmt(k.gold)+" altın eklendi!"); });
-  });
-}
-function renderStore(){
-  renderPacks();
-  $("upgrades").innerHTML = UPGRADES.map(u => {
-    const c = costOf(u), ok = S.coins >= c;
-    return `<div class="list-item upg">
-      <div class="li-ico">${upIcons[u.icon]}</div>
-      <div class="li-main"><div class="li-t">${u.name}<span class="lvl">SV ${lvlOf(u.id)}</span></div><div class="li-s"><svg width="11" height="11" style="vertical-align:-1px"><use href="#i-bolt"/></svg> ${u.desc}</div></div>
-      <button class="btn btn-orange btn-sm" data-up="${u.id}" ${ok?"":"disabled"}><svg class="ico"><use href="#i-coin"/></svg>${fmt(c)}</button>
-    </div>`;
-  }).join("");
-  document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => buyUpgrade(UPGRADES.find(u=>u.id===b.dataset.up)));
-
-  $("boostInfo").textContent = boosted() ? "Aktif · kalan "+hms((S.boostUntil-Date.now())/1000) : "Pompan iki kat hızlı çalışır";
-
-  $("skins").innerHTML = SKINS.map(k => {
-    const owned = S.ownedSkins.includes(k.id) || (k.unlockLevel && totalLevels() >= k.unlockLevel);
-    const price = owned ? (S.skin===k.id?"Seçili":"Seç") : k.stars ? `<svg width="11" height="11"><use href="#i-star"/></svg>${k.stars}` : `🔒 ${k.unlockLevel} geliştirme`;
-    return `<div class="skin ${S.skin===k.id?"on":""}" data-skin="${k.id}">
-      <div class="sw" style="background:linear-gradient(135deg,${k.main},${k.base})"></div>
-      <div class="sn">${k.name}</div><div class="sp">${price}</div></div>`;
-  }).join("");
-  document.querySelectorAll("[data-skin]").forEach(el => el.onclick = () => {
-    const k = SKINS.find(x=>x.id===el.dataset.skin);
-    const owned = S.ownedSkins.includes(k.id) || (k.unlockLevel && totalLevels() >= k.unlockLevel);
-    if (owned) { S.skin = k.id; haptic(); save(); render(); }
-    else if (k.stars) buyWithStars(k, () => { S.ownedSkins.push(k.id); S.skin=k.id; save(); render(); });
-    else toast(k.unlockLevel+" geliştirme satın alınca açılır.");
-  });
-}
-function applySkin(){
-  const k = SKINS.find(x=>x.id===S.skin) || SKINS[0];
-  document.querySelectorAll(".skin-main").forEach(e=>e.setAttribute("fill",k.main));
-  document.querySelectorAll(".skin-base").forEach(e=>e.setAttribute("fill",k.base));
-}
-
-/* ---------------- Sıralama (örnek veri) ---------------- */
-const DEMO_PLAYERS = [
-  ["Kaptan Derrick",48210],["Ayşe K.",39875],["Mert_Oil",31540],["Zeynep",24300],["Burak",18760],
-  ["Elif",14220],["Can D.",9980],["Deniz",7450],["Hakan",5120],["Selin",3380],["Oğuz",1960],["Ece",820]
-];
-let rankMode = "week";
-function renderRank(){
-  const my = rankMode==="week" ? S.weekScore : S.totalSold*CONFIG.OIL_TO_COIN;
-  const scale = rankMode==="week" ? 1 : 6.5;
-  const list = DEMO_PLAYERS.map(([n,s])=>({n,s:Math.round(s*scale)}));
-  list.push({n:userName, s:my, me:true});
-  list.sort((a,b)=>b.s-a.s);
-  const cols = [["#c0c7d4","#7d8696"],["#ffc94d","#c98a0c"],["#d98a4a","#8a4f1f"]];
-  const order = [1,0,2];
-  $("podium").innerHTML = order.map(i => { const p=list[i]; const h=[78,58,46][i];
-    return `<div class="pod"><div class="av" style="border-color:${cols[i===0?1:i===1?0:2][0]};background:linear-gradient(180deg,#5a3720,#3a2214)">${p.n[0].toUpperCase()}</div>
-      <div class="nm">${p.me?"Sen":p.n}</div><div class="sc">${fmt(p.s)}</div>
-      <div class="stand" style="height:${h}px;background:linear-gradient(180deg,${cols[i===0?1:i===1?0:2][0]},${cols[i===0?1:i===1?0:2][1]})">${i+1}</div></div>`;
-  }).join("");
-  $("lbList").innerHTML = list.slice(3,10).map((p,i)=>`<div class="lb-row"><span class="rk">${i+4}</span><span class="nm">${p.me?"<b style='color:var(--gold)'>Sen</b>":p.n}</span><span class="sc">${fmt(p.s)}</span></div>`).join("");
-  const r = list.findIndex(p=>p.me)+1;
-  $("myRank").textContent = r; $("myName").textContent = tgUser ? userName+" (sen)" : "Sen"; $("myScore").textContent = fmt(my);
-}
-$("rankSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; rankMode=b.dataset.r; document.querySelectorAll("#rankSeg button").forEach(x=>x.classList.toggle("on",x===b)); renderRank(); };
-
-/* ---------------- Arkadaşlar ---------------- */
-const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;
-$("refLink").textContent = refLink;
-$("copyRef").onclick = async () => { try{ await navigator.clipboard.writeText(refLink); toast("Bağlantı kopyalandı!"); }catch(e){ toast(refLink); } haptic(); };
-$("shareRef").onclick = () => {
-  const text = "Benimle petrol çıkar! 🛢 Başlangıçta +2.500 altın hediye.";
-  const url = "https://t.me/share/url?url="+encodeURIComponent(refLink)+"&text="+encodeURIComponent(text);
-  if (inTelegram) tg.openTelegramLink(url); else window.open(url,"_blank");
-};
-$("refTiers").innerHTML = [[1,"İlk arkadaşın",3000],[3,"3 arkadaş",10000],[10,"10 arkadaş",50000]].map(([n,t,r])=>
-  `<div class="list-item"><div class="li-ico"><svg><use href="#i-gift"/></svg></div><div class="li-main"><div class="li-t">${t}</div><div class="li-s">Ekstra ödül · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(r)}</span></div><div class="bar"><i style="width:0%"></i></div></div><span class="badge">0/${n}</span></div>`).join("");
-
-/* ---------------- Ekran çizimi ---------------- */
-function renderPetrol(){
-  produce();
-  $("coins").textContent = fmt(S.coins);
-  $("oilTop").textContent = fmt(S.oil);
-  $("power").textContent = fmt(S.power);
-  $("perCycle").textContent = fmt(capacity());
-  const amt = Math.floor(S.oil);
-  const sl = slotNow(), m = marketMult(sl), prev = marketMult(sl-1);
-  $("sellSub").textContent = fmt(amt)+" petrol → "+fmt(Math.round(amt*CONFIG.OIL_TO_COIN*m))+" altın";
-  $("sellBtn").disabled = amt <= 0;
-
-  // tank seviyesi
-  const pct = Math.min(1, S.oil / capacity());
-  const h = 76*pct; $("tankFill").setAttribute("y", 208-h); $("tankFill").setAttribute("height", h);
-  $("tankSurf").setAttribute("y", 207-h); $("tankLabel").textContent = Math.round(pct*100)+"%";
-
-  // sayaç
-  const tm = $("timer"); tm.classList.remove("idle","full");
-  if (running()) {
-    const left = (S.startTime + CONFIG.CYCLE_SECONDS*1000 - Date.now())/1000;
-    $("timerFill").style.width = (100 - left/CONFIG.CYCLE_SECONDS*100)+"%";
-    $("timerTxt").textContent = hms(left);
-  } else if (finished()) {
-    tm.classList.add("full"); $("timerTxt").textContent = "✓ DÖNGÜ BİTTİ · YENİDEN BAŞLAT";
-  } else {
-    tm.classList.add("idle"); $("timerTxt").textContent = "▶ BAŞLAT · " + hms(CONFIG.CYCLE_SECONDS);
-  }
-  $("scene").classList.toggle("paused", !running());
-  $("boostTag").classList.toggle("on", boosted());
-
-  // günlük bant
-  const left = 864e5-(Date.now()-S.lastDaily);
-  const d = $("daily");
-  let filled;
-  if (left <= 0) { const nd = nextStreakDay(); filled = nd-1; d.classList.remove("done");
-    $("dailyT").textContent="GÜN "+nd+"/7 ÖDÜLÜ HAZIR!"; $("dailyS").textContent="Dokun: +"+fmt(STREAK[nd-1])+" altın"; $("dailyCd").textContent="AL"; }
-  else { filled = Math.max(1,S.streak); d.classList.add("done");
-    $("dailyT").textContent="GÜN "+filled+"/7 ALINDI"; $("dailyS").textContent="Yarın: +"+fmt(STREAK[S.streak%7])+" altın"; $("dailyCd").textContent=hms(left/1000); }
-  $("streakDots").innerHTML = Array.from({length:7},(_,i)=>`<i class="${i<filled?"on":""}"></i>`).join("");
-
-  // piyasa fiyatı
-  const mv = $("mkVal");
-  mv.textContent = m.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+"x "+(m>prev?"▲":m<prev?"▼":"•");
-  mv.className = "sv "+(m>prev?"up":m<prev?"down":"");
-  const nextIn = ((sl+1)*CONFIG.MARKET_SLOT_MIN*60e3 - Date.now())/1000;
-  $("mkLbl").textContent = "PİYASA · "+pad(Math.floor(nextIn/60))+":"+pad(Math.floor(nextIn%60));
-  const pts = []; for (let k=0;k<12;k++){ const v = marketMult(sl-11+k); pts.push((k*3).toFixed(1)+","+(15-(v-0.6)*14).toFixed(1)); }
-  $("spark").setAttribute("points", pts.join(" ")); $("spark").setAttribute("stroke", m>=prev?"#5ee391":"#ff7a7a");
-
-  // enerji
-  const en = energyNow();
-  $("enTxt").textContent = Math.floor(en)+"/"+CONFIG.ENERGY_MAX;
-  $("enFill").style.width = (en/CONFIG.ENERGY_MAX*100)+"%";
-  $("enLbl").textContent = "⚡ DOKUN VE POMPALA · +"+fmt(tapValue())+" / dokunuş";
-}
-let current = "petrol";
-function render(){
-  renderPetrol();
-  if (current==="tasks") renderTasks();
-  if (current==="store") renderStore();
-  if (current==="rank") renderRank();
-  $("taskDot").classList.toggle("on", hasClaimable());
-  applySkin();
-}
-function go(name){
-  current = name;
-  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active", s.id==="s-"+name));
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===name));
-  haptic(); render();
-}
-document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
-$("sellBtn").onclick = () => sell(false);
-$("timer").onclick = () => running() ? toast("Pompa zaten çalışıyor.") : startCycle();
-$("daily").onclick = claimDaily;
-$("buyBoost").onclick = () => buyWithStars({id:"boost"}, () => { S.boostUntil = Math.max(Date.now(),S.boostUntil)+864e5; save(); render(); });
-
-/* ayarlar */
-$("openSettings").onclick = () => { $("settings").classList.add("on"); syncToggles(); };
-$("settings").onclick = e => { if (e.target.id==="settings") $("settings").classList.remove("on"); };
-function syncToggles(){ document.querySelectorAll("[data-set]").forEach(t=>t.classList.toggle("on", !!S.settings[t.dataset.set])); $("setUser").textContent = tgUser ? userName+" · "+userId : "Misafir (tarayıcı)"; }
-document.querySelectorAll("[data-set]").forEach(t => t.onclick = () => { S.settings[t.dataset.set] = !S.settings[t.dataset.set]; save(); syncToggles(); haptic(); });
-$("resetBtn").onclick = () => {
-  const doReset = ok => { if(!ok) return; S = fresh(); save(); $("settings").classList.remove("on"); render(); toast("İlerleme sıfırlandı."); };
-  if (inTelegram && tg.showConfirm) tg.showConfirm("Tüm ilerlemen silinecek. Emin misin?", doReset); else doReset(window.confirm("Tüm ilerlemen silinecek. Emin misin?"));
+/* =========================================================
+   AYARLAR — kurulumdan sonra burayı doldur
+   ========================================================= */
+const CONFIG = {
+  API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
+  BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
+  CHANNEL_URL: "",                   // duyuru kanalın, örn: "https://t.me/petrolkralikanal"  (boşsa kanal görevi gizlenir)
+  STORAGE_KEY: "petrol_save_v2",
 };
 
-/* ---------------- Yıldızlar ---------------- */
-(function(){ const g=$("stars"); let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  for(let i=0;i<38;i++){ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    c.setAttribute("cx",(rnd()*360).toFixed(1)); c.setAttribute("cy",(rnd()*120).toFixed(1)); c.setAttribute("r",(rnd()*1.1+.4).toFixed(2));
-    if(rnd()>.4){ c.setAttribute("class","twinkle"); c.style.animationDelay=(-rnd()*3).toFixed(2)+"s"; }
-    g.appendChild(c);} })();
+/* ---------------- dil ---------------- */
+const I18N = {
+tr: {
+  coins:"ALTIN", oil:"PETROL", level:"SEVİYE", power:"GÜÇ", perCycle:"12 SAATTE", market:"PİYASA",
+  tapHint:"⚡ DOKUN VE POMPALA · +{v} / dokunuş", sell:"SAT", sellSub:"{a} petrol → {b} altın", upgrade:"YÜKSELT", upgradeSub:"Gücünü artır",
+  start:"▶ BAŞLAT · {t}", cycleDone:"✓ DÖNGÜ BİTTİ · YENİDEN BAŞLAT", boostTag:"⚡ 2X ÜRETİM",
+  dailyReady:"GÜN {d}/7 ÖDÜLÜ HAZIR!", dailyTap:"Dokun: +{r} altın", dailyTake:"AL", dailyDone:"GÜN {d}/7 ALINDI", dailyTomorrow:"Yarın: +{r} altın", dailyToast:"Gün {d}/7 ödülü: +{r} altın",
+  navTasks:"GÖREVLER", navRank:"SIRALAMA", navOil:"PETROL", navFriends:"ARKADAŞLAR", navStore:"MAĞAZA",
+  tTasks:"GÖREVLER", tRank:"SIRALAMA", tFriends:"ARKADAŞLAR", tStore:"MAĞAZA", tSettings:"AYARLAR",
+  hDaily:"GÜNLÜK", hAch:"BAŞARIMLAR", dailyTaskT:"Günlük seri", dailyTaskS:"7 gün üst üste gel, ödül büyüsün",
+  claim:"AL", go:"GİT", check:"KONTROL", claimed:"ALINDI",
+  task_first:["İlk üretim","Pompayı bir kez çalıştır"], task_tap100:["Pompacı","Pompaya 100 kez dokun"], task_barrel3:["Fıçı Avcısı","Düşen 3 fıçıyı yakala"],
+  task_sell500:["Tüccar","Toplam 500 petrol sat"], task_trader:["Fırsatçı","Piyasa 1,30x üstündeyken sat"], task_lvl5:["Mühendis","5 geliştirme satın al"],
+  task_channel:["Kanala katıl","Duyuru kanalımızı takip et"], task_sell5k:["Petrol Baronu","Toplam 5.000 petrol sat"], task_tap1000:["Demir Bilek","Pompaya 1.000 kez dokun"],
+  task_power10k:["Güç Merkezi","10.000 güce ulaş"], task_sea:["Denizci","Deniz platformunu aç"],
+  task_ref1:["İlk arkadaşın","1 arkadaş davet et"], task_ref3:["Ekip kur","3 arkadaş davet et"], task_ref10:["Petrol Şirketi","10 arkadaş davet et"],
+  week:"BU HAFTA", allTime:"TÜM ZAMANLAR", demoNote:"Bu liste şimdilik örnek oyunculardan oluşuyor. Sunucu bağlanınca gerçek oyuncular görünecek.",
+  you:"Sen", loadingShort:"Yükleniyor…", emptyRank:"Bu hafta henüz kimse petrol satmadı. İlk sen ol!", loadErr:"Yüklenemedi. İnternet bağlantını kontrol et.",
+  refBig:"+{n} altın", refDesc:"Davet ettiğin her arkadaş için. Arkadaşın da +{m} altınla başlar.", copy:"KOPYALA", invite:"ARKADAŞINI DAVET ET",
+  hRefRewards:"DAVET ÖDÜLLERİ", hFriends:"ARKADAŞLARIN", noFriends:"Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!",
+  friendsLocal:"Arkadaşların, oyun sunucuya bağlanınca burada görünecek.", shareText:"Benimle petrol çıkar! 🛢 Başlangıçta +2.500 altın hediye.", copied:"Bağlantı kopyalandı!",
+  hUpg:"GELİŞTİRMELER", hFields:"SAHALAR", hPacks:"ALTIN PAKETLERİ", hBoost:"HIZLANDIRICI", hSkins:"POMPA GÖRÜNÜMÜ",
+  starsNote:"⭐ Telegram Stars ödemeleri oyun Telegram'da açıkken ve sunucu bağlıyken çalışır.",
+  up_motor:"Pompa Motoru", up_drill:"Derin Sondaj", up_refine:"Mini Rafineri", up_rig:"Ek Kuyu", up_hands:"Güçlü Eller", up_tank:"Enerji Deposu",
+  upPower:"+{p} güç", upTap:"Dokunuş +%50", upEnergy:"+25 enerji", max:"MAKS", lvShort:"SV",
+  field_desert:["Çöl Sahası","Her şeyin başladığı yer"], field_sea:["Deniz Platformu","Açık denizde dev kuyular"], field_arctic:["Kutup Sahası","Buzun altındaki hazine"],
+  fieldMult:"Üretim ve dokunuş x{m}", needLevelBtn:"🔒 SV {l}", active:"AKTİF", owned:"SAHİP",
+  pack_s:"Kese", pack_m:"Sandık", pack_l:"Kasa", perStar:"⭐ başına {n} altın", popular:"POPÜLER", best:"EN İYİ", packGold:"{n} altın",
+  boostT:"2X Üretim · 24 saat", boostS:"Pompan iki kat hızlı çalışır", boostActive:"Aktif · kalan {t}",
+  skin_classic:"Klasik", skin_ocean:"Okyanus", skin_gold:"Altın", select:"Seç", selected:"Seçili", lockUpg:"🔒 {n} geliştirme",
+  sSound:"Ses efektleri", sHaptic:"Titreşim", sLang:"Dil", sTz:"Saat dilimi", sPlayer:"Oyuncu", sServer:"Sunucu",
+  srvOnline:"Bağlı ✓", srvOffline:"Çevrimdışı · tekrar deneniyor", srvLocal:"Yok · kayıt Telegram hesabında", srvLocalDev:"Yok · kayıt bu cihazda", srvAuth:"Oturum doldu · oyunu yeniden aç",
+  howTo:"NASIL OYNANIR?", reset:"İLERLEMEYİ SIFIRLA", resetConfirm:"Tüm ilerlemen silinecek. Emin misin?", resetDone:"İlerleme sıfırlandı.",
+  guest:"Misafir (tarayıcı)", day:"Gündüz", night:"Gece", morning:"Sabah", evening:"Akşam",
+  err_running:"Pompa zaten çalışıyor.", err_tankFull:"Tank dolu! Önce petrolünü sat.", err_noEnergy:"Enerji doluyor…", err_nothingToSell:"Satacak petrol yok. Biraz bekle!",
+  err_noCoins:"Yeterli altının yok.", err_maxed:"Bu geliştirme en üst seviyede.", err_needLevel:"Bunun için daha yüksek seviye gerekli.", err_notYet:"Ödül henüz hazır değil.",
+  err_notDone:"Görev henüz tamamlanmadı.", err_locked:"Bu görünüm kilitli.", err_notMember:"Önce kanala katıl, sonra KONTROL'e bas.",
+  started:"Pompa çalışıyor! 12 saat boyunca petrol çıkaracak.", upgraded:"{name} seviye {l}!", fieldBought:"{name} açıldı! Üretim x{m}", taskReward:"+{n} altın kazandın!",
+  barrelCaught:"Fıçı yakalandı! +{n} altın", crit:"FIŞKIRMA!",
+  starsNeedServer:"⭐ Stars ödemesi için oyunu Telegram'da aç (sunucu bağlı olmalı).", paymentOk:"Ödeme alındı! Ürün birazdan hesabına eklenecek.", paymentFail:"Ödeme tamamlanamadı.",
+  paymentError:"Ödeme başlatılamadı, biraz sonra tekrar dene.", granted_boost:"⚡ 2X üretim aktif!", granted_gold:"👑 Altın pompa senin!", granted_pack:"+{n} altın hesabına eklendi!",
+  refBonus:"🎉 Bir arkadaşın katıldı! +{n} altın", sessionExpired:"Oturum süresi doldu, oyunu kapatıp yeniden aç.", offline:"Sunucuya bağlanılamadı, tekrar denenecek.",
+  lvInfo:"Seviye {l} · {x} / {n} XP — petrol sattıkça XP kazanırsın.", lvMax:"Maksimum seviye! 👑",
+  luTitle:"SEVİYE {l}!", luReward:"+{n} altın ödül", luUnlock:"Yeni saha açılabilir: {f}", luBtn:"HARİKA!",
+  tut1:"Merhaba, ben Petrol Kralı! 👑 Sana bu işi kısaca öğreteyim.", tut2:"BAŞLAT'a bas: pompan 12 saat boyunca kendi kendine petrol çıkarır.",
+  tut3:"Pompaya dokun! Her dokunuş petrol çıkarır, enerji zamanla dolar. Bazen petrol fışkırır! 💥", tut4:"Petrol fiyatı 5 dakikada bir değişir. Fiyat yüksekken SAT, daha çok altın kazan! 📈",
+  tut5:"Altınla pompanı geliştir, yeni sahalar aç. Gökten düşen fıçıları yakalamayı unutma! 🛢", next:"İLERİ", letsGo:"BAŞLA!", skip:"Geç",
+  loading:"Petrol sahası hazırlanıyor…",
+},
+en: {
+  coins:"GOLD", oil:"OIL", level:"LEVEL", power:"POWER", perCycle:"PER 12H", market:"MARKET",
+  tapHint:"⚡ TAP TO PUMP · +{v} / tap", sell:"SELL", sellSub:"{a} oil → {b} gold", upgrade:"UPGRADE", upgradeSub:"Boost your power",
+  start:"▶ START · {t}", cycleDone:"✓ CYCLE DONE · RESTART", boostTag:"⚡ 2X PRODUCTION",
+  dailyReady:"DAY {d}/7 REWARD READY!", dailyTap:"Tap: +{r} gold", dailyTake:"CLAIM", dailyDone:"DAY {d}/7 CLAIMED", dailyTomorrow:"Tomorrow: +{r} gold", dailyToast:"Day {d}/7 reward: +{r} gold",
+  navTasks:"TASKS", navRank:"RANKING", navOil:"OIL", navFriends:"FRIENDS", navStore:"STORE",
+  tTasks:"TASKS", tRank:"RANKING", tFriends:"FRIENDS", tStore:"STORE", tSettings:"SETTINGS",
+  hDaily:"DAILY", hAch:"ACHIEVEMENTS", dailyTaskT:"Daily streak", dailyTaskS:"Come 7 days in a row, rewards grow",
+  claim:"CLAIM", go:"GO", check:"CHECK", claimed:"DONE",
+  task_first:["First run","Start your pump once"], task_tap100:["Pumper","Tap the pump 100 times"], task_barrel3:["Barrel Hunter","Catch 3 falling barrels"],
+  task_sell500:["Trader","Sell 500 oil in total"], task_trader:["Opportunist","Sell when the market is above 1.30x"], task_lvl5:["Engineer","Buy 5 upgrades"],
+  task_channel:["Join the channel","Follow our news channel"], task_sell5k:["Oil Baron","Sell 5,000 oil in total"], task_tap1000:["Iron Wrist","Tap the pump 1,000 times"],
+  task_power10k:["Powerhouse","Reach 10,000 power"], task_sea:["Sailor","Unlock the offshore rig"],
+  task_ref1:["First friend","Invite 1 friend"], task_ref3:["Build a crew","Invite 3 friends"], task_ref10:["Oil Company","Invite 10 friends"],
+  week:"THIS WEEK", allTime:"ALL TIME", demoNote:"This list uses sample players for now. Real players will appear once the server is connected.",
+  you:"You", loadingShort:"Loading…", emptyRank:"No one has sold oil this week yet. Be the first!", loadErr:"Couldn't load. Check your connection.",
+  refBig:"+{n} gold", refDesc:"For every friend you invite. Your friend also starts with +{m} gold.", copy:"COPY", invite:"INVITE A FRIEND",
+  hRefRewards:"INVITE REWARDS", hFriends:"YOUR FRIENDS", noFriends:"You haven't invited anyone yet.<br>Share your link and drill together!",
+  friendsLocal:"Your friends will appear here once the game is connected to the server.", shareText:"Drill oil with me! 🛢 Get +2,500 gold to start.", copied:"Link copied!",
+  hUpg:"UPGRADES", hFields:"OIL FIELDS", hPacks:"GOLD PACKS", hBoost:"BOOSTER", hSkins:"PUMP SKINS",
+  starsNote:"⭐ Telegram Stars payments work when the game is opened in Telegram with the server connected.",
+  up_motor:"Pump Motor", up_drill:"Deep Drilling", up_refine:"Mini Refinery", up_rig:"Extra Well", up_hands:"Strong Hands", up_tank:"Energy Tank",
+  upPower:"+{p} power", upTap:"Tap +50%", upEnergy:"+25 energy", max:"MAX", lvShort:"LV",
+  field_desert:["Desert Field","Where it all began"], field_sea:["Offshore Rig","Giant wells in the open sea"], field_arctic:["Arctic Field","Treasure under the ice"],
+  fieldMult:"Production & taps x{m}", needLevelBtn:"🔒 LV {l}", active:"ACTIVE", owned:"OWNED",
+  pack_s:"Pouch", pack_m:"Chest", pack_l:"Vault", perStar:"{n} gold per ⭐", popular:"POPULAR", best:"BEST VALUE", packGold:"{n} gold",
+  boostT:"2X Production · 24h", boostS:"Your pump works twice as fast", boostActive:"Active · {t} left",
+  skin_classic:"Classic", skin_ocean:"Ocean", skin_gold:"Gold", select:"Select", selected:"Selected", lockUpg:"🔒 {n} upgrades",
+  sSound:"Sound effects", sHaptic:"Vibration", sLang:"Language", sTz:"Time zone", sPlayer:"Player", sServer:"Server",
+  srvOnline:"Connected ✓", srvOffline:"Offline · retrying", srvLocal:"None · saved to your Telegram account", srvLocalDev:"None · saved on this device", srvAuth:"Session expired · reopen the game",
+  howTo:"HOW TO PLAY?", reset:"RESET PROGRESS", resetConfirm:"All your progress will be deleted. Are you sure?", resetDone:"Progress reset.",
+  guest:"Guest (browser)", day:"Day", night:"Night", morning:"Morning", evening:"Evening",
+  err_running:"The pump is already running.", err_tankFull:"Tank is full! Sell your oil first.", err_noEnergy:"Energy recharging…", err_nothingToSell:"No oil to sell yet. Wait a bit!",
+  err_noCoins:"Not enough gold.", err_maxed:"This upgrade is maxed out.", err_needLevel:"A higher level is required.", err_notYet:"Reward isn't ready yet.",
+  err_notDone:"Task not completed yet.", err_locked:"This skin is locked.", err_notMember:"Join the channel first, then tap CHECK.",
+  started:"Pump running! It will drill oil for 12 hours.", upgraded:"{name} level {l}!", fieldBought:"{name} unlocked! Production x{m}", taskReward:"You earned +{n} gold!",
+  barrelCaught:"Barrel caught! +{n} gold", crit:"GUSHER!",
+  starsNeedServer:"⭐ Open the game in Telegram to pay with Stars (server must be connected).", paymentOk:"Payment received! Your item will arrive shortly.", paymentFail:"Payment failed.",
+  paymentError:"Couldn't start the payment, try again later.", granted_boost:"⚡ 2X production active!", granted_gold:"👑 The golden pump is yours!", granted_pack:"+{n} gold added!",
+  refBonus:"🎉 A friend joined! +{n} gold", sessionExpired:"Session expired, close and reopen the game.", offline:"Couldn't reach the server, will retry.",
+  lvInfo:"Level {l} · {x} / {n} XP — sell oil to earn XP.", lvMax:"Max level! 👑",
+  luTitle:"LEVEL {l}!", luReward:"+{n} gold reward", luUnlock:"New field available: {f}", luBtn:"AWESOME!",
+  tut1:"Hi, I'm the Oil King! 👑 Let me show you the ropes.", tut2:"Tap START: your pump drills oil by itself for 12 hours.",
+  tut3:"Tap the pump! Every tap drills oil and energy refills over time. Sometimes it gushes! 💥", tut4:"The oil price changes every 5 minutes. SELL when it's high to earn more gold! 📈",
+  tut5:"Upgrade with gold and unlock new fields. Don't miss the barrels falling from the sky! 🛢", next:"NEXT", letsGo:"LET'S GO!", skip:"Skip",
+  loading:"Preparing your oil field…",
+}};
 
-/* ---------------- Pompa animasyonu (gerçek bağlantı geometrisi) ---------------- */
-const P = { pivot:[222,127], crankC:[153,186], crankR:17, beamBack:[164,137], head:[302,140] };
-let theta = 0, speed = 0, lastT = performance.now(), tapKick = 0;
-function rot([x,y],[cx,cy],a){ const c=Math.cos(a), s=Math.sin(a); return [cx+(x-cx)*c-(y-cy)*s, cy+(x-cx)*s+(y-cy)*c]; }
-function anim(t){
-  const dt = Math.min(0.05,(t-lastT)/1000); lastT = t;
-  tapKick = Math.max(0, tapKick - dt*1.6);
-  const target = (running() ? (boosted()?4.2:2.8) : 0) + tapKick*2;   // dokununca pompa hızlanır
-  speed += (target - speed) * Math.min(1, dt*4);
-  theta += speed * dt;
-  const tilt = Math.sin(theta) * 0.17;              // balans kolunun açısı
-  const deg = tilt*180/Math.PI;
-  $("beam").setAttribute("transform", `rotate(${deg} ${P.pivot[0]} ${P.pivot[1]})`);
-  $("crank").setAttribute("transform", `rotate(${theta*180/Math.PI} ${P.crankC[0]} ${P.crankC[1]})`);
-  // pitman: krank pimi → balansın arka ucu
-  const pin = rot([P.crankC[0]+P.crankR*Math.cos(-0.53), P.crankC[1]+P.crankR*Math.sin(-0.53)], P.crankC, theta);
-  const back = rot(P.beamBack, P.pivot, tilt);
-  const pm=$("pitman"); pm.setAttribute("x1",pin[0]); pm.setAttribute("y1",pin[1]); pm.setAttribute("x2",back[0]); pm.setAttribute("y2",back[1]);
-  // at başından sarkan tel + rot
-  const tip = rot(P.head, P.pivot, tilt);
-  const rodTop = tip[1] + 34;
-  const br=$("bridle"); br.setAttribute("x1",tip[0]); br.setAttribute("y1",tip[1]); br.setAttribute("x2",293); br.setAttribute("y2",rodTop);
-  const rd=$("rod"); rd.setAttribute("y1",rodTop); rd.setAttribute("y2",Math.max(rodTop+4,196));
-  requestAnimationFrame(anim);
+/* ---------------- Telegram ---------------- */
+const tg = (window.Telegram && window.Telegram.WebApp) || null;
+const inTelegram = !!(tg && tg.initData);
+const SERVER = !!(CONFIG.API_URL && inTelegram);
+if (tg) {
+  try { tg.ready(); tg.expand(); } catch (e) {}
+  try { tg.setHeaderColor && tg.setHeaderColor("#2a170e"); tg.setBackgroundColor && tg.setBackgroundColor("#2a170e"); } catch (e) {}
+  try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}   // aşağı kaydırınca oyun kapanmasın
+}
+const tgUser = inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+const userId = tgUser ? tgUser.id : "demo";
+const userName = tgUser ? (tgUser.first_name || tgUser.username || "Oyuncu") : null;
+
+/* ---------------- yerel ayarlar (ses, dil...) ---------------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const PREFS = Object.assign({ sound: true, haptic: true, lang: null, seenLevel: 0, visitedChannel: false }, LS.get("petrol_prefs_" + userId, {}));
+const savePrefs = () => LS.set("petrol_prefs_" + userId, PREFS);
+let LANG = PREFS.lang || (String((tgUser && tgUser.language_code) || navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
+function t(k, vars) {
+  let s = I18N[LANG][k]; if (s === undefined) s = I18N.tr[k]; if (s === undefined) return k;
+  if (vars && typeof s === "string") for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
+  return s;
+}
+function applyI18n() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
 }
 
-/* ---------------- Gündüz / Gece ----------------
-   Telefonun yerel saati, kullanıcının saat dilimine göre zaten ayarlıdır.
-   Test için adresin sonuna ?saat=13 gibi ekleyebilirsin.                     */
-const SKY_KEYS = [
-  // saat, gökyüzü (4 renk), arka dağ, ön dağ, zemin üst/alt, bulut, yıldız
-  { h:0,    sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
-  { h:5,    sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
-  { h:6.5,  sky:["#2b3a7a","#c86f96","#ffa878","#ffd59a"], mb:"#5a4a7a", mf:"#7a5068", g:["#8a5634","#3e2414"], cl:"#ffc6b0", st:.15 },
-  { h:9,    sky:["#2f86dc","#5fb2ee","#a2d9f7","#e6f6ff"], mb:"#7193bd", mf:"#9a8492", g:["#b8774a","#5a3520"], cl:"#ffffff", st:0 },
-  { h:16.5, sky:["#2f86dc","#5fb2ee","#a2d9f7","#e6f6ff"], mb:"#7193bd", mf:"#9a8492", g:["#b8774a","#5a3520"], cl:"#ffffff", st:0 },
-  { h:18.5, sky:["#262c6a","#b9557a","#ff8a4a","#ffc56a"], mb:"#4a3a6a", mf:"#6a3e58", g:["#7a4a2c","#34200f"], cl:"#e8a0a0", st:.25 },
-  { h:20,   sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
-  { h:24,   sky:["#070c2e","#1c2b6b","#5a3d78","#a0586a"], mb:"#2a2450", mf:"#3b2843", g:["#6b4128","#2e1a0f"], cl:"#4e5f98", st:1 },
-];
-const hex2rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix = (a,b,t) => { const A=hex2rgb(a),B=hex2rgb(b); return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
-(function(){ const g=$("sunRays"); for(let i=0;i<12;i++){ const a=i*Math.PI/6, l=document.createElementNS("http://www.w3.org/2000/svg","line");
-  l.setAttribute("x1",Math.cos(a)*22); l.setAttribute("y1",Math.sin(a)*22); l.setAttribute("x2",Math.cos(a)*30); l.setAttribute("y2",Math.sin(a)*30); g.appendChild(l);} })();
-function localHour(){
-  const q = new URLSearchParams(location.search).get("saat");
-  if (q !== null && !isNaN(parseFloat(q))) return ((parseFloat(q)%24)+24)%24;
-  const d = new Date(); return d.getHours() + d.getMinutes()/60;
+/* ---------------- yardımcılar ---------------- */
+const $ = id => document.getElementById(id);
+const NF = () => (LANG === "tr" ? "tr-TR" : "en-US");
+const fmt = n => Math.floor(n).toLocaleString(NF());
+const pad = n => String(n).padStart(2, "0");
+const hms = s => { s = Math.max(0, Math.ceil(s)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let toastT;
+function toast(msg) { if (!msg) return; const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); }
+function haptic(type) {
+  if (!PREFS.haptic) return;
+  try {
+    if (tg && tg.HapticFeedback && inTelegram) { type === "success" ? tg.HapticFeedback.notificationOccurred("success") : tg.HapticFeedback.impactOccurred(type || "light"); }
+    else if (navigator.vibrate) navigator.vibrate(type === "success" ? [15, 40, 15] : 10);
+  } catch (e) {}
 }
-function updateSky(){
-  const h = localHour();
-  let i = 0; while (i < SKY_KEYS.length-2 && h >= SKY_KEYS[i+1].h) i++;
-  const A = SKY_KEYS[i], B = SKY_KEYS[i+1], t = (h-A.h)/(B.h-A.h || 1);
-  A.sky.forEach((c,k)=>$("sk"+k).setAttribute("stop-color", mix(c,B.sky[k],t)));
-  $("gr0").setAttribute("stop-color", mix(A.g[0],B.g[0],t)); $("gr1").setAttribute("stop-color", mix(A.g[1],B.g[1],t));
-  $("mtnBack").setAttribute("fill", mix(A.mb,B.mb,t)); $("mtnFront").setAttribute("fill", mix(A.mf,B.mf,t));
-  document.querySelectorAll(".cl").forEach(e=>e.setAttribute("fill", mix(A.cl,B.cl,t)));
-  const st = A.st + (B.st-A.st)*t;
-  $("stars").setAttribute("opacity", st);
-  $("scene").style.background = mix(A.sky[0],B.sky[0],t);
-  // güneş: 06:00 doğar, 19:00 batar, gökyüzünde yay çizer
-  const dayP = (h-6)/13;
-  const sunVis = dayP>0 && dayP<1 ? Math.min(1, Math.sin(Math.PI*dayP)*4) : 0;
-  $("sun").setAttribute("transform", `translate(${30+dayP*300} ${150-Math.sin(Math.PI*Math.max(0,Math.min(1,dayP)))*105})`);
-  $("sun").setAttribute("opacity", sunVis);
-  // ay: 19:00 doğar, 06:00 batar
-  const nightP = ((h-19+24)%24)/11;
-  const moonVis = nightP<1 ? Math.min(1, Math.sin(Math.PI*nightP)*4) : 0;
-  $("moon").setAttribute("transform", `translate(${30+nightP*300} ${150-Math.sin(Math.PI*Math.min(1,nightP))*105})`);
-  $("moon").setAttribute("opacity", moonVis);
-  let tz = "–"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "–"; } catch(e){}
-  $("setTz").textContent = tz + " · " + (st>.6 ? "Gece" : st>.1 ? (h<12?"Sabah":"Akşam") : "Gündüz");
+let actx;
+function sfx(kind) {
+  if (!PREFS.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === "coin" ? [880, 1320] : kind === "up" ? [523, 659, 784] : kind === "tap" ? [240 + Math.random() * 80] : kind === "level" ? [523, 659, 784, 1046] : [440];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = "triangle"; o.frequency.value = f;
+      const tt = actx.currentTime + i * 0.08; g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(0.12, tt + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.18);
+      o.connect(g).connect(actx.destination); o.start(tt); o.stop(tt + 0.2);
+    });
+  } catch (e) {}
+}
+function floatText(el, text) {
+  const r = el.getBoundingClientRect(); const f = document.createElement("div");
+  f.className = "floater"; f.textContent = text; f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top - 6) + "px";
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1100);
 }
 
-/* ---------------- Dokunma ---------------- */
-let saveT; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 800); };
+/* ---------------- kayıt ---------------- */
+let S = null, serverOffset = 0, serverStatus = SERVER ? "offline" : "local";
+const now = () => Date.now() + serverOffset;
+const KEY = CONFIG.STORAGE_KEY + "_" + userId;
+let cloudT;
+function saveLocal() {
+  if (!S) return;
+  if (!SERVER) S.savedAt = now();
+  const raw = JSON.stringify(S);
+  try { localStorage.setItem(KEY, raw); } catch (e) {}
+  // Sunucu yoksa kaydı Telegram hesabına da yaz (cihaz değişse/silinse de kaybolmaz)
+  if (!SERVER && inTelegram && tg.CloudStorage && raw.length < 4000) {
+    clearTimeout(cloudT);
+    cloudT = setTimeout(() => { try { tg.CloudStorage.setItem(CONFIG.STORAGE_KEY, raw, () => {}); } catch (e) {} }, 1500);
+  }
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw);
+    const old = localStorage.getItem("petrol_save_v1");                 // eski sürümden taşı
+    if (old) { const o = JSON.parse(old); o.xp = o.totalSold || 0; delete o.weekId; delete o.power; delete o.settings; return o; }
+  } catch (e) {}
+  return null;
+}
+function loadCloud() {
+  return new Promise(res => {
+    if (!inTelegram || !tg.CloudStorage) return res(null);
+    const to = setTimeout(() => res(null), 2500);
+    try { tg.CloudStorage.getItem(CONFIG.STORAGE_KEY, (err, val) => { clearTimeout(to); try { res(!err && val ? JSON.parse(val) : null); } catch (e) { res(null); } }); }
+    catch (e) { clearTimeout(to); res(null); }
+  });
+}
+
+/* ---------------- sunucu ---------------- */
+let queue = [], inflight = false, syncTimer = null, syncDue = 0;
+async function api(path, body) {
+  const r = await fetch(CONFIG.API_URL.replace(/\/$/, "") + path, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify(Object.assign({ initData: tg.initData }, body || {})),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || "HTTP " + r.status); e.status = r.status; throw e; }
+  return j;
+}
+function adopt(j, t0) {
+  serverOffset = j.now + (Date.now() - t0) / 2 - Date.now();
+  S = normalize(j.state, now());
+  for (const a of queue) apply(S, a, now(), { trustVisit: false });   // henüz gönderilmemiş hamleleri yeniden uygula
+  saveLocal();
+}
+function handleGranted(list) {
+  for (const g of list || []) {
+    if (g.startsWith("coins:")) toast(t("refBonus", { n: fmt(+g.slice(6)) }));
+    else if (g === "boost" || g === "gold") toast(t("granted_" + g));
+    else if (STARS_ITEMS[g]) toast(t("granted_pack", { n: fmt(STARS_ITEMS[g].coins || 0) }));
+    sfx("coin"); haptic("success");
+  }
+}
+function setStatus(s) { serverStatus = s; $("offDot").classList.toggle("on", s === "offline" || s === "auth"); }
+async function fetchState() {
+  const t0 = Date.now();
+  try { const j = await api("/api/state"); adopt(j, t0); setStatus("online"); handleGranted(j.granted); return true; }
+  catch (e) { setStatus(e.status === 401 ? "auth" : "offline"); return false; }
+}
+function enqueue(a) {
+  if (!SERVER) return;
+  const last = queue[queue.length - 1];
+  if (a.type === "taps" && last && last.type === "taps") { last.n += a.n; last.crits += a.crits; }
+  else queue.push(Object.assign({}, a));
+  scheduleSync(a.type === "taps" ? 4000 : 500);
+}
+function scheduleSync(ms) {
+  const due = Date.now() + ms;
+  if (syncTimer && due >= syncDue) return;
+  clearTimeout(syncTimer); syncDue = due; syncTimer = setTimeout(sync, ms);
+}
+async function sync(force) {
+  syncTimer = null;
+  if (!SERVER || inflight || (!queue.length && !force)) return;
+  inflight = true;
+  const batch = queue.splice(0); const t0 = Date.now();
+  try {
+    const j = await api("/api/sync", { actions: batch });
+    inflight = false; setStatus("online");
+    (j.results || []).forEach((r, i) => { if (!r.ok && r.err === "notMember") toast(t("err_notMember")); });
+    adopt(j, t0); handleGranted(j.granted); render();
+  } catch (e) {
+    inflight = false;
+    if (e.status === 401) { setStatus("auth"); toast(t("sessionExpired")); }
+    else { setStatus("offline"); queue = batch.concat(queue); scheduleSync(8000); }
+  }
+  if (queue.length) scheduleSync(800);
+}
+
+/* ---------------- hamle yap ---------------- */
+function act(a, quiet) {
+  const res = apply(S, a, now(), { trustVisit: !SERVER });
+  if (!res.ok) { if (!quiet && I18N.tr["err_" + res.err]) { toast(t("err_" + res.err)); haptic("light"); } return res; }
+  enqueue(a); saveLocal(); render();
+  return res;
+}
+
+/* ---------------- dokunma ---------------- */
 let lastTapSfx = 0;
-function tapFx(x,y,text,crit){ const f=document.createElement("div"); f.className="tapfx"+(crit?" crit":""); f.textContent=text; f.style.left=x+"px"; f.style.top=y+"px"; document.body.appendChild(f); setTimeout(()=>f.remove(),800); }
-function drops(x,y,n){ for(let i=0;i<n;i++){ const d=document.createElement("div"); d.className="drop"; d.style.left=(x-5)+"px"; d.style.top=(y-6)+"px"; d.style.setProperty("--dx",(Math.random()*60-30)+"px"); d.style.animationDelay=(i*0.03)+"s"; document.body.appendChild(d); setTimeout(()=>d.remove(),900);} }
+function tapFx(x, y, text, crit) { const f = document.createElement("div"); f.className = "tapfx" + (crit ? " crit" : ""); f.textContent = text; f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
+function drops(x, y, n) { for (let i = 0; i < n; i++) { const d = document.createElement("div"); d.className = "drop"; d.style.left = (x - 5) + "px"; d.style.top = (y - 6) + "px"; d.style.setProperty("--dx", (Math.random() * 60 - 30) + "px"); d.style.animationDelay = (i * 0.03) + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 900); } }
 $("scene").addEventListener("pointerdown", e => {
-  if (e.target.closest("#barrel")) return;
-  const en = energyNow();
-  if (en < 1) { tapFx(e.clientX, e.clientY, "Enerji doluyor…"); return; }
-  S.energy = en - 1; S.energyAt = Date.now();
-  const crit = Math.random() < CONFIG.CRIT_CHANCE;
-  const v = tapValue() * (crit ? 10 : 1);
-  S.oil += v; S.totalOil += v; S.taps = (S.taps||0) + 1;
+  if (!S || e.target.closest("#barrel")) return;
+  const crit = Math.random() < ECON.CRIT_CHANCE;
+  const res = act({ type: "taps", n: 1, crits: crit ? 1 : 0 }, true);
+  if (!res.ok) { tapFx(e.clientX, e.clientY, t("err_noEnergy")); return; }
   tapKick = Math.min(4, tapKick + 1.1);
-  tapFx(e.clientX, e.clientY, (crit ? "FIŞKIRMA! +" : "+") + fmt(v), crit);
+  tapFx(e.clientX, e.clientY, (crit ? t("crit") + " +" : "+") + fmt(res.gain), crit);
   drops(e.clientX, e.clientY, crit ? 8 : 2);
-  if (crit) { const sc=$("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); haptic("heavy"); sfx("up"); }
-  else { haptic("light"); const now=performance.now(); if (now-lastTapSfx>70){ sfx("tap"); lastTapSfx=now; } }
-  renderPetrol(); saveSoon();
+  if (crit) { const sc = $("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); haptic("heavy"); sfx("up"); }
+  else { haptic("light"); const n = performance.now(); if (n - lastTapSfx > 70) { sfx("tap"); lastTapSfx = n; } }
 });
 
-/* ---------------- Bonus fıçı: arada bir gökten düşer, 9 saniye içinde yakala ---------------- */
+/* ---------------- fıçı ---------------- */
 let barrelOn = false, nextBarrel = Date.now() + 15000, barrelT;
-function spawnBarrel(){
-  const b = $("barrel"); b.style.left = (10 + Math.random()*72) + "%";
+function spawnBarrel() {
+  const b = $("barrel"); b.style.left = (10 + Math.random() * 72) + "%";
   b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
   barrelOn = true; clearTimeout(barrelT); barrelT = setTimeout(hideBarrel, 9000);
 }
-function hideBarrel(){ $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (35 + Math.random()*40)*1000; }
+function hideBarrel() { $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (35 + Math.random() * 40) * 1000; }
 $("barrel").addEventListener("pointerdown", e => {
   e.stopPropagation(); if (!barrelOn) return;
-  const rw = Math.max(50, Math.round(capacity()*0.15));
-  S.coins += rw; S.barrels = (S.barrels||0) + 1;
-  floatText($("barrel"), "+"+fmt(rw)); toast("Fıçı yakalandı! +"+fmt(rw)+" altın"); haptic("success"); sfx("coin");
-  clearTimeout(barrelT); hideBarrel(); save(); render();
+  const res = act({ type: "barrel" }, true);
+  if (res.ok) { floatText($("barrel"), "+" + fmt(res.gain)); toast(t("barrelCaught", { n: fmt(res.gain) })); haptic("success"); sfx("coin"); }
+  clearTimeout(barrelT); hideBarrel();
 });
 
-/* ---------------- Başlat ---------------- */
-load();
-if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param && !S.claimed._welcome) {
-  // davetle gelen oyuncuya hoş geldin hediyesi (gerçek sistemde sunucu doğrulamalı)
-  S.claimed._welcome = true; S.coins += 2500; save();
-  setTimeout(()=>toast("Davet hediyesi: +2.500 altın!"), 600);
+/* ---------------- Stars ---------------- */
+async function buyStars(item) {
+  if (!SERVER) { toast(t("starsNeedServer")); return; }
+  try {
+    const j = await api("/api/invoice", { item });
+    tg.openInvoice(j.link, status => {
+      if (status === "paid") { toast(t("paymentOk")); haptic("success"); setTimeout(() => sync(true), 1500); setTimeout(() => sync(true), 5000); }
+      else if (status === "failed") toast(t("paymentFail"));
+    });
+  } catch (e) { toast(t("paymentError")); }
 }
-updateSky();
-setInterval(updateSky, 60000);
-render();
-requestAnimationFrame(anim);
-setInterval(() => {
-  render(); if (Math.random() < 0.2) save();
-  if (current==="petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel) spawnBarrel();
-}, 1000);
-document.addEventListener("visibilitychange", () => { if (document.hidden) { produce(); save(); } else render(); });
+
+/* ---------------- ekranlar ---------------- */
+let current = "petrol";
+function renderTop() {
+  $("coins").textContent = fmt(S.coins);
+  $("oilTop").textContent = fmt(S.oil);
+  $("lvNum").textContent = S.level;
+  const a = xpNeed(S.level), b = xpNeed(S.level + 1);
+  $("lvBar").style.width = (S.level >= ECON.MAX_LEVEL ? 100 : Math.min(100, (S.xp - a) / (b - a) * 100)) + "%";
+}
+function renderPetrol() {
+  const n = now();
+  produce(S, n);
+  renderTop();
+  $("power").textContent = fmt(powerOf(S));
+  $("perCycle").textContent = fmt(capacity(S, n));
+  const sl = slotAt(n), m = marketMult(sl), prev = marketMult(sl - 1);
+  const amt = Math.floor(S.oil);
+  $("sellSub").textContent = t("sellSub", { a: fmt(amt), b: fmt(Math.round(amt * ECON.OIL_TO_COIN * m)) });
+  $("sellBtn").disabled = amt <= 0;
+  const pct = Math.min(1, S.oil / capacity(S, n)), h = 76 * pct;
+  $("tankFill").setAttribute("y", 208 - h); $("tankFill").setAttribute("height", h); $("tankSurf").setAttribute("y", 207 - h);
+  $("tankLabel").textContent = Math.round(pct * 100) + "%";
+
+  const tm = $("timer"); tm.classList.remove("idle", "full");
+  if (running(S, n)) {
+    const left = (S.startTime + ECON.CYCLE_SECONDS * 1000 - n) / 1000;
+    $("timerFill").style.width = (100 - left / ECON.CYCLE_SECONDS * 100) + "%";
+    $("timerTxt").textContent = hms(left);
+  } else if (finished(S, n)) { tm.classList.add("full"); $("timerTxt").textContent = t("cycleDone"); }
+  else { tm.classList.add("idle"); $("timerTxt").textContent = t("start", { t: hms(ECON.CYCLE_SECONDS) }); }
+  $("scene").classList.toggle("paused", !running(S, n));
+  $("boostTag").textContent = t("boostTag"); $("boostTag").classList.toggle("on", boosted(S, n));
+
+  const left = 864e5 - (n - S.lastDaily); let filled;
+  const d = $("daily");
+  if (left <= 0) { const nd = nextStreakDay(S, n); filled = nd - 1; d.classList.remove("done");
+    $("dailyT").textContent = t("dailyReady", { d: nd }); $("dailyS").textContent = t("dailyTap", { r: fmt(STREAK[nd - 1]) }); $("dailyCd").textContent = t("dailyTake"); }
+  else { filled = Math.max(1, S.streak); d.classList.add("done");
+    $("dailyT").textContent = t("dailyDone", { d: filled }); $("dailyS").textContent = t("dailyTomorrow", { r: fmt(STREAK[S.streak % 7]) }); $("dailyCd").textContent = hms(left / 1000); }
+  $("streakDots").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join("");
+
+  const mv = $("mkVal");
+  mv.textContent = m.toLocaleString(NF(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x " + (m > prev ? "▲" : m < prev ? "▼" : "•");
+  mv.className = "sv " + (m > prev ? "up" : m < prev ? "down" : "");
+  const nextIn = ((sl + 1) * ECON.MARKET_SLOT_MIN * 60e3 - n) / 1000;
+  $("mkLbl").textContent = t("market") + " · " + pad(Math.floor(nextIn / 60)) + ":" + pad(Math.floor(nextIn % 60));
+  const pts = []; for (let k = 0; k < 12; k++) { const v = marketMult(sl - 11 + k); pts.push((k * 3).toFixed(1) + "," + (15 - (v - 0.6) * 14).toFixed(1)); }
+  $("spark").setAttribute("points", pts.join(" ")); $("spark").setAttribute("stroke", m >= prev ? "#5ee391" : "#ff7a7a");
+
+  const en = energyNow(S, n), emax = energyMax(S);
+  $("enTxt").textContent = Math.floor(en) + "/" + emax;
+  $("enFill").style.width = (en / emax * 100) + "%";
+  $("enLbl").textContent = t("tapHint", { v: fmt(tapValue(S, n)) });
+}
+
+function visibleTasks() { return TASKS.filter(x => !x.ref && (x.id !== "channel" || CONFIG.CHANNEL_URL)); }
+function taskRow(tk) {
+  const [title, desc] = t("task_" + tk.id);
+  const prog = tk.prog(S), complete = prog >= tk.goal, claimed = !!S.claimed[tk.id];
+  let right;
+  if (claimed) right = `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${t("claimed")}</span>`;
+  else if (complete) right = `<button class="btn btn-green btn-sm" data-task="${tk.id}">${t("claim")}</button>`;
+  else if (tk.link) right = `<button class="btn btn-teal btn-sm" data-visit="${tk.id}">${PREFS.visitedChannel ? t("check") : t("go")}</button>`;
+  else right = `<span class="badge">${fmt(Math.min(prog, tk.goal))}/${fmt(tk.goal)}</span>`;
+  const bar = tk.goal > 1 && !claimed ? `<div class="bar"><i style="width:${Math.min(100, prog / tk.goal * 100)}%"></i></div>` : "";
+  return `<div class="list-item"><div class="li-ico"><svg><use href="#i-${tk.ref ? "gift" : "coin"}"/></svg></div>
+    <div class="li-main"><div class="li-t">${esc(title)}</div><div class="li-s">${esc(desc)} · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(tk.reward)}</span></div>${bar}</div>${right}</div>`;
+}
+function bindTaskButtons(root) {
+  root.querySelectorAll("[data-task]").forEach(b => b.onclick = () => {
+    const res = act({ type: "task", id: b.dataset.task });
+    if (res.ok) { toast(t("taskReward", { n: fmt(res.gain) })); haptic("success"); sfx("coin"); }
+  });
+  root.querySelectorAll("[data-visit]").forEach(b => b.onclick = () => {
+    if (!PREFS.visitedChannel) {
+      PREFS.visitedChannel = true; savePrefs();
+      if (inTelegram) tg.openTelegramLink(CONFIG.CHANNEL_URL); else window.open(CONFIG.CHANNEL_URL, "_blank");
+      if (!SERVER) act({ type: "visit", id: "channel" });
+      setTimeout(render, 400); return;
+    }
+    if (SERVER) { queue.push({ type: "visit", id: "channel" }, { type: "task", id: "channel" }); scheduleSync(50); }
+    else act({ type: "visit", id: "channel" });
+  });
+}
+function renderTasks() {
+  const n = now(), ready = n - S.lastDaily >= 864e5;
+  const rw = ready ? STREAK[nextStreakDay(S, n) - 1] : STREAK[S.streak % 7];
+  $("tasksDaily").innerHTML = `<div class="list-item"><div class="li-ico"><svg><use href="#i-gift"/></svg></div>
+    <div class="li-main"><div class="li-t">${t("dailyTaskT")}</div><div class="li-s">${t("dailyTaskS")} · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(rw)}</span></div></div>
+    ${ready ? `<button class="btn btn-green btn-sm" id="dailyBtn">${t("claim")}</button>` : `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${hms((864e5 - (n - S.lastDaily)) / 1000)}</span>`}</div>`;
+  if (ready) $("dailyBtn").onclick = claimDaily;
+  $("tasksMain").innerHTML = visibleTasks().map(taskRow).join("");
+  bindTaskButtons($("s-tasks"));
+}
+function hasClaimable(list) { return list.some(x => !S.claimed[x.id] && x.prog(S) >= x.goal); }
+
+function coinStack(n) {
+  const Lp = { 1: [[3, 3, 18]], 2: [[0, 6, 16], [8, 1, 16]], 3: [[0, 9, 14], [10, 9, 14], [5, 0, 14]] }[n];
+  return `<svg viewBox="0 0 24 24">${Lp.map(([x, y, w]) => `<use href="#i-coin" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join("")}</svg>`;
+}
+const upIcons = {
+  motor: `<svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="10" rx="2" fill="#4b5c78" stroke="#ffc94d" stroke-width="1.4"/><circle cx="9.5" cy="13" r="3" fill="#ffc94d"/><path d="M16 11h3l2-2v8l-2-2h-3" fill="#8a97ad"/></svg>`,
+  drill: `<svg viewBox="0 0 24 24"><path d="M8 2h8l-2 6h-4z" fill="#c2493c"/><path d="M10 8h4l-1 11-1 3-1-3z" fill="#cfd6e2" stroke="#8a97ad"/><path d="M10 11l4 1M10 14l4 1M10.5 17l3 1" stroke="#4b5c78"/></svg>`,
+  refine: `<svg viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="12" rx="1.5" fill="#4b5c78" stroke="#ffc94d"/><rect x="12" y="5" width="5" height="16" rx="1.5" fill="#33405a" stroke="#ffc94d"/><path d="M14.5 5V2" stroke="#8a97ad" stroke-width="2"/><circle cx="14.5" cy="1.8" r="1.4" fill="#ff8a4a"/><rect x="18" y="13" width="3" height="8" fill="#8a97ad"/></svg>`,
+  rig: `<svg viewBox="0 0 24 24"><path d="M2 20h20" stroke="#ffc94d" stroke-width="2"/><path d="M5 20 8 6l3 14M6 14h4" stroke="#c2493c" stroke-width="1.6" fill="none"/><path d="M13 12h8l-1 3h-6z" fill="#c23a3a"/><path d="M16 15v5" stroke="#cfd6e2" stroke-width="1.6"/></svg>`,
+  hands: `<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7S5 17.5 5 15l-1.5-3.5a1.4 1.4 0 0 1 2.4-1.4L8 13" fill="#ffd8a8" stroke="#8a4f0a" stroke-width="1.3" stroke-linejoin="round"/><path d="M19 3l1-2M21 6l2-1" stroke="#ffc94d" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  tank: `<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" fill="#33405a" stroke="#ffc94d" stroke-width="1.4"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#8a97ad"/><path d="M13 8 9 14h3l-1 4 4-6h-3z" fill="#ffc94d"/></svg>`,
+};
+const FIELD_SW = {
+  desert: "linear-gradient(180deg,#ffb347 0%,#e2733a 45%,#6b4128 46%,#2e1a0f 100%)",
+  sea: "linear-gradient(180deg,#6db8f0 0%,#a2d9f7 45%,#2f8fd0 46%,#0d2a4a 100%)",
+  arctic: "linear-gradient(180deg,#9fc4ea 0%,#e6f2ff 45%,#f4f9ff 46%,#b9cde0 100%)",
+};
+function renderStore() {
+  const n = now();
+  $("upgrades").innerHTML = UPGRADES.map(u => {
+    const lv = lvlOf(S, u.id), maxed = u.max && lv >= u.max, c = costOf(S, u);
+    const desc = u.kind === "power" ? t("upPower", { p: fmt(u.power) }) : u.kind === "tap" ? t("upTap") : t("upEnergy");
+    return `<div class="list-item"><div class="li-ico">${upIcons[u.id]}</div>
+      <div class="li-main"><div class="li-t">${t("up_" + u.id)}<span class="lvl">${t("lvShort")} ${lv}</span></div><div class="li-s">${desc}</div></div>
+      ${maxed ? `<span class="badge">${t("max")}</span>` : `<button class="btn btn-orange btn-sm" data-up="${u.id}" ${S.coins >= c ? "" : "disabled"}><svg class="ico"><use href="#i-coin"/></svg>${fmt(c)}</button>`}</div>`;
+  }).join("");
+  document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => {
+    const id = b.dataset.up, res = act({ type: "buy", id });
+    if (res.ok) { haptic("success"); sfx("up"); toast(t("upgraded", { name: t("up_" + id), l: lvlOf(S, id) })); }
+  });
+
+  const best = bestField(S).id;
+  $("fields").innerHTML = FIELDS.map(f => {
+    const [name, desc] = t("field_" + f.id); const own = S.fields.includes(f.id);
+    let right;
+    if (own) right = `<span class="badge">${f.id === best ? t("active") : t("owned")}</span>`;
+    else if (S.level < f.level) right = `<span class="badge">${t("needLevelBtn", { l: f.level })}</span>`;
+    else right = `<button class="btn btn-orange btn-sm" data-field="${f.id}" ${S.coins >= f.cost ? "" : "disabled"}><svg class="ico"><use href="#i-coin"/></svg>${fmt(f.cost)}</button>`;
+    return `<div class="list-item"><div class="field-sw" style="background:${FIELD_SW[f.id]}"></div>
+      <div class="li-main"><div class="li-t">${name}</div><div class="li-s">${desc} · <b style="color:var(--gold)">${t("fieldMult", { m: f.mult.toLocaleString(NF()) })}</b></div></div>${right}</div>`;
+  }).join("");
+  document.querySelectorAll("[data-field]").forEach(b => b.onclick = () => {
+    const f = FIELDS.find(x => x.id === b.dataset.field), res = act({ type: "field", id: f.id });
+    if (res.ok) { haptic("success"); sfx("level"); toast(t("fieldBought", { name: t("field_" + f.id)[0], m: f.mult.toLocaleString(NF()) })); updateSky(); }
+  });
+
+  const packs = [["pack_s", 1, ""], ["pack_m", 2, "popular"], ["pack_l", 3, "best"]];
+  $("packs").innerHTML = packs.map(([id, k, badge]) => { const it = STARS_ITEMS[id];
+    return `<div class="list-item"><div class="li-ico">${coinStack(k)}</div>
+      <div class="li-main"><div class="li-t">${t("packGold", { n: fmt(it.coins) })}${badge ? `<span class="pack-badge">${t(badge)}</span>` : ""}</div><div class="li-s">${t(id)} · ${t("perStar", { n: fmt(it.coins / it.stars) })}</div></div>
+      <button class="btn btn-purple btn-sm" data-stars="${id}"><svg class="ico"><use href="#i-star"/></svg>${it.stars}</button></div>`;
+  }).join("");
+  document.querySelectorAll("[data-stars]").forEach(b => b.onclick = () => buyStars(b.dataset.stars));
+  $("boostInfo").textContent = boosted(S, n) ? t("boostActive", { t: hms((S.boostUntil - n) / 1000) }) : t("boostS");
+
+  $("skins").innerHTML = SKINS.map(k => {
+    const own = skinOwned(S, k);
+    const price = own ? (S.skin === k.id ? t("selected") : t("select")) : k.stars ? `<svg width="11" height="11"><use href="#i-star"/></svg>${k.stars}` : t("lockUpg", { n: k.unlockLevel });
+    return `<div class="skin ${S.skin === k.id ? "on" : ""}" data-skin="${k.id}"><div class="sw" style="background:linear-gradient(135deg,${k.main},${k.base})"></div>
+      <div class="sn">${t("skin_" + k.id)}</div><div class="sp">${price}</div></div>`;
+  }).join("");
+  document.querySelectorAll("[data-skin]").forEach(el => el.onclick = () => {
+    const k = SKINS.find(x => x.id === el.dataset.skin);
+    if (skinOwned(S, k)) { act({ type: "skin", id: k.id }); haptic(); }
+    else if (k.stars) buyStars("gold");
+    else toast(t("err_locked"));
+  });
+}
+function applySkin() {
+  const k = SKINS.find(x => x.id === S.skin) || SKINS[0];
+  document.querySelectorAll(".skin-main").forEach(e => e.setAttribute("fill", k.main));
+  document.querySelectorAll(".skin-base").forEach(e => e.setAttribute("fill", k.base));
+}
+
+/* sıralama */
+const DEMO_PLAYERS = [["Kaptan Derrick", 48210], ["Ayşe K.", 39875], ["Mert_Oil", 31540], ["Zeynep", 24300], ["Burak", 18760], ["Elif", 14220], ["Can D.", 9980], ["Deniz", 7450], ["Hakan", 5120], ["Selin", 3380]];
+let rankMode = "week", rankCache = {};
+async function renderRank() {
+  let list, myScore, myRank;
+  if (SERVER) {
+    const c = rankCache[rankMode];
+    if (!c || Date.now() - c.at > 30000) {
+      if (!c) { $("podium").innerHTML = `<div class="empty">${t("loadingShort")}</div>`; $("lbList").innerHTML = ""; }
+      try { const j = await api("/api/top", { mode: rankMode }); rankCache[rankMode] = { at: Date.now(), j }; } catch (e) { if (!c) { $("podium").innerHTML = `<div class="empty">${t("loadErr")}</div>`; return; } }
+    }
+    const j = rankCache[rankMode].j; list = j.list; myScore = j.myScore; myRank = j.myRank;
+    $("rankNote").textContent = "";
+  } else {
+    myScore = rankMode === "week" ? S.weekScore : S.xp;
+    const scale = rankMode === "week" ? 1 : 6.5;
+    list = DEMO_PLAYERS.map(([name, s]) => ({ name, score: Math.round(s * scale) }));
+    list.push({ name: t("you"), score: myScore, me: true }); list.sort((a, b) => b.score - a.score);
+    myRank = list.findIndex(p => p.me) + 1;
+    $("rankNote").textContent = t("demoNote");
+  }
+  if (current !== "rank") return;
+  if (!list.length) { $("podium").innerHTML = `<div class="empty">${t("emptyRank")}</div>`; $("lbList").innerHTML = ""; }
+  else {
+    const cols = [["#ffc94d", "#c98a0c"], ["#c0c7d4", "#7d8696"], ["#d98a4a", "#8a4f1f"]];
+    $("podium").innerHTML = [1, 0, 2].filter(i => list[i]).map(i => { const p = list[i], h = [78, 58, 46][i];
+      return `<div class="pod"><div class="av" style="border-color:${cols[i][0]}">${esc((p.name || "?")[0].toUpperCase())}</div>
+        <div class="nm">${p.me ? t("you") : esc(p.name)}</div><div class="sc">${fmt(p.score)}</div>
+        <div class="stand" style="height:${h}px;background:linear-gradient(180deg,${cols[i][0]},${cols[i][1]})">${i + 1}</div></div>`; }).join("");
+    $("lbList").innerHTML = list.slice(3, 50).map((p, i) => `<div class="lb-row"><span class="rk">${i + 4}</span><span class="nm">${p.me ? `<b style="color:var(--gold)">${t("you")}</b>` : esc(p.name)}</span><span class="sc">${fmt(p.score)}</span></div>`).join("");
+  }
+  $("myRank").textContent = myRank; $("myName").textContent = (userName ? userName + " · " : "") + t("you"); $("myScore").textContent = fmt(myScore);
+}
+$("rankSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; rankMode = b.dataset.r; document.querySelectorAll("#rankSeg button").forEach(x => x.classList.toggle("on", x === b)); renderRank(); };
+
+/* arkadaşlar */
+const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;
+let friendsCache = null;
+async function renderFriends() {
+  $("refLink").textContent = refLink;
+  $("refBig").textContent = t("refBig", { n: fmt(ECON.REF_BONUS_INVITER) });
+  $("refDesc").textContent = t("refDesc", { m: fmt(ECON.REF_BONUS_NEW) });
+  const tiers = TASKS.filter(x => x.ref);
+  $("refTiers").innerHTML = tiers.map(taskRow).join("");
+  bindTaskButtons($("refTiers"));
+  $("friendCount").textContent = fmt(S.refCount);
+  if (!SERVER) { $("friendList").innerHTML = `<div class="empty">${t("friendsLocal")}</div>`; return; }
+  if (!friendsCache || Date.now() - friendsCache.at > 30000) {
+    try { const j = await api("/api/friends"); friendsCache = { at: Date.now(), j }; } catch (e) { if (!friendsCache) { $("friendList").innerHTML = `<div class="empty">${t("loadErr")}</div>`; return; } }
+  }
+  if (current !== "friends") return;
+  const fl = friendsCache.j.list || [];
+  $("friendList").innerHTML = fl.length ? fl.map(f => `<div class="lb-row"><span class="rk">👤</span><span class="nm">${esc(f.name)}</span><span class="sc">${fmt(f.score)}</span></div>`).join("")
+    : `<div class="empty">${t("noFriends")}</div>`;
+}
+$("copyRef").onclick = async () => { try { await navigator.clipboard.writeText(refLink); toast(t("copied")); } catch (e) { toast(refLink); } haptic(); };
+$("shareRef").onclick = () => {
+  const url = "https://t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + encodeURIComponent(t("shareText"));
+  if (inTelegram) tg.openTelegramLink(url); else window.open(url, "_blank");
+};
+
+/* ayarlar */
+function renderSettings() {
+  document.querySelectorAll("[data-set]").forEach(x => x.classList.toggle("on", !!PREFS[x.dataset.set]));
+  document.querySelectorAll("#langSeg button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+  $("setUser").textContent = tgUser ? userName + " · " + userId : t("guest");
+  $("setSrv").textContent = { online: t("srvOnline"), offline: t("srvOffline"), local: t(inTelegram ? "srvLocal" : "srvLocalDev"), auth: t("srvAuth") }[serverStatus];
+  $("resetRow").style.display = SERVER ? "none" : "";
+  updateSky();
+}
+$("openSettings").onclick = () => { $("settings").classList.add("on"); renderSettings(); };
+$("settings").onclick = e => { if (e.target.id === "settings") $("settings").classList.remove("on"); };
+document.querySelectorAll("[data-set]").forEach(x => x.onclick = () => { PREFS[x.dataset.set] = !PREFS[x.dataset.set]; savePrefs(); renderSettings(); haptic(); });
+$("langSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; LANG = PREFS.lang = b.dataset.l; savePrefs(); applyI18n(); renderSettings(); render(); };
+$("howTo").onclick = () => { $("settings").classList.remove("on"); go("petrol"); startTutorial(); };
+$("resetBtn").onclick = () => {
+  const doReset = ok => { if (!ok) return; act({ type: "reset" }); PREFS.seenLevel = 1; savePrefs(); $("settings").classList.remove("on"); toast(t("resetDone")); };
+  if (inTelegram && tg.showConfirm) tg.showConfirm(t("resetConfirm"), doReset); else doReset(window.confirm(t("resetConfirm")));
+};
+
+/* seviye atlama */
+function checkLevelUp() {
+  if (!PREFS.seenLevel) { PREFS.seenLevel = S.level; savePrefs(); return; }
+  if (S.level > PREFS.seenLevel && !$("modal").classList.contains("on") && !$("tut").classList.contains("on")) {
+    const l = PREFS.seenLevel + 1; PREFS.seenLevel = l; savePrefs();
+    const f = FIELDS.find(x => x.level === l);
+    $("modalBox").innerHTML = `<svg class="king"><use href="#i-king"/></svg><h2>${t("luTitle", { l })}</h2>
+      <p>${t("luReward", { n: fmt(100 * l) })}</p>${f ? `<p>🗺 ${t("luUnlock", { f: t("field_" + f.id)[0] })}</p>` : ""}
+      <button class="btn btn-green" id="luOk">${t("luBtn")}</button>`;
+    $("modal").classList.add("on"); sfx("level"); haptic("success");
+    $("luOk").onclick = () => { $("modal").classList.remove("on"); setTimeout(checkLevelUp, 300); };
+  }
+}
+$("lvChip").onclick = () => toast(S.level >= ECON.MAX_LEVEL ? t("lvMax") : t("lvInfo", { l: S.level, x: fmt(S.xp), n: fmt(xpNeed(S.level + 1)) }));
+
+/* genel çizim */
+function render() {
+  if (!S) return;
+  renderPetrol();
+  if (current === "tasks") renderTasks();
+  if (current === "store") renderStore();
+  $("taskDot").classList.toggle("on", now() - S.lastDaily >= 864e5 || hasClaimable(visibleTasks()));
+  $("friendDot").classList.toggle("on", hasClaimable(TASKS.filter(x => x.ref)));
+  applySkin(); checkLevelUp();
+}
+function go(name) {
+  current = name;
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "s-" + name));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === name));
+  haptic(); render();
+  if (name === "rank") renderRank();
+  if (name === "friends") renderFriends();
+}
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+$("sellBtn").onclick = () => {
+  const res = act({ type: "sell" });
+  if (res.ok) { floatText($("sellBtn"), "+" + fmt(res.gain)); haptic("success"); sfx("coin"); }
+};
+$("timer").onclick = () => { const res = act({ type: "start" }); if (res.ok) { haptic("medium"); sfx("up"); toast(t("started")); } };
+function claimDaily() { const res = act({ type: "daily" }); if (res.ok) { floatText($("daily"), "+" + fmt(res.gain)); toast(t("dailyToast", { d: res.day, r: fmt(res.gain) })); haptic("success"); sfx("coin"); } }
+$("daily").onclick = claimDaily;
+$("buyBoost").onclick = () => buyStars("boost");
+
+/* ---------------- tanıtım ---------------- */
+const TUT = [{ k: "tut1" }, { k: "tut2", sel: "#timer" }, { k: "tut3", sel: "#scene" }, { k: "tut4", sel: "#sellRow", also: ".stat:nth-child(3)" }, { k: "tut5", sel: '.nav [data-go="store"]' }];
+let tutStep = 0;
+function startTutorial() { tutStep = 0; $("tut").classList.add("on"); showTut(); }
+function showTut() {
+  const st = TUT[tutStep]; const hole = $("tutHole"), card = $("tutCard");
+  $("tutText").textContent = t(st.k);
+  $("tutDots").innerHTML = TUT.map((_, i) => `<i class="${i === tutStep ? "on" : ""}"></i>`).join("");
+  $("tutNext").textContent = tutStep === TUT.length - 1 ? t("letsGo") : t("next");
+  $("tutSkip").style.visibility = tutStep === TUT.length - 1 ? "hidden" : "visible";
+  if (st.sel) {
+    const r = document.querySelector(st.sel).getBoundingClientRect(), p = 6;
+    Object.assign(hole.style, { left: r.left - p + "px", top: r.top - p + "px", width: r.width + 2 * p + "px", height: r.height + 2 * p + "px" });
+    const ch = card.offsetHeight || 140;
+    card.style.top = (r.top > window.innerHeight / 2 ? Math.max(12, r.top - ch - 18) : Math.min(window.innerHeight - ch - 12, r.bottom + 18)) + "px";
+  } else {
+    Object.assign(hole.style, { left: "50%", top: "40%", width: "0px", height: "0px" });
+    card.style.top = (window.innerHeight / 2 - 70) + "px";
+  }
+}
+function endTutorial() {
+  $("tut").classList.remove("on"); act({ type: "tutorial", step: 1 }, true);
+  // bildirim izni: tank dolunca bot haber verebilsin
+  if (SERVER && tg.requestWriteAccess) { try { tg.requestWriteAccess(ok => { if (ok) api("/api/notify", { allowed: true }).catch(() => {}); }); } catch (e) {} }
+  checkLevelUp();
+}
+$("tutNext").onclick = () => { if (tutStep < TUT.length - 1) { tutStep++; showTut(); haptic(); } else endTutorial(); };
+$("tutSkip").onclick = endTutorial;
+
+/* ---------------- gökyüzü + saha teması ---------------- */
+const SKY_KEYS = [
+  { h: 0,    sky: ["#070c2e", "#1c2b6b", "#5a3d78", "#a0586a"], mb: "#2a2450", mf: "#3b2843", g: ["#6b4128", "#2e1a0f"], cl: "#4e5f98", st: 1 },
+  { h: 5,    sky: ["#070c2e", "#1c2b6b", "#5a3d78", "#a0586a"], mb: "#2a2450", mf: "#3b2843", g: ["#6b4128", "#2e1a0f"], cl: "#4e5f98", st: 1 },
+  { h: 6.5,  sky: ["#2b3a7a", "#c86f96", "#ffa878", "#ffd59a"], mb: "#5a4a7a", mf: "#7a5068", g: ["#8a5634", "#3e2414"], cl: "#ffc6b0", st: .15 },
+  { h: 9,    sky: ["#2f86dc", "#5fb2ee", "#a2d9f7", "#e6f6ff"], mb: "#7193bd", mf: "#9a8492", g: ["#b8774a", "#5a3520"], cl: "#ffffff", st: 0 },
+  { h: 16.5, sky: ["#2f86dc", "#5fb2ee", "#a2d9f7", "#e6f6ff"], mb: "#7193bd", mf: "#9a8492", g: ["#b8774a", "#5a3520"], cl: "#ffffff", st: 0 },
+  { h: 18.5, sky: ["#262c6a", "#b9557a", "#ff8a4a", "#ffc56a"], mb: "#4a3a6a", mf: "#6a3e58", g: ["#7a4a2c", "#34200f"], cl: "#e8a0a0", st: .25 },
+  { h: 20,   sky: ["#070c2e", "#1c2b6b", "#5a3d78", "#a0586a"], mb: "#2a2450", mf: "#3b2843", g: ["#6b4128", "#2e1a0f"], cl: "#4e5f98", st: 1 },
+  { h: 24,   sky: ["#070c2e", "#1c2b6b", "#5a3d78", "#a0586a"], mb: "#2a2450", mf: "#3b2843", g: ["#6b4128", "#2e1a0f"], cl: "#4e5f98", st: 1 },
+];
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const A = hex2rgb(a), B = hex2rgb(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const g = $("sunRays"); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = document.createElementNS(NS, "line"); l.setAttribute("x1", Math.cos(a) * 22); l.setAttribute("y1", Math.sin(a) * 22); l.setAttribute("x2", Math.cos(a) * 30); l.setAttribute("y2", Math.sin(a) * 30); g.appendChild(l); }
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const st = $("stars"); for (let i = 0; i < 38; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", (rnd() * 360).toFixed(1)); c.setAttribute("cy", (rnd() * 120).toFixed(1)); c.setAttribute("r", (rnd() * 1.1 + .4).toFixed(2)); if (rnd() > .4) { c.setAttribute("class", "twinkle"); c.style.animationDelay = (-rnd() * 3).toFixed(2) + "s"; } st.appendChild(c); }
+  const sn = $("snow"); for (let i = 0; i < 34; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", (rnd() * 360).toFixed(1)); c.setAttribute("cy", "0"); c.setAttribute("r", (rnd() * 1.4 + .6).toFixed(2)); c.setAttribute("class", "flake"); c.style.animationDuration = (5 + rnd() * 6).toFixed(1) + "s"; c.style.animationDelay = (-rnd() * 10).toFixed(1) + "s"; c.setAttribute("opacity", (0.5 + rnd() * 0.5).toFixed(2)); sn.appendChild(c); }
+})();
+function localHour() {
+  const q = new URLSearchParams(location.search).get("saat");
+  if (q !== null && !isNaN(parseFloat(q))) return ((parseFloat(q) % 24) + 24) % 24;
+  const d = new Date(); return d.getHours() + d.getMinutes() / 60;
+}
+let lastTheme = "";
+function updateSky() {
+  const h = localHour();
+  let i = 0; while (i < SKY_KEYS.length - 2 && h >= SKY_KEYS[i + 1].h) i++;
+  const A = SKY_KEYS[i], B = SKY_KEYS[i + 1], k = (h - A.h) / (B.h - A.h || 1);
+  A.sky.forEach((c, j) => $("sk" + j).setAttribute("stop-color", mix(c, B.sky[j], k)));
+  const night = A.st + (B.st - A.st) * k;
+  let g0 = mix(A.g[0], B.g[0], k), g1 = mix(A.g[1], B.g[1], k), mb = mix(A.mb, B.mb, k), mf = mix(A.mf, B.mf, k);
+  let l1 = "#4a2c1a", l2 = "#3a2214", rock = "#2a170d";
+  const theme = S ? bestField(S).id : "desert";
+  if (theme === "sea") {
+    g0 = mix("#2f8fd0", "#0d2a4a", night * 0.75); g1 = mix("#0f4f80", "#06182c", night * 0.75); mb = mix(mb, "#6d8fb8", .5);
+    l1 = l2 = mix("#9ad8ff", "#3a6a9a", night);
+  } else if (theme === "arctic") {
+    g0 = mix("#f4f9ff", "#6a7f9a", night * 0.8); g1 = mix("#c3d6ea", "#3a4a64", night * 0.8);
+    mb = mix(mb, "#e8f0fa", .55 * (1 - night * .5)); mf = mix(mf, "#cfe0f0", .55 * (1 - night * .5));
+    l1 = l2 = mix("#d6e4f2", "#5a6a84", night); rock = mix("#9fc0dd", "#4a5a74", night);
+  }
+  $("gr0").setAttribute("stop-color", g0); $("gr1").setAttribute("stop-color", g1);
+  $("mtnBack").setAttribute("fill", mb); $("mtnFront").setAttribute("fill", mf);
+  $("mtnFront").style.display = theme === "sea" ? "none" : ""; $("mtnBack").setAttribute("opacity", theme === "sea" ? .45 : 1);
+  $("gl1").setAttribute("stroke", l1); $("gl2").setAttribute("stroke", l2);
+  $("rocks").setAttribute("fill", rock); $("rocks").style.display = theme === "sea" ? "none" : "";
+  $("seaDeck").style.display = theme === "sea" ? "" : "none";
+  $("groundLines").classList.toggle("waves", theme === "sea");
+  $("snow").style.display = theme === "arctic" ? "" : "none";
+  document.querySelectorAll(".cl").forEach(e => e.setAttribute("fill", mix(A.cl, B.cl, k)));
+  $("stars").setAttribute("opacity", night);
+  $("scene").style.background = mix(A.sky[0], B.sky[0], k);
+  const dayP = (h - 6) / 13, sunVis = dayP > 0 && dayP < 1 ? Math.min(1, Math.sin(Math.PI * dayP) * 4) : 0;
+  $("sun").setAttribute("transform", `translate(${30 + dayP * 300} ${150 - Math.sin(Math.PI * Math.max(0, Math.min(1, dayP))) * 105})`); $("sun").setAttribute("opacity", sunVis);
+  const nightP = ((h - 19 + 24) % 24) / 11, moonVis = nightP < 1 ? Math.min(1, Math.sin(Math.PI * nightP) * 4) : 0;
+  $("moon").setAttribute("transform", `translate(${30 + nightP * 300} ${150 - Math.sin(Math.PI * Math.min(1, nightP)) * 105})`); $("moon").setAttribute("opacity", moonVis);
+  let tz = "–"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "–"; } catch (e) {}
+  $("setTz").textContent = tz + " · " + (night > .6 ? t("night") : night > .1 ? (h < 12 ? t("morning") : t("evening")) : t("day"));
+}
+
+/* ---------------- pompa animasyonu ---------------- */
+const P = { pivot: [222, 127], crankC: [153, 186], crankR: 17, beamBack: [164, 137], head: [302, 140] };
+let theta = 0, speed = 0, lastT = performance.now(), tapKick = 0;
+function rot([x, y], [cx, cy], a) { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; }
+function anim(tt) {
+  const dt = Math.min(0.05, (tt - lastT) / 1000); lastT = tt;
+  tapKick = Math.max(0, tapKick - dt * 1.6);
+  const n = now();
+  const target = (S && running(S, n) ? (boosted(S, n) ? 4.2 : 2.8) : 0) + tapKick * 2;
+  speed += (target - speed) * Math.min(1, dt * 4); theta += speed * dt;
+  const tilt = Math.sin(theta) * 0.17;
+  $("beam").setAttribute("transform", `rotate(${tilt * 180 / Math.PI} ${P.pivot[0]} ${P.pivot[1]})`);
+  $("crank").setAttribute("transform", `rotate(${theta * 180 / Math.PI} ${P.crankC[0]} ${P.crankC[1]})`);
+  const pin = rot([P.crankC[0] + P.crankR * Math.cos(-0.53), P.crankC[1] + P.crankR * Math.sin(-0.53)], P.crankC, theta);
+  const back = rot(P.beamBack, P.pivot, tilt);
+  const pm = $("pitman"); pm.setAttribute("x1", pin[0]); pm.setAttribute("y1", pin[1]); pm.setAttribute("x2", back[0]); pm.setAttribute("y2", back[1]);
+  const tip = rot(P.head, P.pivot, tilt), rodTop = tip[1] + 34;
+  const br = $("bridle"); br.setAttribute("x1", tip[0]); br.setAttribute("y1", tip[1]); br.setAttribute("x2", 293); br.setAttribute("y2", rodTop);
+  const rd = $("rod"); rd.setAttribute("y1", rodTop); rd.setAttribute("y2", Math.max(rodTop + 4, 196));
+  requestAnimationFrame(anim);
+}
+
+/* ---------------- başlangıç ---------------- */
+let started = false;
+function startUI() {
+  if (started) { render(); return; }
+  started = true;
+  updateSky(); render(); requestAnimationFrame(anim);
+  setInterval(() => {
+    render();
+    if (current === "petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel && !$("tut").classList.contains("on")) spawnBarrel();
+  }, 1000);
+  setInterval(updateSky, 60000);
+  if (SERVER) setInterval(() => { if (!document.hidden) sync(true); }, 60000);   // davet ödülleri, satın almalar için
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { saveLocal(); if (SERVER) sync(true); } else { updateSky(); render(); } });
+  if (!S.tutorial) setTimeout(startTutorial, 500);
+}
+async function boot() {
+  applyI18n();
+  const n0 = Date.now();
+  const local = loadLocal();
+  if (SERVER) {
+    if (local) { S = normalize(local, n0); startUI(); } else $("loading").classList.add("on");
+    const ok = await fetchState();
+    if (!ok && !S) S = normalize(newState(n0), n0);
+    $("loading").classList.remove("on");
+    if (!ok) toast(t(serverStatus === "auth" ? "sessionExpired" : "offline"));
+    if (!ok && serverStatus === "offline") setTimeout(function retry() { fetchState().then(r => { if (r) render(); else setTimeout(retry, 15000); }); }, 10000);
+    startUI();
+  } else {
+    const cloud = await loadCloud();
+    const pick = [local, cloud].filter(Boolean).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))[0];
+    S = normalize(pick || newState(n0), n0);
+    startUI();
+  }
+}
+boot();
 </script>
 </body>
 </html>
