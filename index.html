@@ -15,7 +15,9 @@
   --gold:#ffc94d; --gold2:#e9a52b; --orange:#f39136; --orange2:#d4701c;
   --teal:#23c0b4; --teal2:#14928a; --green:#2fc96f; --green2:#1d9a50;
   --text:#fff4e6; --muted:#c9a888; --dim:#8c6a52; --red:#e5484d;
-  --nav-h:68px; --safe-b:env(safe-area-inset-bottom,0px);
+  --nav-h:68px;
+  --safe-b:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));
+  --safe-t:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
@@ -28,7 +30,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   background-image:radial-gradient(circle at 12% 18%,rgba(0,0,0,.35) 0 2px,transparent 3px),radial-gradient(circle at 72% 42%,rgba(0,0,0,.3) 0 3px,transparent 4px),radial-gradient(circle at 40% 76%,rgba(255,200,150,.08) 0 2px,transparent 3px),radial-gradient(circle at 88% 88%,rgba(0,0,0,.3) 0 2px,transparent 3px);
   background-size:140px 140px,190px 190px,120px 120px,160px 160px}
 #app{position:relative;height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
-.screen{flex:1;min-height:0;display:none;flex-direction:column;padding:10px 12px calc(var(--nav-h) + var(--safe-b) + 10px);overflow-y:auto;overscroll-behavior:contain}
+.screen{flex:1;min-height:0;display:none;flex-direction:column;padding:calc(10px + var(--safe-t)) 12px calc(var(--nav-h) + var(--safe-b) + 10px);overflow-y:auto;overscroll-behavior:contain}
 .screen.active{display:flex}
 .screen::-webkit-scrollbar{display:none}
 
@@ -228,7 +230,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 .loading.on{display:flex}
 .loading .king{width:130px;height:154px;animation:bob 1.2s ease-in-out infinite}
 .loading p{font-weight:800;color:#ffe2b0;letter-spacing:.4px}
-.toast{position:fixed;left:50%;top:14px;z-index:90;transform:translate(-50%,-120%);visibility:hidden;transition:transform .25s;max-width:90%;padding:10px 16px;border-radius:12px;background:#140b06;border:1.5px solid var(--gold2);font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5);text-align:center}
+.toast{position:fixed;left:50%;top:calc(14px + var(--safe-t));z-index:90;transform:translate(-50%,-120%);visibility:hidden;transition:transform .25s;max-width:90%;padding:10px 16px;border-radius:12px;background:#140b06;border:1.5px solid var(--gold2);font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5);text-align:center}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .floater{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #7a3f12,0 0 10px rgba(255,201,77,.6);animation:floatup 1.1s ease-out forwards}
 @keyframes floatup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
@@ -772,7 +774,7 @@ tr: {
   barrelCaught:"Fıçı yakalandı! +{n} altın", crit:"FIŞKIRMA!",
   starsNeedServer:"⭐ Stars ödemesi için oyunu Telegram'da aç (sunucu bağlı olmalı).", paymentOk:"Ödeme alındı! Ürün birazdan hesabına eklenecek.", paymentFail:"Ödeme tamamlanamadı.",
   paymentError:"Ödeme başlatılamadı, biraz sonra tekrar dene.", granted_boost:"⚡ 2X üretim aktif!", granted_gold:"👑 Altın pompa senin!", granted_pack:"+{n} altın hesabına eklendi!",
-  refBonus:"🎉 Bir arkadaşın katıldı! +{n} altın", sessionExpired:"Oturum süresi doldu, oyunu kapatıp yeniden aç.", offline:"Sunucuya bağlanılamadı, tekrar denenecek.",
+  refBonus:"🎉 Bir arkadaşın katıldı! +{n} altın", welcomeBonus:"🎁 Davet hediyesi: +{n} altın!", sessionExpired:"Oturum süresi doldu, oyunu kapatıp yeniden aç.", offline:"Sunucuya bağlanılamadı, tekrar denenecek.",
   lvInfo:"Seviye {l} · {x} / {n} XP — petrol sattıkça XP kazanırsın.", lvMax:"Maksimum seviye! 👑",
   luTitle:"SEVİYE {l}!", luReward:"+{n} altın ödül", luUnlock:"Yeni saha açılabilir: {f}", luBtn:"HARİKA!",
   tut1:"Merhaba, ben Petrol Kralı! 👑 Sana bu işi kısaca öğreteyim.", tut2:"BAŞLAT'a bas: pompan 12 saat boyunca kendi kendine petrol çıkarır.",
@@ -819,7 +821,7 @@ en: {
   barrelCaught:"Barrel caught! +{n} gold", crit:"GUSHER!",
   starsNeedServer:"⭐ Open the game in Telegram to pay with Stars (server must be connected).", paymentOk:"Payment received! Your item will arrive shortly.", paymentFail:"Payment failed.",
   paymentError:"Couldn't start the payment, try again later.", granted_boost:"⚡ 2X production active!", granted_gold:"👑 The golden pump is yours!", granted_pack:"+{n} gold added!",
-  refBonus:"🎉 A friend joined! +{n} gold", sessionExpired:"Session expired, close and reopen the game.", offline:"Couldn't reach the server, will retry.",
+  refBonus:"🎉 A friend joined! +{n} gold", welcomeBonus:"🎁 Invite gift: +{n} gold!", sessionExpired:"Session expired, close and reopen the game.", offline:"Couldn't reach the server, will retry.",
   lvInfo:"Level {l} · {x} / {n} XP — sell oil to earn XP.", lvMax:"Max level! 👑",
   luTitle:"LEVEL {l}!", luReward:"+{n} gold reward", luUnlock:"New field available: {f}", luBtn:"AWESOME!",
   tut1:"Hi, I'm the Oil King! 👑 Let me show you the ropes.", tut2:"Tap START: your pump drills oil by itself for 12 hours.",
@@ -836,6 +838,13 @@ if (tg) {
   try { tg.ready(); tg.expand(); } catch (e) {}
   try { tg.setHeaderColor && tg.setHeaderColor("#2a170e"); tg.setBackgroundColor && tg.setBackgroundColor("#2a170e"); } catch (e) {}
   try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}   // aşağı kaydırınca oyun kapanmasın
+  // Telefonda tam ekran (Telegram 8.0+). Bilgisayarda normal pencere kalır.
+  try {
+    if (["android", "ios"].includes(tg.platform) && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")) {
+      if (!tg.isFullscreen) tg.requestFullscreen();
+      if (window.innerHeight > window.innerWidth && tg.lockOrientation) tg.lockOrientation();   // dik ekranda sabitle
+    }
+  } catch (e) {}
 }
 const tgUser = inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 const userId = tgUser ? tgUser.id : "demo";
@@ -947,6 +956,7 @@ function adopt(j, t0) {
 function handleGranted(list) {
   for (const g of list || []) {
     if (g.startsWith("coins:")) toast(t("refBonus", { n: fmt(+g.slice(6)) }));
+    else if (g.startsWith("welcome:")) toast(t("welcomeBonus", { n: fmt(+g.slice(8)) }));
     else if (g === "boost" || g === "gold") toast(t("granted_" + g));
     else if (STARS_ITEMS[g]) toast(t("granted_pack", { n: fmt(STARS_ITEMS[g].coins || 0) }));
     sfx("coin"); haptic("success");
