@@ -89,8 +89,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 .stat .sv{font-size:15px;font-weight:800;margin-top:1px;white-space:nowrap}
 .stat .sv.up{color:#5ee391}.stat .sv.down{color:#ff7a7a}
 .spark{position:absolute;right:6px;bottom:6px;width:34px;height:16px}
-.boost-tag{position:absolute;top:58px;left:8px;z-index:2;font-size:10px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);border:1px solid #c4a1ff;display:none}
+.tags{position:absolute;top:58px;left:8px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
+.boost-tag{font-size:10px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);border:1px solid #c4a1ff;display:none}
+.boost-tag.pass{background:linear-gradient(180deg,#ffd76a,#d98a1c);color:#3a2006;border-color:#fff1a8}
+.boost-tag.rush{background:linear-gradient(180deg,#38bdf8,#0369a1);border-color:#a5e3ff}
 .boost-tag.on{display:block}
+.energy.rush .en-bar i{background:linear-gradient(90deg,#38bdf8,#a5f3fc,#38bdf8);background-size:200% 100%;animation:rushbar 1.2s linear infinite}
+@keyframes rushbar{to{background-position:-200% 0}}
+.pass-card{position:relative;overflow:hidden;flex-shrink:0;border-radius:18px;padding:14px;margin-bottom:10px;border:2px solid #ffd76a;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,215,106,.35),transparent 60%),linear-gradient(160deg,#5a3410,#2a1608 70%);box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 24px rgba(255,201,77,.25)}
+.pass-card .pc-top{display:flex;align-items:center;gap:10px}
+.pass-card .king{width:54px;height:64px;flex-shrink:0}
+.pass-card .pc-t{font-size:20px;font-weight:900;color:#ffe08a;text-shadow:0 2px 0 #6a3a08}
+.pass-card .pc-s{font-size:12px;font-weight:700;color:#ffd8a0}
+.pass-card ul{list-style:none;margin:10px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pass-card li{font-size:12px;font-weight:700;background:rgba(0,0,0,.28);border:1px solid rgba(255,215,106,.25);border-radius:10px;padding:7px 8px;line-height:1.3}
+.pass-card .btn{height:48px;width:100%;font-size:16px}
+.pass-card .shine{position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite;pointer-events:none}
+.prem-lv{display:inline-flex;gap:2px;margin-top:5px}
+.prem-lv i{width:9px;height:5px;border-radius:2px;background:rgba(255,255,255,.14)}
+.prem-lv i.on{background:linear-gradient(90deg,#c084fc,#a855f7)}
+.first-badge{font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;background:linear-gradient(180deg,#5ee391,#1d9a50);color:#fff;margin-left:6px;vertical-align:2px}
 .energy{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:5px 8px 6px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);pointer-events:none}
 .en-top{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px}
 .en-top b{color:#fff}
@@ -142,7 +161,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 
 /* paneller */
 .title{text-align:center;font-size:24px;font-weight:900;letter-spacing:1px;margin:4px 0 10px;color:#ffe2b0;text-shadow:0 2px 0 #7a3f12,0 4px 10px rgba(0,0,0,.4)}
-.panel{background:linear-gradient(180deg,rgba(58,36,23,.95),rgba(36,22,14,.95));border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.panel{flex-shrink:0;background:linear-gradient(180deg,rgba(58,36,23,.95),rgba(36,22,14,.95));border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
 .panel h3{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .muted{color:var(--muted);font-size:12px;font-weight:500;line-height:1.4}
 .list-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
@@ -379,7 +398,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
         </g>
         <g id="snow" fill="#fff" style="display:none"></g>
       </svg>
-      <div class="boost-tag" id="boostTag"></div>
+      <div class="tags"><div class="boost-tag pass" id="passTag"></div><div class="boost-tag" id="boostTag"></div><div class="boost-tag rush" id="rushTag"></div></div>
       <div class="stats">
         <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-bolt"/></svg><span data-i18n="power"></span></div><div class="sv" id="power">0</div></div>
         <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-oil"/></svg><span data-i18n="perCycle"></span></div><div class="sv" id="perCycle">0</div></div>
@@ -436,16 +455,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   <!-- ================= MAĞAZA ================= -->
   <section class="screen" id="s-store">
     <div class="title" data-i18n="tStore"></div>
+    <div class="pass-card" id="passCard"></div>
     <div class="panel"><h3><svg width="14" height="14"><use href="#i-coin"/></svg> <span data-i18n="hUpg"></span></h3><div id="upgrades"></div></div>
     <div class="panel"><h3>🗺 <span data-i18n="hFields"></span></h3><div id="fields"></div></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hPremium"></span></h3><div id="premium"></div></div>
+    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hBoost"></span></h3><div id="boosts"></div></div>
     <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hPacks"></span></h3><div id="packs"></div></div>
-    <div class="panel"><h3><svg width="14" height="14"><use href="#i-star"/></svg> <span data-i18n="hBoost"></span></h3>
-      <div class="list-item">
-        <div class="li-ico" style="background:linear-gradient(180deg,#a855f7,#6d28d9);border-color:#c4a1ff"><svg><use href="#i-bolt"/></svg></div>
-        <div class="li-main"><div class="li-t" data-i18n="boostT"></div><div class="li-s" id="boostInfo"></div></div>
-        <button class="btn btn-purple btn-sm" id="buyBoost"><svg class="ico"><use href="#i-star"/></svg>50</button>
-      </div>
-    </div>
     <div class="panel"><h3 data-i18n="hSkins"></h3><div class="skins" id="skins"></div></div>
     <div class="note" data-i18n="starsNote"></div>
   </section>
@@ -493,34 +508,42 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 const ECON = {
   CYCLE_SECONDS: 12 * 60 * 60,     // bir üretim döngüsü: 12 saat
   START_POWER: 1000,               // başlangıç gücü
-  OIL_PER_POWER_PER_HOUR: 0.03,    // 1000 güç = saatte 30 petrol
+  OIL_PER_POWER_PER_HOUR: 0.025,   // 1000 güç = saatte 25 petrol
   OIL_TO_COIN: 1,                  // 1 petrol = 1 altın (piyasa çarpanından önce)
   ENERGY_MAX: 100,                 // dokunma enerjisi
-  ENERGY_REGEN_SEC: 4,             // 4 saniyede 1 enerji
+  ENERGY_REGEN_SEC: 6,             // 6 saniyede 1 enerji (100 enerji 10 dakikada dolar)
   CRIT_CHANCE: 0.04,               // dokunuşta %4 "fışkırma"
   CRIT_MULT: 10,                   // fışkırma = 10 kat
   MARKET_SLOT_MIN: 5,              // petrol fiyatı 5 dakikada bir değişir
-  BARREL_MIN_GAP_SEC: 30,          // iki fıçı arasında en az 30 sn
+  BARREL_MIN_GAP_SEC: 150,         // iki fıçı arasında en az 2,5 dk
+  BARREL_PER_DAY: 30,              // günde en fazla 30 fıçı
+  BARREL_MINUTES: 4,               // fıçı = 4 dakikalık pompa üretimi
   REF_BONUS_NEW: 2500,             // davetle gelen oyuncuya
   REF_BONUS_INVITER: 5000,         // davet edene
   MAX_LEVEL: 50,
+  LEVEL_REWARD: 50,                // seviye atlayınca: 50 × seviye altın
+  TAP_RATE_MAX: 20,                // saniyede en fazla 20 dokunuş (otomatik tıklayıcıya karşı)
+  PASS_DAYS: 7,                    // Kral Pass süresi
+  PASS_MULT: 1.35,                 // Pass: üretim ve dokunuş ×1,35
+  ENERGY_RUSH_MIN: 30,             // Enerji Fırtınası: 30 dk sınırsız enerji
+  BIGTANK_HOURS: 2,                // Dev Tank: her seviye döngüye +2 saat
 };
 
 /* Geliştirmeler (altınla). kind: power = güç, tap = dokunuş, energy = enerji deposu */
 const UPGRADES = [
-  { id: "motor",  kind: "power",  power: 250,   base: 60,    mult: 1.45 },
-  { id: "drill",  kind: "power",  power: 1200,  base: 400,   mult: 1.55 },
-  { id: "refine", kind: "power",  power: 6000,  base: 2500,  mult: 1.65 },
-  { id: "rig",    kind: "power",  power: 30000, base: 15000, mult: 1.75 },
-  { id: "hands",  kind: "tap",    base: 150, mult: 1.9, max: 15 },   // her seviye dokunuş +%50
-  { id: "tank",   kind: "energy", base: 300, mult: 1.8, max: 10 },   // her seviye +25 enerji
+  { id: "motor",  kind: "power",  power: 250,   base: 100,    mult: 1.3 },
+  { id: "drill",  kind: "power",  power: 1500,  base: 1200,   mult: 1.32 },
+  { id: "refine", kind: "power",  power: 8000,  base: 11000,  mult: 1.34 },
+  { id: "rig",    kind: "power",  power: 40000, base: 100000, mult: 1.36 },
+  { id: "hands",  kind: "tap",    base: 250, mult: 1.6, max: 20 },   // her seviye dokunuş +1
+  { id: "tank",   kind: "energy", base: 400, mult: 1.7, max: 10 },   // her seviye +20 enerji
 ];
 
 /* Sahalar: her saha tüm üretimi ve dokunuşu katlar, sahne görünümü değişir */
 const FIELDS = [
   { id: "desert", mult: 1,   cost: 0,      level: 1 },
-  { id: "sea",    mult: 2.5, cost: 12000,  level: 5 },
-  { id: "arctic", mult: 6,   cost: 120000, level: 15 },
+  { id: "sea",    mult: 2,   cost: 80000,   level: 10 },
+  { id: "arctic", mult: 4,   cost: 3000000, level: 25 },
 ];
 
 /* Pompa görünümleri */
@@ -532,12 +555,20 @@ const SKINS = [
 
 /* Telegram Stars ile satılanlar (tek yönlü: Stars → oyun içi) */
 const STARS_ITEMS = {
-  boost:  { stars: 50 },
-  gold:   { stars: 100 },               // altın pompa görünümü
-  pack_s: { stars: 25,  coins: 3000 },
-  pack_m: { stars: 100, coins: 15000 },
-  pack_l: { stars: 250, coins: 45000 },
+  pass:   { stars: 150 },                          // 7 gün Kral Pass
+  boost:  { stars: 50 },                           // 24 saat 2X üretim
+  energy: { stars: 15 },                           // 30 dk sınırsız enerji
+  gold:   { stars: 100 },                          // altın pompa görünümü
+  pack_s: { stars: 25,  coins: 3000,  hours: 4 },  // en az 3.000 ya da 4 saatlik üretim (hangisi büyükse)
+  pack_m: { stars: 100, coins: 15000, hours: 20 },
+  pack_l: { stars: 250, coins: 45000, hours: 60 },
 };
+/* Kalıcı premium geliştirmeler (Stars ile, seviyeli). Fiyat: base + step × (seviye − 1) */
+const PREMIUM = [
+  { id: "turbo",   max: 10, base: 20, step: 15 },   // her seviye pompa üretimi +%8
+  { id: "diamond", max: 8,  base: 15, step: 10 },   // her seviye dokunuş +%25
+  { id: "bigtank", max: 6,  base: 30, step: 20 },   // her seviye döngü +2 saat (tank da büyür)
+];
 
 /* 7 günlük seri */
 const STREAK = [150, 250, 400, 600, 900, 1300, 2000];
@@ -550,7 +581,7 @@ const TASKS = [
   { id: "sell500",  goal: 500,   reward: 300,   prog: S => S.totalSold },
   { id: "trader",   goal: 1,     reward: 1000,  prog: S => (S.bestPrice >= 1.3 ? 1 : 0) },
   { id: "lvl5",     goal: 5,     reward: 800,   prog: S => totalLevels(S) },
-  { id: "channel",  goal: 1,     reward: 500,   prog: S => (S.flags.channel ? 1 : 0), link: true },
+  { id: "channel",  goal: 1,     reward: 1500,   prog: S => (S.flags.channel ? 1 : 0), link: true },
   { id: "sell5k",   goal: 5000,  reward: 2500,  prog: S => S.totalSold },
   { id: "tap1000",  goal: 1000,  reward: 3000,  prog: S => S.taps },
   { id: "power10k", goal: 10000, reward: 4000,  prog: S => powerOf(S) },
@@ -569,14 +600,27 @@ function powerOf(S) { return UPGRADES.reduce((a, u) => a + (u.kind === "power" ?
 function bestField(S) { let f = FIELDS[0]; for (const x of FIELDS) if (S.fields.includes(x.id)) f = x; return f; }
 function fieldMult(S) { return bestField(S).mult; }
 function boosted(S, now) { return now < (S.boostUntil || 0); }
-function ratePerSec(S, now) { return powerOf(S) * ECON.OIL_PER_POWER_PER_HOUR / 3600 * fieldMult(S) * (boosted(S, now) ? 2 : 1); }
-function capacity(S, now) { return ratePerSec(S, now) * ECON.CYCLE_SECONDS; }
-function energyMax(S) { return ECON.ENERGY_MAX + 25 * lvlOf(S, "tank"); }
-function energyNow(S, now) { return Math.min(energyMax(S), S.energy + Math.max(0, now - S.energyAt) / 1000 / ECON.ENERGY_REGEN_SEC); }
-function tapValue(S, now) {
-  return Math.max(1, Math.round(Math.max(1, Math.round(powerOf(S) / 1000)) * (1 + 0.5 * lvlOf(S, "hands")) * fieldMult(S))) * (boosted(S, now) ? 2 : 1);
+function passActive(S, now) { return now < (S.passUntil || 0); }
+function energyRush(S, now) { return now < (S.energyUntil || 0); }
+function premLvl(S, id) { return (S.prem && S.prem[id]) || 0; }
+function premPrice(p, L) { return p.base + p.step * (L - 1); }
+function parseItem(item) {                                   // "turbo@3" → 3. seviye Turbo Pompa
+  const m = /^([a-z]+)@(\d+)$/.exec(String(item || "")); if (!m) return null;
+  const p = PREMIUM.find(x => x.id === m[1]), L = Number(m[2]);
+  return p && L >= 1 && L <= p.max ? { p, L } : null;
 }
-function running(S, now) { return S.startTime != null && now < S.startTime + ECON.CYCLE_SECONDS * 1000; }
+function starsPriceOf(item) { const pi = parseItem(item); if (pi) return premPrice(pi.p, pi.L); const it = STARS_ITEMS[item]; return it ? it.stars : 0; }
+function cycleSec(S) { return ECON.CYCLE_SECONDS + 3600 * ECON.BIGTANK_HOURS * premLvl(S, "bigtank"); }
+function baseRate(S) { return powerOf(S) * ECON.OIL_PER_POWER_PER_HOUR / 3600 * fieldMult(S) * (1 + 0.08 * premLvl(S, "turbo")); }
+function ratePerSec(S, now) { return baseRate(S) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1); }
+function capacity(S, now) { return ratePerSec(S, now) * cycleSec(S); }
+function packCoins(S, item) { const it = STARS_ITEMS[item]; return Math.max(it.coins, Math.round(baseRate(S) * 3600 * it.hours)) * (S.firstPack ? 1 : 2); }
+function energyMax(S) { return ECON.ENERGY_MAX + 20 * lvlOf(S, "tank"); }
+function energyNow(S, now) { if (energyRush(S, now)) return energyMax(S); return Math.min(energyMax(S), S.energy + Math.max(0, now - S.energyAt) / 1000 / ECON.ENERGY_REGEN_SEC); }
+function tapValue(S, now) {
+  return Math.round((1 + lvlOf(S, "hands")) * fieldMult(S) * (1 + 0.25 * premLvl(S, "diamond")) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1));   // güçten bağımsız
+}
+function running(S, now) { return S.startTime != null && now < S.startTime + cycleSec(S) * 1000; }
 function finished(S, now) { return S.startTime != null && !running(S, now); }
 function tankFull(S, now) { return S.oil >= capacity(S, now) * 0.999; }
 function slotAt(now) { return Math.floor(now / (ECON.MARKET_SLOT_MIN * 60e3)); }
@@ -586,7 +630,7 @@ function marketMult(slot) {
   const m = 1 + 0.28 * Math.sin(slot * 0.7) + 0.16 * Math.sin(slot * 1.9 + 2) + 0.18 * (n - 0.5);
   return Math.round(Math.min(1.6, Math.max(0.6, m)) * 100) / 100;
 }
-function xpNeed(level) { return level <= 1 ? 0 : Math.round(300 * Math.pow(level - 1, 2.2)); }
+function xpNeed(level) { return level <= 1 ? 0 : Math.round(20 * Math.pow(level - 1, 4.3)); }
 function nextStreakDay(S, now) { return (!S.streak || now - S.lastDaily > 2 * 864e5) ? 1 : (S.streak % 7) + 1; }
 function skinOwned(S, k) { return S.ownedSkins.includes(k.id) || (!!k.unlockLevel && totalLevels(S) >= k.unlockLevel); }
 
@@ -599,7 +643,8 @@ function newState(now) {
     skin: "classic", ownedSkins: ["classic"],
     claimed: {}, flags: {}, cycles: 0,
     energy: ECON.ENERGY_MAX, energyAt: now,
-    taps: 0, barrels: 0, lastBarrel: 0, bestPrice: 0,
+    taps: 0, barrels: 0, lastBarrel: 0, barrelDay: 0, barrelsToday: 0, bestPrice: 0,
+    prem: {}, passUntil: 0, energyUntil: 0, firstPack: false, lastTapAt: 0,
     refCount: 0, tutorial: 0, created: now, savedAt: now,
   };
 }
@@ -615,26 +660,49 @@ function normalize(S, now) {
 /* Pompa üretimi: son hesaplamadan bu yana geçen süre kadar petrol ekler (tank dolunca durur) */
 function produce(S, now) {
   if (S.startTime == null) return;
-  const end = Math.min(now, S.startTime + ECON.CYCLE_SECONDS * 1000);
-  const from = S.lastTick == null ? S.startTime : S.lastTick;
-  if (end > from) {
-    const cap = capacity(S, now);
-    if (S.oil < cap) S.oil = Math.min(S.oil + (end - from) / 1000 * ratePerSec(S, now), cap);
-    S.lastTick = end;
+  for (let guard = 0; guard < 500; guard++) {
+    const cycEnd = S.startTime + cycleSec(S) * 1000;
+    const end = Math.min(now, cycEnd);
+    const from = S.lastTick == null ? S.startTime : S.lastTick;
+    if (end > from) {
+      const cap = capacity(S, now);
+      if (S.oil < cap) S.oil = Math.min(S.oil + (end - from) / 1000 * ratePerSec(S, now), cap);
+      S.lastTick = end;
+    }
+    if (now >= cycEnd && passActive(S, cycEnd)) { S.startTime = cycEnd; S.lastTick = cycEnd; S.cycles++; continue; }   // Kral Pass: otomatik yeniden başlat
+    break;
   }
 }
 function levelUps(S) {
   const got = [];
-  while (S.level < ECON.MAX_LEVEL && S.xp >= xpNeed(S.level + 1)) { S.level++; S.coins += 100 * S.level; got.push(S.level); }
+  while (S.level < ECON.MAX_LEVEL && S.xp >= xpNeed(S.level + 1)) { S.level++; S.coins += ECON.LEVEL_REWARD * S.level; got.push(S.level); }
   return got;
 }
 /* Stars ile alınan bir ürünü oyuncuya verir */
 function grant(S, item, now) {
   normalize(S, now);
-  const it = STARS_ITEMS[item]; if (!it) return false;
-  if (it.coins) S.coins += it.coins;
-  if (item === "boost") { produce(S, now); S.boostUntil = Math.max(now, S.boostUntil || 0) + 864e5; }
+  const pi = parseItem(item);
+  if (pi) { produce(S, now); S.prem[pi.p.id] = Math.max(premLvl(S, pi.p.id), pi.L); return { ok: true }; }
+  const it = STARS_ITEMS[item]; if (!it) return null;
+  if (it.coins) { const c = packCoins(S, item); S.coins += c; S.firstPack = true; return { ok: true, coins: c }; }
+  produce(S, now);
+  if (item === "boost") S.boostUntil = Math.max(now, S.boostUntil || 0) + 864e5;
+  if (item === "pass") S.passUntil = Math.max(now, S.passUntil || 0) + ECON.PASS_DAYS * 864e5;
+  if (item === "energy") S.energyUntil = Math.max(now, S.energyUntil || 0) + ECON.ENERGY_RUSH_MIN * 60e3;
   if (item === "gold") { if (!S.ownedSkins.includes("gold")) S.ownedSkins.push("gold"); S.skin = "gold"; }
+  return { ok: true };
+}
+/* İade edilen ürünü geri alır */
+function revoke(S, item, now) {
+  normalize(S, now); produce(S, now);
+  const pi = parseItem(item);
+  if (pi) { S.prem[pi.p.id] = Math.min(premLvl(S, pi.p.id), pi.L - 1); return true; }
+  const it = STARS_ITEMS[item]; if (!it) return false;
+  if (it.coins) S.coins = Math.max(0, S.coins - it.coins);
+  if (item === "boost") S.boostUntil = Math.max(now, (S.boostUntil || 0) - 864e5);
+  if (item === "pass") S.passUntil = Math.max(now, (S.passUntil || 0) - ECON.PASS_DAYS * 864e5);
+  if (item === "energy") S.energyUntil = now;
+  if (item === "gold") { S.ownedSkins = S.ownedSkins.filter(x => x !== "gold"); if (S.skin === "gold") S.skin = "classic"; }
   return true;
 }
 
@@ -655,14 +723,16 @@ function apply(S, a, now, opts) {
     }
     case "taps": {
       let n = Math.max(0, Math.floor(Number(a.n) || 0));
-      const en = energyNow(S, now);
-      n = Math.min(n, Math.floor(en + 1e-6));
+      const rush = energyRush(S, now), en = energyNow(S, now);
+      n = Math.min(n, Math.floor(Math.max(0, now - (S.lastTapAt || 0)) / 1000 * ECON.TAP_RATE_MAX) + 30);   // insan hızı sınırı
+      if (!rush) n = Math.min(n, Math.floor(en + 1e-6));
       if (n <= 0) return err("noEnergy");
       const c = Math.min(Math.max(0, Math.floor(Number(a.crits) || 0)), Math.floor(n * 0.12) + 1, n);
       produce(S, now);
       const cap = capacity(S, now);
       if (S.oil >= cap * 0.999) return err("tankFull");          // tank dolu: önce satmalı
-      S.energy = en - n; S.energyAt = now;
+      if (!rush) { S.energy = en - n; S.energyAt = now; }
+      S.lastTapAt = now;
       const v = tapValue(S, now);
       const gain = Math.min(v * (n - c) + v * ECON.CRIT_MULT * c, cap - S.oil);   // tank taşmaz
       S.oil += gain; S.taps += n;
@@ -697,7 +767,7 @@ function apply(S, a, now, opts) {
     }
     case "daily": {
       if (now - S.lastDaily < 864e5) return err("notYet");
-      const d = nextStreakDay(S, now), gain = STREAK[d - 1];
+      const d = nextStreakDay(S, now), gain = STREAK[d - 1] * (passActive(S, now) ? 2 : 1);
       S.streak = d; S.lastDaily = now; S.coins += gain;
       return ok({ gain, day: d });
     }
@@ -714,8 +784,11 @@ function apply(S, a, now, opts) {
     }
     case "barrel": {
       if (now - S.lastBarrel < ECON.BARREL_MIN_GAP_SEC * 1000) return err("tooSoon");
-      const gain = Math.max(50, Math.round(capacity(S, now) * 0.15));
-      S.coins += gain; S.barrels++; S.lastBarrel = now;
+      const day = Math.floor(now / 864e5);
+      if (S.barrelDay !== day) { S.barrelDay = day; S.barrelsToday = 0; }
+      if (S.barrelsToday >= ECON.BARREL_PER_DAY * (passActive(S, now) ? 2 : 1)) return err("tooSoon");
+      const gain = Math.max(20, Math.round(ratePerSec(S, now) * 60 * ECON.BARREL_MINUTES));
+      S.coins += gain; S.barrels++; S.barrelsToday++; S.lastBarrel = now;
       return ok({ gain });
     }
     case "skin": {
@@ -738,7 +811,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "6";
+const CLIENT_VERSION = "8";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -767,10 +840,16 @@ tr: {
   refBig:"+{n} altın", refDesc:"Davet ettiğin her arkadaş için. Arkadaşın da +{m} altınla başlar.", copy:"KOPYALA", invite:"ARKADAŞINI DAVET ET",
   hRefRewards:"DAVET ÖDÜLLERİ", hFriends:"ARKADAŞLARIN", noFriends:"Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!",
   friendsLocal:"Arkadaşların, oyun sunucuya bağlanınca burada görünecek.", shareText:"Benimle petrol çıkar! 🛢 Başlangıçta +2.500 altın hediye.", copied:"Bağlantı kopyalandı!",
-  hUpg:"GELİŞTİRMELER", hFields:"SAHALAR", hPacks:"ALTIN PAKETLERİ", hBoost:"HIZLANDIRICI", hSkins:"POMPA GÖRÜNÜMÜ",
+  hUpg:"GELİŞTİRMELER", hFields:"SAHALAR", hPacks:"ALTIN PAKETLERİ", hBoost:"GÜÇLENDİRMELER", hPremium:"PREMİUM GELİŞTİRMELER",
+  passTitle:"Kral Pass", passSub:"7 gün boyunca petrol kralı ol", passActive:"Aktif · kalan {t}", passBuy:"7 GÜN AL", passExtend:"7 GÜN UZAT",
+  passB1:"+%35 üretim ve dokunuş", passB2:"Pompa kendi kendine yeniden başlar", passB3:"Günlük ödül ×2", passB4:"Günde 2 kat fıçı", passTag:"👑 KRAL PASS", rushTag:"⚡ SINIRSIZ ENERJİ",
+  prem_turbo:["Turbo Pompa","Kalıcı: pompa üretimi +%8"], prem_diamond:["Elmas Matkap","Kalıcı: dokunuş başına petrol +%25"], prem_bigtank:["Dev Tank","Kalıcı: döngü ve tank +2 saat"],
+  energyT:"Enerji Fırtınası · 30 dk", energyS:"Enerjin bitmez, istediğin kadar dokun", firstBuy:"İLK ALIM 2 KAT",
+  granted_pass:"👑 Kral Pass aktif! 7 gün boyunca güçlüsün.", granted_energy:"⚡ Enerji Fırtınası başladı! 30 dakika sınırsız dokun.", granted_prem:"✨ {name} seviye {l}!",
+  dShort:"g", hShort:"s", mShort:"dk", hSkins:"POMPA GÖRÜNÜMÜ",
   starsNote:"⭐ Telegram Stars ödemeleri oyun Telegram'da açıkken ve sunucu bağlıyken çalışır.",
   up_motor:"Pompa Motoru", up_drill:"Derin Sondaj", up_refine:"Mini Rafineri", up_rig:"Ek Kuyu", up_hands:"Güçlü Eller", up_tank:"Enerji Deposu",
-  upPower:"+{p} güç", upTap:"Dokunuş +%50", upEnergy:"+25 enerji", max:"MAKS", lvShort:"SV",
+  upPower:"+{p} güç", upTap:"Dokunuş başına +1 petrol", upEnergy:"+20 enerji", max:"MAKS", lvShort:"SV",
   field_desert:["Çöl Sahası","Her şeyin başladığı yer"], field_sea:["Deniz Platformu","Açık denizde dev kuyular"], field_arctic:["Kutup Sahası","Buzun altındaki hazine"],
   fieldMult:"Üretim ve dokunuş x{m}", needLevelBtn:"🔒 SV {l}", active:"AKTİF", owned:"SAHİP",
   pack_s:"Kese", pack_m:"Sandık", pack_l:"Kasa", perStar:"⭐ başına {n} altın", popular:"POPÜLER", best:"EN İYİ", packGold:"{n} altın",
@@ -814,10 +893,16 @@ en: {
   refBig:"+{n} gold", refDesc:"For every friend you invite. Your friend also starts with +{m} gold.", copy:"COPY", invite:"INVITE A FRIEND",
   hRefRewards:"INVITE REWARDS", hFriends:"YOUR FRIENDS", noFriends:"You haven't invited anyone yet.<br>Share your link and drill together!",
   friendsLocal:"Your friends will appear here once the game is connected to the server.", shareText:"Drill oil with me! 🛢 Get +2,500 gold to start.", copied:"Link copied!",
-  hUpg:"UPGRADES", hFields:"OIL FIELDS", hPacks:"GOLD PACKS", hBoost:"BOOSTER", hSkins:"PUMP SKINS",
+  hUpg:"UPGRADES", hFields:"OIL FIELDS", hPacks:"GOLD PACKS", hBoost:"BOOSTS", hPremium:"PREMIUM UPGRADES",
+  passTitle:"King Pass", passSub:"Be the oil king for 7 days", passActive:"Active · {t} left", passBuy:"GET 7 DAYS", passExtend:"EXTEND 7 DAYS",
+  passB1:"+35% production & taps", passB2:"Pump restarts by itself", passB3:"Daily reward ×2", passB4:"Double barrels per day", passTag:"👑 KING PASS", rushTag:"⚡ UNLIMITED ENERGY",
+  prem_turbo:["Turbo Pump","Permanent: pump production +8%"], prem_diamond:["Diamond Drill","Permanent: oil per tap +25%"], prem_bigtank:["Giant Tank","Permanent: cycle and tank +2 hours"],
+  energyT:"Energy Storm · 30 min", energyS:"Your energy never runs out, tap all you want", firstBuy:"FIRST BUY 2X",
+  granted_pass:"👑 King Pass active! You're powered up for 7 days.", granted_energy:"⚡ Energy Storm started! Unlimited taps for 30 minutes.", granted_prem:"✨ {name} level {l}!",
+  dShort:"d", hShort:"h", mShort:"m", hSkins:"PUMP SKINS",
   starsNote:"⭐ Telegram Stars payments work when the game is opened in Telegram with the server connected.",
   up_motor:"Pump Motor", up_drill:"Deep Drilling", up_refine:"Mini Refinery", up_rig:"Extra Well", up_hands:"Strong Hands", up_tank:"Energy Tank",
-  upPower:"+{p} power", upTap:"Tap +50%", upEnergy:"+25 energy", max:"MAX", lvShort:"LV",
+  upPower:"+{p} power", upTap:"+1 oil per tap", upEnergy:"+20 energy", max:"MAX", lvShort:"LV",
   field_desert:["Desert Field","Where it all began"], field_sea:["Offshore Rig","Giant wells in the open sea"], field_arctic:["Arctic Field","Treasure under the ice"],
   fieldMult:"Production & taps x{m}", needLevelBtn:"🔒 LV {l}", active:"ACTIVE", owned:"OWNED",
   pack_s:"Pouch", pack_m:"Chest", pack_l:"Vault", perStar:"{n} gold per ⭐", popular:"POPULAR", best:"BEST VALUE", packGold:"{n} gold",
@@ -892,6 +977,7 @@ const $ = id => document.getElementById(id);
 const NF = () => (LANG === "tr" ? "tr-TR" : "en-US");
 const fmt = n => Math.floor(n).toLocaleString(NF());
 const pad = n => String(n).padStart(2, "0");
+const dhm = ms => { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? d + t("dShort") + " " + h + t("hShort") : h + t("hShort") + " " + (m % 60) + t("mShort"); };
 const hms = s => { s = Math.max(0, Math.ceil(s)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let toastT;
@@ -1075,15 +1161,20 @@ function handleGranted(list) {
     else if (g.startsWith("welcome:")) toast(t("welcomeBonus", { n: fmt(+g.slice(8)) }));
     else if (g.startsWith("gift:")) toast(t("giftBonus", { n: fmt(+g.slice(5)) }));
     else if (g.startsWith("revoke:")) { toast(t("revoked")); continue; }
-    else if (g === "boost" || g === "gold") toast(t("granted_" + g));
-    else if (STARS_ITEMS[g]) toast(t("granted_pack", { n: fmt(STARS_ITEMS[g].coins || 0) }));
+    else if (g === "boost" || g === "gold" || g === "pass" || g === "energy") toast(t("granted_" + g));
+    else if (g.startsWith("pack_")) toast(t("granted_pack", { n: fmt(+(g.split(":")[1] || 0)) }));
+    else if (/^[a-z]+@\d+$/.test(g)) { const [id, L] = g.split("@"); toast(t("granted_prem", { name: t("prem_" + id)[0], l: L })); }
     sfx("coin"); haptic("success");
   }
 }
 function setStatus(s) { serverStatus = s; $("offDot").classList.toggle("on", s === "offline" || s === "auth"); }
 async function fetchState() {
   const t0 = Date.now();
-  try { const j = await api("/api/state"); adopt(j, t0); setStatus("online"); handleGranted(j.granted); return true; }
+  try {
+    const j = await api("/api/state"); adopt(j, t0); setStatus("online"); handleGranted(j.granted);
+    if (j.channel && !CONFIG.CHANNEL_URL) { CONFIG.CHANNEL_URL = "https://t.me/" + j.channel.replace(/^@/, "").replace(/^https?:\/\/t\.me\//, ""); render(); }   // kanal adı sunucudan gelir
+    return true;
+  }
   catch (e) { setStatus(e.status === 401 ? "auth" : "offline"); return false; }
 }
 function enqueue(a) {
@@ -1141,13 +1232,14 @@ $("scene").addEventListener("pointerdown", e => {
 });
 
 /* ---------------- fıçı ---------------- */
-let barrelOn = false, nextBarrel = Date.now() + 15000, barrelT;
+let barrelOn = false, nextBarrel = Date.now() + 60000, barrelT;
 function spawnBarrel() {
   const b = $("barrel"); b.style.left = (10 + Math.random() * 72) + "%";
   b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
   barrelOn = true; clearTimeout(barrelT); barrelT = setTimeout(hideBarrel, 9000);
 }
-function hideBarrel() { $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (35 + Math.random() * 40) * 1000; }
+function hideBarrel() { $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (ECON.BARREL_MIN_GAP_SEC + 10 + Math.random() * 150) * 1000; }   // 2,5–5 dk
+function barrelAllowed() { const n = now(), day = Math.floor(n / 864e5); return n - S.lastBarrel >= ECON.BARREL_MIN_GAP_SEC * 1000 && (S.barrelDay !== day || S.barrelsToday < ECON.BARREL_PER_DAY); }
 $("barrel").addEventListener("pointerdown", e => {
   e.stopPropagation(); if (!barrelOn) return;
   const res = act({ type: "barrel" }, true);
@@ -1198,13 +1290,15 @@ function renderPetrol() {
   const tm = $("timer"); tm.classList.remove("idle", "full", "tankfull");
   if (running(S, n) && full) { tm.classList.add("tankfull"); $("timerTxt").textContent = t("tankFullBar"); }
   else if (running(S, n)) {
-    const left = (S.startTime + ECON.CYCLE_SECONDS * 1000 - n) / 1000;
-    $("timerFill").style.width = (100 - left / ECON.CYCLE_SECONDS * 100) + "%";
+    const left = (S.startTime + cycleSec(S) * 1000 - n) / 1000;
+    $("timerFill").style.width = (100 - left / cycleSec(S) * 100) + "%";
     $("timerTxt").textContent = hms(left);
   } else if (finished(S, n)) { tm.classList.add("full"); $("timerTxt").textContent = t("cycleDone"); }
-  else { tm.classList.add("idle"); $("timerTxt").textContent = t("start", { t: hms(ECON.CYCLE_SECONDS) }); }
+  else { tm.classList.add("idle"); $("timerTxt").textContent = t("start", { t: hms(cycleSec(S)) }); }
   $("scene").classList.toggle("paused", !running(S, n) || full);
   $("boostTag").textContent = t("boostTag"); $("boostTag").classList.toggle("on", boosted(S, n));
+  $("passTag").textContent = t("passTag"); $("passTag").classList.toggle("on", passActive(S, n));
+  $("rushTag").textContent = t("rushTag"); $("rushTag").classList.toggle("on", energyRush(S, n));
 
   const left = 864e5 - (n - S.lastDaily); let filled;
   const d = $("daily");
@@ -1222,9 +1316,10 @@ function renderPetrol() {
   const pts = []; for (let k = 0; k < 12; k++) { const v = marketMult(sl - 11 + k); pts.push((k * 3).toFixed(1) + "," + (15 - (v - 0.6) * 14).toFixed(1)); }
   $("spark").setAttribute("points", pts.join(" ")); $("spark").setAttribute("stroke", m >= prev ? "#5ee391" : "#ff7a7a");
 
-  const en = energyNow(S, n), emax = energyMax(S);
-  $("enTxt").textContent = Math.floor(en) + "/" + emax;
-  $("enFill").style.width = (en / emax * 100) + "%";
+  const en = energyNow(S, n), emax = energyMax(S), rush = energyRush(S, n);
+  $("enTxt").textContent = rush ? "∞ · " + hms((S.energyUntil - n) / 1000) : Math.floor(en) + "/" + emax;
+  $("enFill").style.width = (rush ? 100 : en / emax * 100) + "%";
+  document.querySelector(".energy").classList.toggle("rush", rush);
   $("enLbl").textContent = t("tapHint", { v: fmt(tapValue(S, n)) });
 }
 
@@ -1281,6 +1376,12 @@ const upIcons = {
   hands: `<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7S5 17.5 5 15l-1.5-3.5a1.4 1.4 0 0 1 2.4-1.4L8 13" fill="#ffd8a8" stroke="#8a4f0a" stroke-width="1.3" stroke-linejoin="round"/><path d="M19 3l1-2M21 6l2-1" stroke="#ffc94d" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   tank: `<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" fill="#33405a" stroke="#ffc94d" stroke-width="1.4"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#8a97ad"/><path d="M13 8 9 14h3l-1 4 4-6h-3z" fill="#ffc94d"/></svg>`,
 };
+const premIcons = {
+  turbo: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#33405a" stroke="#ffc94d" stroke-width="1.6"/><path d="M12 12 17 8" stroke="#ffc94d" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M6 16h2M16 16h2M12 5v2" stroke="#cfd6e2" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  diamond: `<svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 12L3 9z" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 9h18M9 4l3 17M15 4l-3 17" stroke="#0e7490" stroke-width="1" opacity=".6"/></svg>`,
+  bigtank: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3" fill="#33405a" stroke="#ffc94d" stroke-width="1.4"/><rect x="6" y="12" width="12" height="7" rx="1.5" fill="#1a1a1a"/><path d="M8 4V2h8v2" stroke="#8a97ad" stroke-width="1.6"/><path d="M12 7v3M10.5 8.5h3" stroke="#5ee391" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  energy: `<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#e0f7ff" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 3c1.5 1 2 2.5 2 4M3 18c1 1.5 2.5 2 4 2" stroke="#a5f3fc" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
+};
 const FIELD_SW = {
   desert: "linear-gradient(180deg,#ffb347 0%,#e2733a 45%,#6b4128 46%,#2e1a0f 100%)",
   sea: "linear-gradient(180deg,#6db8f0 0%,#a2d9f7 45%,#2f8fd0 46%,#0d2a4a 100%)",
@@ -1315,14 +1416,36 @@ function renderStore() {
     if (res.ok) { haptic("success"); sfx("level"); toast(t("fieldBought", { name: t("field_" + f.id)[0], m: f.mult.toLocaleString(NF()) })); updateSky(); }
   });
 
+  // Kral Pass
+  const pAct = passActive(S, n);
+  $("passCard").innerHTML = `<div class="shine"></div><div class="pc-top"><svg class="king"><use href="#i-king"/></svg>
+      <div><div class="pc-t">${t("passTitle")}</div><div class="pc-s">${pAct ? t("passActive", { t: dhm(S.passUntil - n) }) : t("passSub")}</div></div></div>
+    <ul><li>📈 ${t("passB1")}</li><li>🔁 ${t("passB2")}</li><li>🎁 ${t("passB3")}</li><li>🛢 ${t("passB4")}</li></ul>
+    <button class="btn btn-orange" data-stars="pass"><span style="display:flex;align-items:center;gap:6px">${pAct ? t("passExtend") : t("passBuy")} · <svg width="16" height="16"><use href="#i-star"/></svg>${STARS_ITEMS.pass.stars}</span></button>`;
+  // premium geliştirmeler
+  $("premium").innerHTML = PREMIUM.map(p => {
+    const lv = premLvl(S, p.id), [name, desc] = t("prem_" + p.id), maxed = lv >= p.max;
+    return `<div class="list-item"><div class="li-ico" style="background:linear-gradient(180deg,#a855f7,#6d28d9);border-color:#c4a1ff">${premIcons[p.id]}</div>
+      <div class="li-main"><div class="li-t">${name}<span class="lvl">${t("lvShort")} ${lv}/${p.max}</span></div><div class="li-s">${desc}</div>
+      <div class="prem-lv">${Array.from({ length: p.max }, (_, i) => `<i class="${i < lv ? "on" : ""}"></i>`).join("")}</div></div>
+      ${maxed ? `<span class="badge">${t("max")}</span>` : `<button class="btn btn-purple btn-sm" data-stars="${p.id}@${lv + 1}"><svg class="ico"><use href="#i-star"/></svg>${premPrice(p, lv + 1)}</button>`}</div>`;
+  }).join("");
+  // güçlendirmeler
+  const bAct = boosted(S, n), rAct = energyRush(S, n);
+  $("boosts").innerHTML = `<div class="list-item"><div class="li-ico" style="background:linear-gradient(180deg,#a855f7,#6d28d9);border-color:#c4a1ff"><svg><use href="#i-bolt"/></svg></div>
+      <div class="li-main"><div class="li-t">${t("boostT")}</div><div class="li-s">${bAct ? t("boostActive", { t: hms((S.boostUntil - n) / 1000) }) : t("boostS")}</div></div>
+      <button class="btn btn-purple btn-sm" data-stars="boost"><svg class="ico"><use href="#i-star"/></svg>${STARS_ITEMS.boost.stars}</button></div>
+    <div class="list-item"><div class="li-ico" style="background:linear-gradient(180deg,#38bdf8,#0369a1);border-color:#a5e3ff">${premIcons.energy}</div>
+      <div class="li-main"><div class="li-t">${t("energyT")}</div><div class="li-s">${rAct ? t("boostActive", { t: hms((S.energyUntil - n) / 1000) }) : t("energyS")}</div></div>
+      <button class="btn btn-purple btn-sm" data-stars="energy"><svg class="ico"><use href="#i-star"/></svg>${STARS_ITEMS.energy.stars}</button></div>`;
+  // altın paketleri (üretimle büyür, ilk alım 2 kat)
   const packs = [["pack_s", 1, ""], ["pack_m", 2, "popular"], ["pack_l", 3, "best"]];
-  $("packs").innerHTML = packs.map(([id, k, badge]) => { const it = STARS_ITEMS[id];
+  $("packs").innerHTML = packs.map(([id, k, badge]) => { const it = STARS_ITEMS[id], coins = packCoins(S, id);
     return `<div class="list-item"><div class="li-ico">${coinStack(k)}</div>
-      <div class="li-main"><div class="li-t">${t("packGold", { n: fmt(it.coins) })}${badge ? `<span class="pack-badge">${t(badge)}</span>` : ""}</div><div class="li-s">${t(id)} · ${t("perStar", { n: fmt(it.coins / it.stars) })}</div></div>
+      <div class="li-main"><div class="li-t">${t("packGold", { n: fmt(coins) })}${!S.firstPack ? `<span class="first-badge">${t("firstBuy")}</span>` : badge ? `<span class="pack-badge">${t(badge)}</span>` : ""}</div><div class="li-s">${t(id)} · ${t("perStar", { n: fmt(coins / it.stars) })}</div></div>
       <button class="btn btn-purple btn-sm" data-stars="${id}"><svg class="ico"><use href="#i-star"/></svg>${it.stars}</button></div>`;
   }).join("");
-  document.querySelectorAll("[data-stars]").forEach(b => b.onclick = () => buyStars(b.dataset.stars));
-  $("boostInfo").textContent = boosted(S, n) ? t("boostActive", { t: hms((S.boostUntil - n) / 1000) }) : t("boostS");
+  document.querySelectorAll("#s-store [data-stars]").forEach(b => b.onclick = () => buyStars(b.dataset.stars));
 
   $("skins").innerHTML = SKINS.map(k => {
     const own = skinOwned(S, k);
@@ -1426,12 +1549,12 @@ $("resetBtn").onclick = () => {
 
 /* seviye atlama */
 function checkLevelUp() {
-  if (!PREFS.seenLevel) { PREFS.seenLevel = S.level; savePrefs(); return; }
+  if (!PREFS.seenLevel || S.level < PREFS.seenLevel) { PREFS.seenLevel = S.level; savePrefs(); return; }   // ilk açılış ya da sıfırlama
   if (S.level > PREFS.seenLevel && !$("modal").classList.contains("on") && !$("tut").classList.contains("on")) {
     const l = PREFS.seenLevel + 1; PREFS.seenLevel = l; savePrefs();
     const f = FIELDS.find(x => x.level === l);
     $("modalBox").innerHTML = `<svg class="king"><use href="#i-king"/></svg><h2>${t("luTitle", { l })}</h2>
-      <p>${t("luReward", { n: fmt(100 * l) })}</p>${f ? `<p>🗺 ${t("luUnlock", { f: t("field_" + f.id)[0] })}</p>` : ""}
+      <p>${t("luReward", { n: fmt(ECON.LEVEL_REWARD * l) })}</p>${f ? `<p>🗺 ${t("luUnlock", { f: t("field_" + f.id)[0] })}</p>` : ""}
       <button class="btn btn-green" id="luOk">${t("luBtn")}</button>`;
     $("modal").classList.add("on"); sfx("level"); haptic("success");
     $("luOk").onclick = () => { $("modal").classList.remove("on"); setTimeout(checkLevelUp, 300); };
@@ -1465,7 +1588,6 @@ $("sellBtn").onclick = () => {
 $("timer").onclick = () => { if (S && running(S, now()) && tankFull(S, now())) { $("sellBtn").click(); return; } const res = act({ type: "start" }); if (res.ok) { haptic("medium"); sfx("up"); toast(t("started")); } };
 function claimDaily() { const res = act({ type: "daily" }); if (res.ok) { floatText($("daily"), "+" + fmt(res.gain)); toast(t("dailyToast", { d: res.day, r: fmt(res.gain) })); haptic("success"); sfx("coin"); } }
 $("daily").onclick = claimDaily;
-$("buyBoost").onclick = () => buyStars("boost");
 
 /* ---------------- tanıtım ---------------- */
 const TUT = [{ k: "tut1" }, { k: "tut2", sel: "#timer" }, { k: "tut3", sel: "#scene" }, { k: "tut4", sel: "#sellRow", also: ".stat:nth-child(3)" }, { k: "tut5", sel: '.nav [data-go="store"]' }];
@@ -1591,7 +1713,7 @@ function startUI() {
   updateSky(); render(); requestAnimationFrame(anim);
   setInterval(() => {
     render();
-    if (current === "petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel && !$("tut").classList.contains("on")) spawnBarrel();
+    if (current === "petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel && !$("tut").classList.contains("on") && barrelAllowed()) spawnBarrel();
   }, 1000);
   setInterval(updateSky, 60000);
   if (SERVER) setInterval(() => { if (!document.hidden) sync(true); }, 60000);   // davet ödülleri, satın almalar için
