@@ -654,7 +654,7 @@ function normalize(S, now) {
   for (const k in d) if (S[k] === undefined || S[k] === null && d[k] !== null) S[k] = d[k];
   if (S.lvl.field && !S.lvl.rig) { S.lvl.rig = S.lvl.field; delete S.lvl.field; }   // eski kayıt
   if (!S.fields.includes("desert")) S.fields.unshift("desert");
-  if (S.weekId !== weekKey(now)) { S.weekId = weekKey(now); S.weekScore = 0; }
+  if (S.weekId !== weekKey(now)) { S.prevWeekId = S.weekId; S.prevWeekScore = S.weekScore; S.weekId = weekKey(now); S.weekScore = 0; }   // geçen hafta saklanır (haftalık ilan için)
   return S;
 }
 /* Pompa üretimi: son hesaplamadan bu yana geçen süre kadar petrol ekler (tank dolunca durur) */
@@ -811,7 +811,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "8";
+const CLIENT_VERSION = "9";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -866,7 +866,7 @@ tr: {
   barrelCaught:"Fıçı yakalandı! +{n} altın", crit:"FIŞKIRMA!",
   starsNeedServer:"⭐ Stars ödemesi için oyunu Telegram'da aç (sunucu bağlı olmalı).", paymentOk:"Ödeme alındı! Ürün birazdan hesabına eklenecek.", paymentFail:"Ödeme tamamlanamadı.",
   paymentError:"Ödeme başlatılamadı, biraz sonra tekrar dene.", granted_boost:"⚡ 2X üretim aktif!", granted_gold:"👑 Altın pompa senin!", granted_pack:"+{n} altın hesabına eklendi!",
-  refBonus:"🎉 Bir arkadaşın katıldı! +{n} altın", welcomeBonus:"🎁 Davet hediyesi: +{n} altın!", giftBonus:"🎁 Hediye: +{n} altın!", revoked:"Bir ödemen iade edildi, ürün hesabından alındı.", sessionExpired:"Oturum süresi doldu, oyunu kapatıp yeniden aç.", offline:"Sunucuya bağlanılamadı, tekrar denenecek.",
+  refBonus:"🎉 Bir arkadaşın katıldı! +{n} altın", welcomeBonus:"🎁 Davet hediyesi: +{n} altın!", giftBonus:"🎁 Hediye: +{n} altın!", prizeBonus:"🏆 Geçen hafta {r}. oldun! Ödül: +{n} altın", revoked:"Bir ödemen iade edildi, ürün hesabından alındı.", sessionExpired:"Oturum süresi doldu, oyunu kapatıp yeniden aç.", offline:"Sunucuya bağlanılamadı, tekrar denenecek.",
   lvInfo:"Seviye {l} · {x} / {n} XP — petrol sattıkça XP kazanırsın.", lvMax:"Maksimum seviye! 👑",
   luTitle:"SEVİYE {l}!", luReward:"+{n} altın ödül", luUnlock:"Yeni saha açılabilir: {f}", luBtn:"HARİKA!",
   tut1:"Merhaba, ben Petrol Kralı! 👑 Sana bu işi kısaca öğreteyim.", tut2:"BAŞLAT'a bas: pompan 12 saat boyunca kendi kendine petrol çıkarır.",
@@ -919,7 +919,7 @@ en: {
   barrelCaught:"Barrel caught! +{n} gold", crit:"GUSHER!",
   starsNeedServer:"⭐ Open the game in Telegram to pay with Stars (server must be connected).", paymentOk:"Payment received! Your item will arrive shortly.", paymentFail:"Payment failed.",
   paymentError:"Couldn't start the payment, try again later.", granted_boost:"⚡ 2X production active!", granted_gold:"👑 The golden pump is yours!", granted_pack:"+{n} gold added!",
-  refBonus:"🎉 A friend joined! +{n} gold", welcomeBonus:"🎁 Invite gift: +{n} gold!", giftBonus:"🎁 Gift: +{n} gold!", revoked:"A payment was refunded and the item was removed.", sessionExpired:"Session expired, close and reopen the game.", offline:"Couldn't reach the server, will retry.",
+  refBonus:"🎉 A friend joined! +{n} gold", welcomeBonus:"🎁 Invite gift: +{n} gold!", giftBonus:"🎁 Gift: +{n} gold!", prizeBonus:"🏆 You finished #{r} last week! Prize: +{n} gold", revoked:"A payment was refunded and the item was removed.", sessionExpired:"Session expired, close and reopen the game.", offline:"Couldn't reach the server, will retry.",
   lvInfo:"Level {l} · {x} / {n} XP — sell oil to earn XP.", lvMax:"Max level! 👑",
   luTitle:"LEVEL {l}!", luReward:"+{n} gold reward", luUnlock:"New field available: {f}", luBtn:"AWESOME!",
   tut1:"Hi, I'm the Oil King! 👑 Let me show you the ropes.", tut2:"Tap START: your pump drills oil by itself for 12 hours.",
@@ -1160,6 +1160,7 @@ function handleGranted(list) {
     if (g.startsWith("coins:")) toast(t("refBonus", { n: fmt(+g.slice(6)) }));
     else if (g.startsWith("welcome:")) toast(t("welcomeBonus", { n: fmt(+g.slice(8)) }));
     else if (g.startsWith("gift:")) toast(t("giftBonus", { n: fmt(+g.slice(5)) }));
+    else if (g.startsWith("prize:")) { const [, rk, c] = g.split(":"); toast(t("prizeBonus", { r: rk, n: fmt(+c) })); }
     else if (g.startsWith("revoke:")) { toast(t("revoked")); continue; }
     else if (g === "boost" || g === "gold" || g === "pass" || g === "energy") toast(t("granted_" + g));
     else if (g.startsWith("pack_")) toast(t("granted_pack", { n: fmt(+(g.split(":")[1] || 0)) }));
