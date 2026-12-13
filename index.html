@@ -109,6 +109,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 .prem-lv{display:inline-flex;gap:2px;margin-top:5px}
 .prem-lv i{width:9px;height:5px;border-radius:2px;background:rgba(255,255,255,.14)}
 .prem-lv i.on{background:linear-gradient(90deg,#c084fc,#a855f7)}
+.starter-card{position:relative;overflow:hidden;flex-shrink:0;border-radius:18px;padding:14px;margin-bottom:10px;border:2px solid #9af0bb;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(94,227,145,.35),transparent 60%),linear-gradient(160deg,#14532d,#0b2a17 70%);box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 22px rgba(47,201,111,.25)}
+.starter-card .sc-t{font-size:18px;font-weight:900;color:#c8ffd9;display:flex;align-items:center;gap:8px}
+.starter-card .sc-s{font-size:12px;font-weight:700;color:#a7e9bf;margin-top:2px}
+.starter-card ul{list-style:none;margin:10px 0 12px;display:flex;flex-direction:column;gap:5px}
+.starter-card li{font-size:13px;font-weight:700}
+.starter-card .btn{height:48px;width:100%;font-size:16px}
+.pass-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pass-btns .btn{height:54px;font-size:14px}
+.pass-btns .off{font-size:10px;font-weight:900;background:#e5484d;color:#fff;padding:1px 6px;border-radius:6px;margin-top:2px}
 .first-badge{font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;background:linear-gradient(180deg,#5ee391,#1d9a50);color:#fff;margin-left:6px;vertical-align:2px}
 .energy{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:5px 8px 6px;border-radius:9px;background:rgba(14,9,6,.82);border:1px solid rgba(255,201,77,.35);pointer-events:none}
 .en-top{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.4px}
@@ -455,6 +465,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   <!-- ================= MAĞAZA ================= -->
   <section class="screen" id="s-store">
     <div class="title" data-i18n="tStore"></div>
+    <div class="starter-card" id="starterCard"></div>
     <div class="pass-card" id="passCard"></div>
     <div class="panel"><h3><svg width="14" height="14"><use href="#i-coin"/></svg> <span data-i18n="hUpg"></span></h3><div id="upgrades"></div></div>
     <div class="panel"><h3>🗺 <span data-i18n="hFields"></span></h3><div id="fields"></div></div>
@@ -556,7 +567,9 @@ const SKINS = [
 
 /* Telegram Stars ile satılanlar (tek yönlü: Stars → oyun içi) */
 const STARS_ITEMS = {
+  starter:{ stars: 49, once: true },              // tek seferlik başlangıç paketi: 3 gün Pass + 30 dk enerji + altın
   pass:   { stars: 150 },                          // 7 gün Kral Pass
+  pass30: { stars: 499 },                          // 30 gün Kral Pass (haftalığa göre %17 indirimli)
   boost:  { stars: 50 },                           // 24 saat 2X üretim
   energy: { stars: 15 },                           // 30 dk sınırsız enerji
   gold:   { stars: 100 },                          // altın pompa görünümü
@@ -617,6 +630,7 @@ function ratePerSec(S, now) { return baseRate(S) * (boosted(S, now) ? 2 : 1) * (
 function capacity(S, now) { return ratePerSec(S, now) * cycleSec(S); }
 function hourlyCoins(S) { return baseRate(S) * 3600 * ECON.OIL_TO_COIN; }   // pompanın saatlik altın karşılığı (geçici güçlendirmeler hariç)
 function packCoins(S, item) { const it = STARS_ITEMS[item]; return Math.max(it.coins, Math.round(hourlyCoins(S) * it.hours)) * (S.firstPack ? 1 : 2); }
+function starterCoins(S) { return Math.max(500, Math.round(hourlyCoins(S) * 8)); }
 function streakReward(S, day) { return Math.max(STREAK.MIN[day - 1], Math.round(hourlyCoins(S) * STREAK.HOURS[day - 1])); }
 function refReward(S) { return Math.max(ECON.REF_BONUS_INVITER, Math.round(hourlyCoins(S) * ECON.REF_BONUS_HOURS)); }
 function energyMax(S) { return ECON.ENERGY_MAX + 20 * lvlOf(S, "tank"); }
@@ -648,7 +662,7 @@ function newState(now) {
     claimed: {}, flags: {}, cycles: 0,
     energy: ECON.ENERGY_MAX, energyAt: now,
     taps: 0, barrels: 0, lastBarrel: 0, barrelDay: 0, barrelsToday: 0, bestPrice: 0,
-    prem: {}, passUntil: 0, energyUntil: 0, firstPack: false, lastTapAt: 0,
+    prem: {}, passUntil: 0, energyUntil: 0, firstPack: false, lastTapAt: 0, starterBought: false, starterCoins: 0,
     refCount: 0, tutorial: 0, created: now, savedAt: now,
   };
 }
@@ -690,8 +704,16 @@ function grant(S, item, now) {
   const it = STARS_ITEMS[item]; if (!it) return null;
   if (it.coins) { const c = packCoins(S, item); S.coins += c; S.firstPack = true; return { ok: true, coins: c }; }
   produce(S, now);
+  if (item === "starter") {
+    const c = starterCoins(S);
+    S.passUntil = Math.max(now, S.passUntil || 0) + 3 * 864e5;
+    S.energyUntil = Math.max(now, S.energyUntil || 0) + ECON.ENERGY_RUSH_MIN * 60e3;
+    S.coins += c; S.starterBought = true; S.starterCoins = c;
+    return { ok: true, coins: c };
+  }
   if (item === "boost") S.boostUntil = Math.max(now, S.boostUntil || 0) + 864e5;
   if (item === "pass") S.passUntil = Math.max(now, S.passUntil || 0) + ECON.PASS_DAYS * 864e5;
+  if (item === "pass30") S.passUntil = Math.max(now, S.passUntil || 0) + 30 * 864e5;
   if (item === "energy") S.energyUntil = Math.max(now, S.energyUntil || 0) + ECON.ENERGY_RUSH_MIN * 60e3;
   if (item === "gold") { if (!S.ownedSkins.includes("gold")) S.ownedSkins.push("gold"); S.skin = "gold"; }
   return { ok: true };
@@ -705,6 +727,8 @@ function revoke(S, item, now) {
   if (it.coins) S.coins = Math.max(0, S.coins - it.coins);
   if (item === "boost") S.boostUntil = Math.max(now, (S.boostUntil || 0) - 864e5);
   if (item === "pass") S.passUntil = Math.max(now, (S.passUntil || 0) - ECON.PASS_DAYS * 864e5);
+  if (item === "pass30") S.passUntil = Math.max(now, (S.passUntil || 0) - 30 * 864e5);
+  if (item === "starter") { S.passUntil = Math.max(now, (S.passUntil || 0) - 3 * 864e5); S.energyUntil = now; S.coins = Math.max(0, S.coins - (S.starterCoins || 0)); }
   if (item === "energy") S.energyUntil = now;
   if (item === "gold") { S.ownedSkins = S.ownedSkins.filter(x => x !== "gold"); if (S.skin === "gold") S.skin = "classic"; }
   return true;
@@ -815,7 +839,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "10";
+const CLIENT_VERSION = "11";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -845,7 +869,9 @@ tr: {
   hRefRewards:"DAVET ÖDÜLLERİ", hFriends:"ARKADAŞLARIN", noFriends:"Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!",
   friendsLocal:"Arkadaşların, oyun sunucuya bağlanınca burada görünecek.", shareText:"Benimle petrol çıkar! 🛢 Bu bağlantıyla girersen hediye altınla başlarsın.", copied:"Bağlantı kopyalandı!",
   hUpg:"GELİŞTİRMELER", hFields:"SAHALAR", hPacks:"ALTIN PAKETLERİ", hBoost:"GÜÇLENDİRMELER", hPremium:"PREMİUM GELİŞTİRMELER",
-  passTitle:"Kral Pass", passSub:"7 gün boyunca petrol kralı ol", passActive:"Aktif · kalan {t}", passBuy:"7 GÜN AL", passExtend:"7 GÜN UZAT",
+  passTitle:"Kral Pass", passSub:"Petrol kralı ol, daha hızlı büyü", pass7:"7 GÜN", pass30:"30 GÜN",
+  starterT:"Başlangıç Paketi", starterS:"Tek seferlik fırsat · sadece bir kez alınabilir", starterB1:"3 gün Kral Pass", starterB2:"30 dk Enerji Fırtınası", starterB3:"{n} altın", starterBuy:"HEMEN AL",
+  granted_starter:"🎁 Başlangıç paketi açıldı! +{n} altın, 3 gün Kral Pass ve Enerji Fırtınası!", granted_pass30:"👑 30 günlük Kral Pass aktif!", passActive:"Aktif · kalan {t}", passBuy:"7 GÜN AL", passExtend:"7 GÜN UZAT",
   passB1:"+%35 üretim ve dokunuş", passB2:"Pompa kendi kendine yeniden başlar", passB3:"Günlük ödül ×2", passB4:"Günde 2 kat fıçı", passTag:"👑 KRAL PASS", rushTag:"⚡ SINIRSIZ ENERJİ",
   prem_turbo:["Turbo Pompa","Kalıcı: pompa üretimi +%8"], prem_diamond:["Elmas Matkap","Kalıcı: dokunuş başına petrol +%25"], prem_bigtank:["Dev Tank","Kalıcı: döngü ve tank +2 saat"],
   energyT:"Enerji Fırtınası · 30 dk", energyS:"Enerjin bitmez, istediğin kadar dokun", firstBuy:"İLK ALIM 2 KAT",
@@ -898,7 +924,9 @@ en: {
   hRefRewards:"INVITE REWARDS", hFriends:"YOUR FRIENDS", noFriends:"You haven't invited anyone yet.<br>Share your link and drill together!",
   friendsLocal:"Your friends will appear here once the game is connected to the server.", shareText:"Drill oil with me! 🛢 Join with this link and start with bonus gold.", copied:"Link copied!",
   hUpg:"UPGRADES", hFields:"OIL FIELDS", hPacks:"GOLD PACKS", hBoost:"BOOSTS", hPremium:"PREMIUM UPGRADES",
-  passTitle:"King Pass", passSub:"Be the oil king for 7 days", passActive:"Active · {t} left", passBuy:"GET 7 DAYS", passExtend:"EXTEND 7 DAYS",
+  passTitle:"King Pass", passSub:"Be the oil king, grow faster", pass7:"7 DAYS", pass30:"30 DAYS",
+  starterT:"Starter Pack", starterS:"One-time offer · can only be bought once", starterB1:"3-day King Pass", starterB2:"30-min Energy Storm", starterB3:"{n} gold", starterBuy:"GET IT NOW",
+  granted_starter:"🎁 Starter pack opened! +{n} gold, 3-day King Pass and Energy Storm!", granted_pass30:"👑 30-day King Pass active!", passActive:"Active · {t} left", passBuy:"GET 7 DAYS", passExtend:"EXTEND 7 DAYS",
   passB1:"+35% production & taps", passB2:"Pump restarts by itself", passB3:"Daily reward ×2", passB4:"Double barrels per day", passTag:"👑 KING PASS", rushTag:"⚡ UNLIMITED ENERGY",
   prem_turbo:["Turbo Pump","Permanent: pump production +8%"], prem_diamond:["Diamond Drill","Permanent: oil per tap +25%"], prem_bigtank:["Giant Tank","Permanent: cycle and tank +2 hours"],
   energyT:"Energy Storm · 30 min", energyS:"Your energy never runs out, tap all you want", firstBuy:"FIRST BUY 2X",
@@ -1168,6 +1196,8 @@ function handleGranted(list) {
     else if (g.startsWith("revoke:")) { toast(t("revoked")); continue; }
     else if (g === "boost" || g === "gold" || g === "pass" || g === "energy") toast(t("granted_" + g));
     else if (g.startsWith("pack_")) toast(t("granted_pack", { n: fmt(+(g.split(":")[1] || 0)) }));
+    else if (g.startsWith("starter")) toast(t("granted_starter", { n: fmt(+(g.split(":")[1] || 0)) }));
+    else if (g === "pass30") toast(t("granted_pass30"));
     else if (/^[a-z]+@\d+$/.test(g)) { const [id, L] = g.split("@"); toast(t("granted_prem", { name: t("prem_" + id)[0], l: L })); }
     sfx("coin"); haptic("success");
   }
@@ -1426,7 +1456,15 @@ function renderStore() {
   $("passCard").innerHTML = `<div class="shine"></div><div class="pc-top"><svg class="king"><use href="#i-king"/></svg>
       <div><div class="pc-t">${t("passTitle")}</div><div class="pc-s">${pAct ? t("passActive", { t: dhm(S.passUntil - n) }) : t("passSub")}</div></div></div>
     <ul><li>📈 ${t("passB1")}</li><li>🔁 ${t("passB2")}</li><li>🎁 ${t("passB3")}</li><li>🛢 ${t("passB4")}</li></ul>
-    <button class="btn btn-orange" data-stars="pass"><span style="display:flex;align-items:center;gap:6px">${pAct ? t("passExtend") : t("passBuy")} · <svg width="16" height="16"><use href="#i-star"/></svg>${STARS_ITEMS.pass.stars}</span></button>`;
+    <div class="pass-btns">
+      <button class="btn btn-orange" data-stars="pass"><span>${t("pass7")}</span><span class="sub" style="display:flex;align-items:center;gap:4px"><svg width="13" height="13"><use href="#i-star"/></svg>${STARS_ITEMS.pass.stars}</span></button>
+      <button class="btn btn-orange" data-stars="pass30"><span>${t("pass30")}</span><span class="sub" style="display:flex;align-items:center;gap:4px"><svg width="13" height="13"><use href="#i-star"/></svg>${STARS_ITEMS.pass30.stars} <span class="off">${(d => LANG === "tr" ? "-%" + d : "-" + d + "%")(Math.round((1 - STARS_ITEMS.pass30.stars / (STARS_ITEMS.pass.stars * 4)) * 100))}</span></span></button>
+    </div>`;
+  // başlangıç paketi (tek seferlik)
+  const st = $("starterCard"); st.style.display = S.starterBought ? "none" : "";
+  if (!S.starterBought) st.innerHTML = `<div class="shine"></div><div class="sc-t">🎁 ${t("starterT")}</div><div class="sc-s">${t("starterS")}</div>
+    <ul><li>👑 ${t("starterB1")}</li><li>⚡ ${t("starterB2")}</li><li><svg width="14" height="14" style="vertical-align:-2px"><use href="#i-coin"/></svg> ${t("starterB3", { n: fmt(starterCoins(S)) })}</li></ul>
+    <button class="btn btn-green" data-stars="starter"><span style="display:flex;align-items:center;gap:6px">${t("starterBuy")} · <svg width="16" height="16"><use href="#i-star"/></svg>${STARS_ITEMS.starter.stars}</span></button>`;
   // premium geliştirmeler
   $("premium").innerHTML = PREMIUM.map(p => {
     const lv = premLvl(S, p.id), [name, desc] = t("prem_" + p.id), maxed = lv >= p.max;
