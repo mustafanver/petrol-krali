@@ -509,7 +509,7 @@ const ECON = {
   CYCLE_SECONDS: 12 * 60 * 60,     // bir üretim döngüsü: 12 saat
   START_POWER: 1000,               // başlangıç gücü
   OIL_PER_POWER_PER_HOUR: 0.025,   // 1000 güç = saatte 25 petrol
-  OIL_TO_COIN: 1,                  // 1 petrol = 1 altın (piyasa çarpanından önce)
+  OIL_TO_COIN: 0.5,                // 1 petrol = 0,5 altın (piyasa çarpanından önce)
   ENERGY_MAX: 100,                 // dokunma enerjisi
   ENERGY_REGEN_SEC: 6,             // 6 saniyede 1 enerji (100 enerji 10 dakikada dolar)
   CRIT_CHANCE: 0.04,               // dokunuşta %4 "fışkırma"
@@ -517,11 +517,12 @@ const ECON = {
   MARKET_SLOT_MIN: 5,              // petrol fiyatı 5 dakikada bir değişir
   BARREL_MIN_GAP_SEC: 150,         // iki fıçı arasında en az 2,5 dk
   BARREL_PER_DAY: 30,              // günde en fazla 30 fıçı
-  BARREL_MINUTES: 4,               // fıçı = 4 dakikalık pompa üretimi
-  REF_BONUS_NEW: 2500,             // davetle gelen oyuncuya
-  REF_BONUS_INVITER: 5000,         // davet edene
+  BARREL_MINUTES: 3,               // fıçı = 3 dakikalık pompa üretimi
+  REF_BONUS_NEW: 200,              // davetle gelen oyuncuya hoş geldin altını
+  REF_BONUS_INVITER: 300,          // davet edene en az bu kadar…
+  REF_BONUS_HOURS: 3,              // …ya da 3 saatlik üretimi (hangisi büyükse)
   MAX_LEVEL: 50,
-  LEVEL_REWARD: 50,                // seviye atlayınca: 50 × seviye altın
+  LEVEL_REWARD: 10,                // seviye atlayınca: 10 × seviye altın
   TAP_RATE_MAX: 20,                // saniyede en fazla 20 dokunuş (otomatik tıklayıcıya karşı)
   PASS_DAYS: 7,                    // Kral Pass süresi
   PASS_MULT: 1.35,                 // Pass: üretim ve dokunuş ×1,35
@@ -559,9 +560,9 @@ const STARS_ITEMS = {
   boost:  { stars: 50 },                           // 24 saat 2X üretim
   energy: { stars: 15 },                           // 30 dk sınırsız enerji
   gold:   { stars: 100 },                          // altın pompa görünümü
-  pack_s: { stars: 25,  coins: 3000,  hours: 4 },  // en az 3.000 ya da 4 saatlik üretim (hangisi büyükse)
-  pack_m: { stars: 100, coins: 15000, hours: 20 },
-  pack_l: { stars: 250, coins: 45000, hours: 60 },
+  pack_s: { stars: 25,  coins: 300,  hours: 4 },   // en az 300 ya da 4 saatlik üretim (hangisi büyükse)
+  pack_m: { stars: 100, coins: 1500, hours: 20 },
+  pack_l: { stars: 250, coins: 4500, hours: 60 },
 };
 /* Kalıcı premium geliştirmeler (Stars ile, seviyeli). Fiyat: base + step × (seviye − 1) */
 const PREMIUM = [
@@ -570,25 +571,25 @@ const PREMIUM = [
   { id: "bigtank", max: 6,  base: 30, step: 20 },   // her seviye döngü +2 saat (tank da büyür)
 ];
 
-/* 7 günlük seri */
-const STREAK = [150, 250, 400, 600, 900, 1300, 2000];
+/* 7 günlük seri: her gün en az MIN altın ya da HOURS saatlik üretim (hangisi büyükse) */
+const STREAK = { MIN: [30, 45, 60, 80, 100, 130, 200], HOURS: [0.5, 0.75, 1, 1.25, 1.5, 2, 3] };
 
 /* Görevler */
 const TASKS = [
-  { id: "first",    goal: 1,     reward: 100,   prog: S => Math.min(S.cycles, 1) },
-  { id: "tap100",   goal: 100,   reward: 200,   prog: S => S.taps },
-  { id: "barrel3",  goal: 3,     reward: 600,   prog: S => S.barrels },
-  { id: "sell500",  goal: 500,   reward: 300,   prog: S => S.totalSold },
-  { id: "trader",   goal: 1,     reward: 1000,  prog: S => (S.bestPrice >= 1.3 ? 1 : 0) },
-  { id: "lvl5",     goal: 5,     reward: 800,   prog: S => totalLevels(S) },
-  { id: "channel",  goal: 1,     reward: 1500,   prog: S => (S.flags.channel ? 1 : 0), link: true },
-  { id: "sell5k",   goal: 5000,  reward: 2500,  prog: S => S.totalSold },
-  { id: "tap1000",  goal: 1000,  reward: 3000,  prog: S => S.taps },
-  { id: "power10k", goal: 10000, reward: 4000,  prog: S => powerOf(S) },
-  { id: "sea",      goal: 1,     reward: 5000,  prog: S => (S.fields.includes("sea") ? 1 : 0) },
-  { id: "ref1",     goal: 1,     reward: 3000,  prog: S => S.refCount, ref: true },
-  { id: "ref3",     goal: 3,     reward: 10000, prog: S => S.refCount, ref: true },
-  { id: "ref10",    goal: 10,    reward: 50000, prog: S => S.refCount, ref: true },
+  { id: "first",    goal: 1,     reward: 40,   prog: S => Math.min(S.cycles, 1) },
+  { id: "tap100",   goal: 100,   reward: 40,   prog: S => S.taps },
+  { id: "barrel3",  goal: 3,     reward: 50,   prog: S => S.barrels },
+  { id: "sell500",  goal: 500,   reward: 50,   prog: S => S.totalSold },
+  { id: "trader",   goal: 1,     reward: 100,  prog: S => (S.bestPrice >= 1.3 ? 1 : 0) },
+  { id: "lvl5",     goal: 5,     reward: 60,   prog: S => totalLevels(S) },
+  { id: "channel",  goal: 1,     reward: 50,   prog: S => (S.flags.channel ? 1 : 0), link: true },
+  { id: "sell5k",   goal: 5000,  reward: 150,  prog: S => S.totalSold },
+  { id: "tap1000",  goal: 1000,  reward: 150,  prog: S => S.taps },
+  { id: "power10k", goal: 10000, reward: 350,  prog: S => powerOf(S) },
+  { id: "sea",      goal: 1,     reward: 2000,  prog: S => (S.fields.includes("sea") ? 1 : 0) },
+  { id: "ref1",     goal: 1,     reward: 300,  prog: S => S.refCount, ref: true },
+  { id: "ref3",     goal: 3,     reward: 800, prog: S => S.refCount, ref: true },
+  { id: "ref10",    goal: 10,    reward: 2500, prog: S => S.refCount, ref: true },
 ];
 
 /* ---------- yardımcılar ---------- */
@@ -614,7 +615,10 @@ function cycleSec(S) { return ECON.CYCLE_SECONDS + 3600 * ECON.BIGTANK_HOURS * p
 function baseRate(S) { return powerOf(S) * ECON.OIL_PER_POWER_PER_HOUR / 3600 * fieldMult(S) * (1 + 0.08 * premLvl(S, "turbo")); }
 function ratePerSec(S, now) { return baseRate(S) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1); }
 function capacity(S, now) { return ratePerSec(S, now) * cycleSec(S); }
-function packCoins(S, item) { const it = STARS_ITEMS[item]; return Math.max(it.coins, Math.round(baseRate(S) * 3600 * it.hours)) * (S.firstPack ? 1 : 2); }
+function hourlyCoins(S) { return baseRate(S) * 3600 * ECON.OIL_TO_COIN; }   // pompanın saatlik altın karşılığı (geçici güçlendirmeler hariç)
+function packCoins(S, item) { const it = STARS_ITEMS[item]; return Math.max(it.coins, Math.round(hourlyCoins(S) * it.hours)) * (S.firstPack ? 1 : 2); }
+function streakReward(S, day) { return Math.max(STREAK.MIN[day - 1], Math.round(hourlyCoins(S) * STREAK.HOURS[day - 1])); }
+function refReward(S) { return Math.max(ECON.REF_BONUS_INVITER, Math.round(hourlyCoins(S) * ECON.REF_BONUS_HOURS)); }
 function energyMax(S) { return ECON.ENERGY_MAX + 20 * lvlOf(S, "tank"); }
 function energyNow(S, now) { if (energyRush(S, now)) return energyMax(S); return Math.min(energyMax(S), S.energy + Math.max(0, now - S.energyAt) / 1000 / ECON.ENERGY_REGEN_SEC); }
 function tapValue(S, now) {
@@ -744,7 +748,7 @@ function apply(S, a, now, opts) {
       if (amt <= 0) return err("nothingToSell");
       const price = marketMult(slotAt(now));
       const gain = Math.round(amt * ECON.OIL_TO_COIN * price);
-      S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += gain; S.xp += gain;
+      S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += amt; S.xp += amt;   // XP ve sıralama: satılan petrol
       S.bestPrice = Math.max(S.bestPrice || 0, price);
       return ok({ gain, price, amt, levels: levelUps(S) });
     }
@@ -767,7 +771,7 @@ function apply(S, a, now, opts) {
     }
     case "daily": {
       if (now - S.lastDaily < 864e5) return err("notYet");
-      const d = nextStreakDay(S, now), gain = STREAK[d - 1] * (passActive(S, now) ? 2 : 1);
+      const d = nextStreakDay(S, now), gain = streakReward(S, d) * (passActive(S, now) ? 2 : 1);
       S.streak = d; S.lastDaily = now; S.coins += gain;
       return ok({ gain, day: d });
     }
@@ -787,7 +791,7 @@ function apply(S, a, now, opts) {
       const day = Math.floor(now / 864e5);
       if (S.barrelDay !== day) { S.barrelDay = day; S.barrelsToday = 0; }
       if (S.barrelsToday >= ECON.BARREL_PER_DAY * (passActive(S, now) ? 2 : 1)) return err("tooSoon");
-      const gain = Math.max(20, Math.round(ratePerSec(S, now) * 60 * ECON.BARREL_MINUTES));
+      const gain = Math.max(10, Math.round(ratePerSec(S, now) * 60 * ECON.BARREL_MINUTES * ECON.OIL_TO_COIN));
       S.coins += gain; S.barrels++; S.barrelsToday++; S.lastBarrel = now;
       return ok({ gain });
     }
@@ -811,7 +815,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "9";
+const CLIENT_VERSION = "10";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -837,9 +841,9 @@ tr: {
   task_ref1:["İlk arkadaşın","1 arkadaş davet et"], task_ref3:["Ekip kur","3 arkadaş davet et"], task_ref10:["Petrol Şirketi","10 arkadaş davet et"],
   week:"BU HAFTA", allTime:"TÜM ZAMANLAR", demoNote:"Bu liste şimdilik örnek oyunculardan oluşuyor. Sunucu bağlanınca gerçek oyuncular görünecek.",
   you:"Sen", loadingShort:"Yükleniyor…", emptyRank:"Bu hafta henüz kimse petrol satmadı. İlk sen ol!", loadErr:"Yüklenemedi. İnternet bağlantını kontrol et.",
-  refBig:"+{n} altın", refDesc:"Davet ettiğin her arkadaş için. Arkadaşın da +{m} altınla başlar.", copy:"KOPYALA", invite:"ARKADAŞINI DAVET ET",
+  refBig:"+{n} altın", refDesc:"Davet ettiğin her arkadaş için (3 saatlik üretimin kadar, en az 300). Arkadaşın da +{m} altınla başlar.", copy:"KOPYALA", invite:"ARKADAŞINI DAVET ET",
   hRefRewards:"DAVET ÖDÜLLERİ", hFriends:"ARKADAŞLARIN", noFriends:"Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte petrol çıkaralım!",
-  friendsLocal:"Arkadaşların, oyun sunucuya bağlanınca burada görünecek.", shareText:"Benimle petrol çıkar! 🛢 Başlangıçta +2.500 altın hediye.", copied:"Bağlantı kopyalandı!",
+  friendsLocal:"Arkadaşların, oyun sunucuya bağlanınca burada görünecek.", shareText:"Benimle petrol çıkar! 🛢 Bu bağlantıyla girersen hediye altınla başlarsın.", copied:"Bağlantı kopyalandı!",
   hUpg:"GELİŞTİRMELER", hFields:"SAHALAR", hPacks:"ALTIN PAKETLERİ", hBoost:"GÜÇLENDİRMELER", hPremium:"PREMİUM GELİŞTİRMELER",
   passTitle:"Kral Pass", passSub:"7 gün boyunca petrol kralı ol", passActive:"Aktif · kalan {t}", passBuy:"7 GÜN AL", passExtend:"7 GÜN UZAT",
   passB1:"+%35 üretim ve dokunuş", passB2:"Pompa kendi kendine yeniden başlar", passB3:"Günlük ödül ×2", passB4:"Günde 2 kat fıçı", passTag:"👑 KRAL PASS", rushTag:"⚡ SINIRSIZ ENERJİ",
@@ -890,9 +894,9 @@ en: {
   task_ref1:["First friend","Invite 1 friend"], task_ref3:["Build a crew","Invite 3 friends"], task_ref10:["Oil Company","Invite 10 friends"],
   week:"THIS WEEK", allTime:"ALL TIME", demoNote:"This list uses sample players for now. Real players will appear once the server is connected.",
   you:"You", loadingShort:"Loading…", emptyRank:"No one has sold oil this week yet. Be the first!", loadErr:"Couldn't load. Check your connection.",
-  refBig:"+{n} gold", refDesc:"For every friend you invite. Your friend also starts with +{m} gold.", copy:"COPY", invite:"INVITE A FRIEND",
+  refBig:"+{n} gold", refDesc:"For every friend you invite (3 hours of your production, at least 300). Your friend also starts with +{m} gold.", copy:"COPY", invite:"INVITE A FRIEND",
   hRefRewards:"INVITE REWARDS", hFriends:"YOUR FRIENDS", noFriends:"You haven't invited anyone yet.<br>Share your link and drill together!",
-  friendsLocal:"Your friends will appear here once the game is connected to the server.", shareText:"Drill oil with me! 🛢 Get +2,500 gold to start.", copied:"Link copied!",
+  friendsLocal:"Your friends will appear here once the game is connected to the server.", shareText:"Drill oil with me! 🛢 Join with this link and start with bonus gold.", copied:"Link copied!",
   hUpg:"UPGRADES", hFields:"OIL FIELDS", hPacks:"GOLD PACKS", hBoost:"BOOSTS", hPremium:"PREMIUM UPGRADES",
   passTitle:"King Pass", passSub:"Be the oil king for 7 days", passActive:"Active · {t} left", passBuy:"GET 7 DAYS", passExtend:"EXTEND 7 DAYS",
   passB1:"+35% production & taps", passB2:"Pump restarts by itself", passB3:"Daily reward ×2", passB4:"Double barrels per day", passTag:"👑 KING PASS", rushTag:"⚡ UNLIMITED ENERGY",
@@ -1304,9 +1308,9 @@ function renderPetrol() {
   const left = 864e5 - (n - S.lastDaily); let filled;
   const d = $("daily");
   if (left <= 0) { const nd = nextStreakDay(S, n); filled = nd - 1; d.classList.remove("done");
-    $("dailyT").textContent = t("dailyReady", { d: nd }); $("dailyS").textContent = t("dailyTap", { r: fmt(STREAK[nd - 1]) }); $("dailyCd").textContent = t("dailyTake"); }
+    $("dailyT").textContent = t("dailyReady", { d: nd }); $("dailyS").textContent = t("dailyTap", { r: fmt(streakReward(S, nd)) }); $("dailyCd").textContent = t("dailyTake"); }
   else { filled = Math.max(1, S.streak); d.classList.add("done");
-    $("dailyT").textContent = t("dailyDone", { d: filled }); $("dailyS").textContent = t("dailyTomorrow", { r: fmt(STREAK[S.streak % 7]) }); $("dailyCd").textContent = hms(left / 1000); }
+    $("dailyT").textContent = t("dailyDone", { d: filled }); $("dailyS").textContent = t("dailyTomorrow", { r: fmt(streakReward(S, (S.streak % 7) + 1)) }); $("dailyCd").textContent = hms(left / 1000); }
   $("streakDots").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join("");
 
   const mv = $("mkVal");
@@ -1355,7 +1359,7 @@ function bindTaskButtons(root) {
 }
 function renderTasks() {
   const n = now(), ready = n - S.lastDaily >= 864e5;
-  const rw = ready ? STREAK[nextStreakDay(S, n) - 1] : STREAK[S.streak % 7];
+  const rw = ready ? streakReward(S, nextStreakDay(S, n)) : streakReward(S, (S.streak % 7) + 1);
   $("tasksDaily").innerHTML = `<div class="list-item"><div class="li-ico"><svg><use href="#i-gift"/></svg></div>
     <div class="li-main"><div class="li-t">${t("dailyTaskT")}</div><div class="li-s">${t("dailyTaskS")} · <span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(rw)}</span></div></div>
     ${ready ? `<button class="btn btn-green btn-sm" id="dailyBtn">${t("claim")}</button>` : `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${hms((864e5 - (n - S.lastDaily)) / 1000)}</span>`}</div>`;
@@ -1507,7 +1511,7 @@ const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;
 let friendsCache = null;
 async function renderFriends() {
   $("refLink").textContent = refLink;
-  $("refBig").textContent = t("refBig", { n: fmt(ECON.REF_BONUS_INVITER) });
+  $("refBig").textContent = t("refBig", { n: fmt(refReward(S)) });
   $("refDesc").textContent = t("refDesc", { m: fmt(ECON.REF_BONUS_NEW) });
   const tiers = TASKS.filter(x => x.ref);
   $("refTiers").innerHTML = tiers.map(taskRow).join("");
