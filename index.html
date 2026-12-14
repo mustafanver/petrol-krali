@@ -270,6 +270,40 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .floater{position:fixed;z-index:50;pointer-events:none;font-weight:900;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #7a3f12,0 0 10px rgba(255,201,77,.6);animation:floatup 1.1s ease-out forwards}
 @keyframes floatup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
+/* etkinlik, şanslı vuruş, takımlar */
+.evbar{position:absolute;top:58px;right:8px;z-index:2;display:none;align-items:center;gap:6px;max-width:64%;padding:5px 8px;border-radius:10px;font-size:10px;font-weight:900;letter-spacing:.3px;color:#fff;background:linear-gradient(90deg,#e11d74,#f97316);border:1px solid #ffc2a0;animation:evglow 1.2s ease-in-out infinite;pointer-events:none;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.evbar.on{display:flex}
+.evbar b{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes evglow{0%,100%{box-shadow:0 0 6px rgba(249,115,22,.45)}50%{box-shadow:0 0 18px rgba(249,115,22,.95)}}
+.boost-tag.wknd{background:linear-gradient(180deg,#34d399,#059669);border-color:#a7f3d0}
+.energy{right:62px}
+.skill-btn{position:absolute;right:8px;bottom:5px;z-index:3;width:46px;height:46px;border-radius:50%;border:2px solid #fff1a8;background:radial-gradient(circle at 35% 30%,#ffe08a,#e9a52b 60%,#a8650f);box-shadow:0 3px 0 #6a3a08;display:grid;place-items:center;cursor:pointer;padding:0;animation:skpulse 1.8s ease-in-out infinite}
+@keyframes skpulse{0%,100%{box-shadow:0 3px 0 #6a3a08,0 0 0 0 rgba(255,201,77,.6)}50%{box-shadow:0 3px 0 #6a3a08,0 0 0 9px rgba(255,201,77,0)}}
+.skill-btn svg{width:26px;height:26px}
+.skill-btn b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;border:2px solid #fff;padding:0 4px;font-family:inherit}
+.skill-btn.empty{filter:grayscale(.85) brightness(.7);animation:none}
+.skill-btn.empty b{background:#555}
+.meter{position:relative;height:36px;border-radius:12px;margin:14px 0 4px;background:linear-gradient(90deg,#7a1f1f,#c23a3a 50%,#7a1f1f);border:2px solid #ffe2b0;overflow:hidden}
+.meter .mz{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#ffd76a,#e9a52b)}
+.meter .mg{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#5ee391,#1f9a52);box-shadow:0 0 12px #5ee391}
+.meter .needle{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;box-shadow:0 0 8px #fff,0 0 2px #000}
+.sk-ico{font-size:44px;line-height:1;margin-bottom:4px}
+.sk-res{font-size:22px;font-weight:900;min-height:30px;margin-top:8px}
+.sk-res.perfect{color:#5ee391;animation:pop .35s}.sk-res.good{color:#ffc94d;animation:pop .35s}.sk-res.miss{color:#ff8a7a}
+.modal .tut-skip{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:800;font-size:13px;margin-top:10px;cursor:pointer}
+.panel h3 .h3r{margin-left:auto;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.2px}
+.dq-ico{font-size:22px;line-height:1}
+.list-item.bonus{border-color:rgba(56,189,248,.45);background:linear-gradient(90deg,rgba(3,105,161,.35),rgba(0,0,0,.2))}
+.team-in{display:flex;gap:6px;margin-top:8px}
+.team-in input{flex:1;min-width:0;height:40px;border-radius:10px;border:1.5px solid var(--line2);background:rgba(0,0,0,.35);color:#ffe2b0;font-family:inherit;font-weight:700;font-size:14px;padding:0 10px;outline:none}
+.team-in input:focus{border-color:var(--gold)}
+.team-in .btn-sm{height:40px}
+.team-head{display:flex;align-items:center;gap:10px}
+.team-head .tn{font-size:18px;font-weight:900;color:#ffe08a;word-break:break-word}
+.team-head .tr{margin-left:auto;text-align:right;flex-shrink:0}
+.team-head .tsc{font-size:16px;font-weight:900;color:var(--gold);margin-top:4px}
+.tcode{color:#ffe2b0;letter-spacing:1.5px}
+
 </style>
 </head>
 <body>
@@ -408,7 +442,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
         </g>
         <g id="snow" fill="#fff" style="display:none"></g>
       </svg>
-      <div class="tags"><div class="boost-tag pass" id="passTag"></div><div class="boost-tag" id="boostTag"></div><div class="boost-tag rush" id="rushTag"></div></div>
+      <div class="tags"><div class="boost-tag pass" id="passTag"></div><div class="boost-tag" id="boostTag"></div><div class="boost-tag rush" id="rushTag"></div><div class="boost-tag wknd" id="wkTag"></div></div>
+      <div class="evbar" id="evBar"><span id="evTxt"></span><b id="evCd"></b></div>
+      <button class="skill-btn" id="skillBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#7a3a08" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="#e5484d"/><circle cx="12" cy="12" r="3.2" fill="#fff"/><circle cx="12" cy="12" r="1.3" fill="#e5484d"/></svg><b id="skillN">0</b></button>
       <div class="stats">
         <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-bolt"/></svg><span data-i18n="power"></span></div><div class="sv" id="power">0</div></div>
         <div class="stat"><div class="sl"><svg width="11" height="11"><use href="#i-oil"/></svg><span data-i18n="perCycle"></span></div><div class="sv" id="perCycle">0</div></div>
@@ -434,14 +470,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   <!-- ================= GÖREVLER ================= -->
   <section class="screen" id="s-tasks">
     <div class="title" data-i18n="tTasks"></div>
-    <div class="panel"><h3 data-i18n="hDaily"></h3><div id="tasksDaily"></div></div>
+    <div class="panel"><h3><span data-i18n="hDaily"></span><span class="h3r" id="dqReset"></span></h3><div id="tasksDaily"></div><div id="dqList" style="margin-top:8px"></div></div>
     <div class="panel"><h3 data-i18n="hAch"></h3><div id="tasksMain"></div></div>
   </section>
 
   <!-- ================= SIRALAMA ================= -->
   <section class="screen" id="s-rank">
     <div class="title" data-i18n="tRank"></div>
-    <div class="seg" id="rankSeg" style="margin-bottom:10px"><button class="on" data-r="week" data-i18n="week"></button><button data-r="all" data-i18n="allTime"></button></div>
+    <div class="seg" id="rankSeg" style="margin-bottom:10px"><button class="on" data-r="week" data-i18n="week"></button><button data-r="all" data-i18n="allTime"></button><button data-r="teams" data-i18n="teams"></button></div>
     <div class="podium" id="podium"></div>
     <div class="panel" style="padding:6px"><div id="lbList"></div>
       <div class="lb-row me-row"><span class="rk" id="myRank">–</span><span class="nm" id="myName"></span><span class="sc" id="myScore">0</span></div>
@@ -452,6 +488,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   <!-- ================= ARKADAŞLAR ================= -->
   <section class="screen" id="s-friends">
     <div class="title" data-i18n="tFriends"></div>
+    <div class="panel" id="teamPanel"></div>
     <div class="panel">
       <div class="bigreward"><svg width="54" height="54"><use href="#i-gift"/></svg>
         <div><div class="n" id="refBig"></div><div class="muted" id="refDesc"></div></div></div>
@@ -539,7 +576,31 @@ const ECON = {
   PASS_MULT: 1.35,                 // Pass: üretim ve dokunuş ×1,35
   ENERGY_RUSH_MIN: 30,             // Enerji Fırtınası: 30 dk sınırsız enerji
   BIGTANK_HOURS: 2,                // Dev Tank: her seviye döngüye +2 saat
+  EVENT_MIN: 10,                   // rastgele etkinlik 10 dakika sürer
+  EVENT_P: 0.35,                   // hafta içi her saatte etkinlik olma ihtimali
+  EVENT_P_WEEKEND: 0.6,            // hafta sonu daha sık
+  EVENT_PRICE: 1.4,                // "Fiyat fırladı": satış ×1,4
+  EVENT_TAP: 2,                    // "Altın dokunuş": dokunuş ×2
+  RAIN_GAP_SEC: 45,                // "Fıçı yağmuru": 45 sn'de bir fıçı, günlük sınıra sayılmaz
+  DQ_RUSH_MIN: 10,                 // günlük 3 görevin hepsi: 10 dk Enerji Fırtınası
 };
+
+/* Rastgele etkinlikler (herkes için aynı anda, saate bağlı) */
+const EVENTS = ["price", "golden", "rain"];
+/* Her gün değişen görevler: her gün bu listeden 3 tanesi seçilir */
+const DQ_POOL = [
+  { id: "taps",    goals: [150, 300, 500] },   // dokun
+  { id: "sells",   goals: [2, 3, 4] },         // satış yap
+  { id: "barrels", goals: [2, 3, 5] },         // fıçı yakala
+  { id: "buys",    goals: [1, 2, 3] },         // geliştirme al
+  { id: "crits",   goals: [3, 5, 8] },         // fışkırma yakala
+  { id: "skill",   goals: [1, 2, 3] },         // şanslı vuruşta iyi/mükemmel yap
+  { id: "hiprice", goals: [1] },               // piyasa 1,20x ve üstündeyken sat
+];
+/* Şanslı Vuruş (zamanlama oyunu): günde sınırlı hak, ödül = saatlik üretimin bir kısmı */
+const SKILL = { PER_DAY: 5, PASS_BONUS: 3, H: { perfect: 0.4, good: 0.15, miss: 0.03 }, MIN: { perfect: 60, good: 25, miss: 5 } };
+/* Takımlar: en fazla 10 kişi; haftanın ilk 3 takımındaki herkese ödül */
+const TEAM = { MAX: 10, PRIZES: [{ base: 400, hours: 8 }, { base: 250, hours: 5 }, { base: 150, hours: 3 }] };
 
 /* Geliştirmeler (altınla). kind: power = güç, tap = dokunuş, energy = enerji deposu */
 const UPGRADES = [
@@ -607,6 +668,29 @@ const TASKS = [
 
 /* ---------- yardımcılar ---------- */
 function weekKey(now) { return Math.floor((now / 864e5 + 3) / 7); }   // pazartesi başlayan hafta no
+function trDay(now) { return Math.floor((now + 3 * 3600e3) / 864e5); }   // Türkiye saatine göre gün no (gece 00:00'da değişir)
+function isWeekend(now) { const wd = (trDay(now) + 4) % 7; return wd === 0 || wd === 6; }   // cumartesi-pazar
+function hrand(n, salt) {                                    // her cihazda aynı sonucu veren sözde rastgele sayı (0–1)
+  let x = (Math.imul(n | 0, 0x9E3779B1) ^ Math.imul((salt | 0) + 1, 0x85EBCA77)) >>> 0;
+  x ^= x >>> 15; x = Math.imul(x, 0x2C1B3C6D) >>> 0; x ^= x >>> 12; x = Math.imul(x, 0x297A2D39) >>> 0; x ^= x >>> 15;
+  return (x >>> 0) / 4294967296;
+}
+/* Şu an süren etkinlik (yoksa null). Her saatin rastgele bir dakikasında başlar, 10 dk sürer. */
+function eventAt(now) {
+  const h = Math.floor(now / 3600e3);
+  if (hrand(h, 1) >= (isWeekend(now) ? ECON.EVENT_P_WEEKEND : ECON.EVENT_P)) return null;
+  const start = h * 3600e3 + Math.floor(hrand(h, 2) * 46) * 60e3, end = start + ECON.EVENT_MIN * 60e3;
+  return now >= start && now < end ? { id: EVENTS[Math.floor(hrand(h, 3) * EVENTS.length)], start, end } : null;
+}
+function evOn(now, id) { const e = eventAt(now); return !!e && e.id === id; }
+function dailyQuests(day) {                                   // o günün 3 görevi (herkese aynı)
+  const pick = [];
+  for (let k = 0; pick.length < 3 && k < 40; k++) { const i = Math.floor(hrand(day, 20 + k) * DQ_POOL.length); if (!pick.includes(i)) pick.push(i); }
+  for (let i = 0; pick.length < 3; i++) if (!pick.includes(i)) pick.push(i);
+  return pick.map((i, k) => { const q = DQ_POOL[i]; return { id: q.id, goal: q.goals[Math.floor(hrand(day, 60 + k) * q.goals.length)] }; });
+}
+function dqOf(S, now) { const day = trDay(now); if (!S.dq || S.dq.day !== day) S.dq = { day, p: {}, c: [false, false, false], b: false }; return S.dq; }
+function dqAdd(S, now, key, n) { const d = dqOf(S, now); d.p[key] = (d.p[key] || 0) + n; }
 function lvlOf(S, id) { return (S.lvl && S.lvl[id]) || 0; }
 function costOf(S, u) { return Math.round(u.base * Math.pow(u.mult, lvlOf(S, u.id))); }
 function totalLevels(S) { return UPGRADES.reduce((a, u) => a + lvlOf(S, u.id), 0); }
@@ -629,6 +713,14 @@ function baseRate(S) { return powerOf(S) * ECON.OIL_PER_POWER_PER_HOUR / 3600 * 
 function ratePerSec(S, now) { return baseRate(S) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1); }
 function capacity(S, now) { return ratePerSec(S, now) * cycleSec(S); }
 function hourlyCoins(S) { return baseRate(S) * 3600 * ECON.OIL_TO_COIN; }   // pompanın saatlik altın karşılığı (geçici güçlendirmeler hariç)
+function dqReward(S) { return Math.max(40, Math.round(hourlyCoins(S) * 0.4)); }   // günlük görev başına
+function dqBonus(S) { return Math.max(80, Math.round(hourlyCoins(S) * 0.8)); }    // üçü birden
+function skillOf(S, now) { const day = trDay(now); if (!S.sk || S.sk.day !== day) S.sk = { day, used: 0 }; return S.sk; }
+function skillMax(S, now) { return SKILL.PER_DAY + (passActive(S, now) ? SKILL.PASS_BONUS : 0); }
+function skillLeft(S, now) { return Math.max(0, skillMax(S, now) - skillOf(S, now).used); }
+function skillGain(S, r) { return Math.max(SKILL.MIN[r], Math.round(hourlyCoins(S) * SKILL.H[r])); }
+function teamCost(S) { return Math.max(500, Math.round(hourlyCoins(S) * 2)); }
+function teamPrize(S, rank) { const p = TEAM.PRIZES[rank]; return Math.max(p.base, Math.round(hourlyCoins(S) * p.hours)); }
 function packCoins(S, item) { const it = STARS_ITEMS[item]; return Math.max(it.coins, Math.round(hourlyCoins(S) * it.hours)) * (S.firstPack ? 1 : 2); }
 function starterCoins(S) { return Math.max(500, Math.round(hourlyCoins(S) * 8)); }
 function streakReward(S, day) { return Math.max(STREAK.MIN[day - 1], Math.round(hourlyCoins(S) * STREAK.HOURS[day - 1])); }
@@ -636,7 +728,7 @@ function refReward(S) { return Math.max(ECON.REF_BONUS_INVITER, Math.round(hourl
 function energyMax(S) { return ECON.ENERGY_MAX + 20 * lvlOf(S, "tank"); }
 function energyNow(S, now) { if (energyRush(S, now)) return energyMax(S); return Math.min(energyMax(S), S.energy + Math.max(0, now - S.energyAt) / 1000 / ECON.ENERGY_REGEN_SEC); }
 function tapValue(S, now) {
-  return Math.round((1 + lvlOf(S, "hands")) * fieldMult(S) * (1 + 0.25 * premLvl(S, "diamond")) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1));   // güçten bağımsız
+  return Math.round((1 + lvlOf(S, "hands")) * fieldMult(S) * (1 + 0.25 * premLvl(S, "diamond")) * (boosted(S, now) ? 2 : 1) * (passActive(S, now) ? ECON.PASS_MULT : 1) * (evOn(now, "golden") ? ECON.EVENT_TAP : 1));   // güçten bağımsız
 }
 function running(S, now) { return S.startTime != null && now < S.startTime + cycleSec(S) * 1000; }
 function finished(S, now) { return S.startTime != null && !running(S, now); }
@@ -648,6 +740,7 @@ function marketMult(slot) {
   const m = 1 + 0.28 * Math.sin(slot * 0.7) + 0.16 * Math.sin(slot * 1.9 + 2) + 0.18 * (n - 0.5);
   return Math.round(Math.min(1.6, Math.max(0.6, m)) * 100) / 100;
 }
+function sellPrice(now) { return Math.round(marketMult(slotAt(now)) * (evOn(now, "price") ? ECON.EVENT_PRICE : 1) * 100) / 100; }   // piyasa × etkinlik
 function xpNeed(level) { return level <= 1 ? 0 : Math.round(20 * Math.pow(level - 1, 4.3)); }
 function nextStreakDay(S, now) { return (!S.streak || now - S.lastDaily > 2 * 864e5) ? 1 : (S.streak % 7) + 1; }
 function skinOwned(S, k) { return S.ownedSkins.includes(k.id) || (!!k.unlockLevel && totalLevels(S) >= k.unlockLevel); }
@@ -663,6 +756,7 @@ function newState(now) {
     energy: ECON.ENERGY_MAX, energyAt: now,
     taps: 0, barrels: 0, lastBarrel: 0, barrelDay: 0, barrelsToday: 0, bestPrice: 0,
     prem: {}, passUntil: 0, energyUntil: 0, firstPack: false, lastTapAt: 0, starterBought: false, starterCoins: 0,
+    dq: { day: 0, p: {}, c: [false, false, false], b: false }, sk: { day: 0, used: 0 },
     refCount: 0, tutorial: 0, created: now, savedAt: now,
   };
 }
@@ -764,16 +858,18 @@ function apply(S, a, now, opts) {
       const v = tapValue(S, now);
       const gain = Math.min(v * (n - c) + v * ECON.CRIT_MULT * c, cap - S.oil);   // tank taşmaz
       S.oil += gain; S.taps += n;
+      dqAdd(S, now, "taps", n); if (c) dqAdd(S, now, "crits", c);
       return ok({ gain });
     }
     case "sell": {
       produce(S, now);
       const amt = Math.floor(S.oil);
       if (amt <= 0) return err("nothingToSell");
-      const price = marketMult(slotAt(now));
+      const mk = marketMult(slotAt(now)), price = sellPrice(now);
       const gain = Math.round(amt * ECON.OIL_TO_COIN * price);
       S.oil -= amt; S.coins += gain; S.totalSold += amt; S.weekScore += amt; S.xp += amt;   // XP ve sıralama: satılan petrol
-      S.bestPrice = Math.max(S.bestPrice || 0, price);
+      S.bestPrice = Math.max(S.bestPrice || 0, mk);                                       // "Fırsatçı" görevi: sadece piyasa fiyatı
+      dqAdd(S, now, "sells", 1); if (mk >= 1.2) dqAdd(S, now, "hiprice", 1);
       return ok({ gain, price, amt, levels: levelUps(S) });
     }
     case "buy": {
@@ -782,6 +878,7 @@ function apply(S, a, now, opts) {
       const c = costOf(S, u); if (S.coins < c) return err("noCoins");
       produce(S, now);                            // eski hızla biriken petrolü önce hesapla
       S.coins -= c; S.lvl[u.id] = lvlOf(S, u.id) + 1;
+      dqAdd(S, now, "buys", 1);
       return ok();
     }
     case "field": {
@@ -795,7 +892,7 @@ function apply(S, a, now, opts) {
     }
     case "daily": {
       if (now - S.lastDaily < 864e5) return err("notYet");
-      const d = nextStreakDay(S, now), gain = streakReward(S, d) * (passActive(S, now) ? 2 : 1);
+      const d = nextStreakDay(S, now), gain = streakReward(S, d) * (passActive(S, now) ? 2 : 1) * (isWeekend(now) ? 2 : 1);   // hafta sonu ×2
       S.streak = d; S.lastDaily = now; S.coins += gain;
       return ok({ gain, day: d });
     }
@@ -811,13 +908,38 @@ function apply(S, a, now, opts) {
       return ok();
     }
     case "barrel": {
-      if (now - S.lastBarrel < ECON.BARREL_MIN_GAP_SEC * 1000) return err("tooSoon");
+      const rain = evOn(now, "rain");                                     // fıçı yağmuru: sık düşer, günlük sınıra sayılmaz
+      if (now - S.lastBarrel < (rain ? ECON.RAIN_GAP_SEC : ECON.BARREL_MIN_GAP_SEC) * 1000) return err("tooSoon");
       const day = Math.floor(now / 864e5);
       if (S.barrelDay !== day) { S.barrelDay = day; S.barrelsToday = 0; }
-      if (S.barrelsToday >= ECON.BARREL_PER_DAY * (passActive(S, now) ? 2 : 1)) return err("tooSoon");
-      const gain = Math.max(10, Math.round(ratePerSec(S, now) * 60 * ECON.BARREL_MINUTES * ECON.OIL_TO_COIN));
-      S.coins += gain; S.barrels++; S.barrelsToday++; S.lastBarrel = now;
+      if (!rain && S.barrelsToday >= ECON.BARREL_PER_DAY * (passActive(S, now) ? 2 : 1)) return err("tooSoon");
+      const gain = Math.max(10, Math.round(ratePerSec(S, now) * 60 * ECON.BARREL_MINUTES * ECON.OIL_TO_COIN)) * (isWeekend(now) ? 2 : 1);   // hafta sonu ×2
+      S.coins += gain; S.barrels++; if (!rain) S.barrelsToday++; S.lastBarrel = now;
+      dqAdd(S, now, "barrels", 1);
       return ok({ gain });
+    }
+    case "dq": {                                                          // günlük görev ödülü (i: 0–2), 3 = hepsinin bonusu
+      const d = dqOf(S, now), i = Math.floor(Number(a.i));
+      if (i === 3) {
+        if (d.b) return err("claimed");
+        if (!d.c.every(Boolean)) return err("notDone");
+        const gain = dqBonus(S); d.b = true; S.coins += gain;
+        S.energyUntil = Math.max(now, S.energyUntil || 0) + ECON.DQ_RUSH_MIN * 60e3;
+        return ok({ gain, rush: true });
+      }
+      const q = dailyQuests(d.day)[i]; if (!q) return err("bad");
+      if (d.c[i]) return err("claimed");
+      if ((d.p[q.id] || 0) < q.goal) return err("notDone");
+      const gain = dqReward(S); d.c[i] = true; S.coins += gain;
+      return ok({ gain });
+    }
+    case "skill": {                                                       // Şanslı Vuruş sonucu
+      const r = String(a.r || ""); if (!SKILL.H[r]) return err("bad");
+      if (skillLeft(S, now) <= 0) return err("noPlays");
+      skillOf(S, now).used++;
+      const gain = skillGain(S, r); S.coins += gain;
+      if (r !== "miss") dqAdd(S, now, "skill", 1);
+      return ok({ gain, r });
     }
     case "skin": {
       const k = SKINS.find(x => x.id === a.id); if (!k) return err("bad");
@@ -839,7 +961,7 @@ function apply(S, a, now, opts) {
 /* =========================================================
    AYARLAR — kurulumdan sonra burayı doldur
    ========================================================= */
-const CLIENT_VERSION = "11";
+const CLIENT_VERSION = "13";
 const CONFIG = {
   API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
   BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
@@ -959,6 +1081,54 @@ en: {
   tut5:"Upgrade with gold and unlock new fields. Don't miss the barrels falling from the sky! 🛢", next:"NEXT", letsGo:"LET'S GO!", skip:"Skip",
   loading:"Preparing your oil field…",
 }};
+Object.assign(I18N.tr, {
+  ev_price:"🔥 FİYAT FIRLADI · SATIŞ ×1,4", ev_golden:"✨ ALTIN DOKUNUŞ · ×2", ev_rain:"🛢 FIÇI YAĞMURU",
+  evStart_price:"🔥 Fiyatlar fırladı! 10 dakika boyunca satışlar ×1,4!", evStart_golden:"✨ Altın dokunuş! 10 dakika boyunca dokunuşlar ×2!", evStart_rain:"🛢 Fıçı yağmuru! 10 dakika boyunca gökten sık sık fıçı düşecek!",
+  wkTag:"🎉 HAFTA SONU ×2", wkToast:"🎉 Hafta sonu! Günlük ödül ve fıçılar ×2, etkinlikler daha sık!",
+  skT:"Şanslı Vuruş", skS:"İbre yeşil bölgedeyken VUR! Sarı da olur ama yeşil çok daha iyi.", skHit:"VUR!", skAgain:"TEKRAR", skDone:"TAMAM", skClose:"Kapat",
+  skLeft:"Bugün kalan hak: {n}", sk_perfect:"MÜKEMMEL! +{n} altın", sk_good:"İYİ! +{n} altın", sk_miss:"Kaçtı… +{n} altın",
+  skNone:"Bugünlük Şanslı Vuruş hakların bitti. Gece yarısı yenilenir.{p}", skPassHint:" Pass ile günde +3 hak!", err_noPlays:"Bugünlük hakların bitti.",
+  dqReset:"YENİLENME {t}", dq_taps:"{n} kez dokun", dq_sells:"{n} kez satış yap", dq_barrels:"{n} fıçı yakala", dq_buys:"{n} geliştirme satın al",
+  dq_crits:"{n} kez fışkırma yakala", dq_skill:"Şanslı Vuruş'ta {n} kez isabet", dq_hiprice:"Piyasa 1,20x ve üstündeyken sat",
+  dqi_taps:"👆", dqi_sells:"💰", dqi_barrels:"🛢", dqi_buys:"⬆️", dqi_crits:"💥", dqi_skill:"🎯", dqi_hiprice:"📈",
+  dqBonusT:"Günün 3 görevini bitir", dqBonusS:"+{n} altın ve 10 dk Enerji Fırtınası", dqLocked:"{k}/3",
+  dqToast:"✅ Görev tamam! +{n} altın", dqBonusToast:"🎉 Günün bütün görevleri tamam! +{n} altın ve 10 dk Enerji Fırtınası!",
+  teams:"TAKIMLAR", tmTitle:"👥 TAKIMIM", tmIntro:"Arkadaşlarınla takım kur, puanlarınızı birleştirin! Haftanın ilk 3 takımındaki herkes ödül kazanır.",
+  tmName:"Takım adı", tmCreate:"KUR", tmCode:"Davet kodu", tmJoin:"KATIL", tmCodeLbl:"Kod", tmRank:"Bu hafta #{r}",
+  tmMembers:"Üyeler {n}/{m} · bu haftaki puanlar", tmInvite:"TAKIMA DAVET ET", tmLeave:"Takımdan ayrıl",
+  tmLeaveConfirm:"Takımdan ayrılmak istiyor musun? 12 saat boyunca başka takıma katılamazsın.",
+  tmShare:"{team} takımına katıl! 👥 Birlikte haftalık takım yarışını kazanalım.", tmJoinAsk:"{code} kodlu takıma katılmak istiyor musun?",
+  tmJoined:"Takıma katıldın! 👥", tmCreated:"Takımın kuruldu! Şimdi arkadaşlarını davet et. 👥", tmLeft:"Takımdan ayrıldın.",
+  tmLocal:"Takımlar oyun sunucuya bağlıyken çalışır.", tmNone:"Takımın yok", noTeams:"Bu hafta henüz takım puanı yok. Takım kur, ilk sen ol!",
+  tmPrizeNote:"🏆 Her pazartesi haftanın ilk 3 takımındaki bütün üyeler ödül alır.",
+  tmErr_inTeam:"Zaten bir takımdasın.", tmErr_cooldown:"Takımdan yeni ayrıldın. 12 saat sonra başka takıma katılabilirsin.", tmErr_badName:"Takım adı en az 3 karakter olmalı.",
+  tmErr_noCoins:"Takım kurmak için yeterli altının yok.", tmErr_noTeam:"Bu kodla bir takım bulunamadı.", tmErr_teamFull:"Bu takım dolu (en fazla 10 kişi).", tmErr_server:"Bir sorun oldu, tekrar dene.",
+  tprizeBonus:"👥 Takımın geçen hafta {r}. oldu! Ödülün: +{n} altın",
+});
+Object.assign(I18N.en, {
+  ev_price:"🔥 PRICE SPIKE · SELL ×1.4", ev_golden:"✨ GOLDEN TOUCH · ×2", ev_rain:"🛢 BARREL RAIN",
+  evStart_price:"🔥 Prices spiked! Sales ×1.4 for 10 minutes!", evStart_golden:"✨ Golden touch! Taps ×2 for 10 minutes!", evStart_rain:"🛢 Barrel rain! Barrels will fall often for 10 minutes!",
+  wkTag:"🎉 WEEKEND ×2", wkToast:"🎉 It's the weekend! Daily reward and barrels ×2, events more often!",
+  skT:"Lucky Strike", skS:"Hit when the needle is in the green! Yellow is fine, green is much better.", skHit:"HIT!", skAgain:"AGAIN", skDone:"OK", skClose:"Close",
+  skLeft:"Plays left today: {n}", sk_perfect:"PERFECT! +{n} gold", sk_good:"GOOD! +{n} gold", sk_miss:"Missed… +{n} gold",
+  skNone:"No Lucky Strikes left today. They refresh at midnight.{p}", skPassHint:" Pass gives +3 per day!", err_noPlays:"No plays left today.",
+  dqReset:"RESETS {t}", dq_taps:"Tap {n} times", dq_sells:"Sell {n} times", dq_barrels:"Catch {n} barrels", dq_buys:"Buy {n} upgrades",
+  dq_crits:"Hit {n} gushers", dq_skill:"Score {n} hits in Lucky Strike", dq_hiprice:"Sell when the market is 1.20x or higher",
+  dqBonusT:"Finish all 3 of today's quests", dqBonusS:"+{n} gold and a 10-min Energy Storm", dqLocked:"{k}/3",
+  dqToast:"✅ Quest done! +{n} gold", dqBonusToast:"🎉 All of today's quests done! +{n} gold and a 10-min Energy Storm!",
+  teams:"TEAMS", tmTitle:"👥 MY TEAM", tmIntro:"Build a team with friends and combine your scores! Everyone in the week's top 3 teams gets a prize.",
+  tmName:"Team name", tmCreate:"CREATE", tmCode:"Invite code", tmJoin:"JOIN", tmCodeLbl:"Code", tmRank:"This week #{r}",
+  tmMembers:"Members {n}/{m} · this week's scores", tmInvite:"INVITE TO TEAM", tmLeave:"Leave team",
+  tmLeaveConfirm:"Leave the team? You won't be able to join another team for 12 hours.",
+  tmShare:"Join team {team}! 👥 Let's win the weekly team race together.", tmJoinAsk:"Join the team with code {code}?",
+  tmJoined:"You joined the team! 👥", tmCreated:"Your team is ready! Now invite your friends. 👥", tmLeft:"You left the team.",
+  tmLocal:"Teams work when the game is connected to the server.", tmNone:"No team", noTeams:"No team scores this week yet. Build a team and be first!",
+  tmPrizeNote:"🏆 Every Monday, all members of the week's top 3 teams get a prize.",
+  tmErr_inTeam:"You're already in a team.", tmErr_cooldown:"You just left a team. You can join another in 12 hours.", tmErr_badName:"Team name must be at least 3 characters.",
+  tmErr_noCoins:"Not enough gold to create a team.", tmErr_noTeam:"No team found with this code.", tmErr_teamFull:"This team is full (max 10).", tmErr_server:"Something went wrong, try again.",
+  tprizeBonus:"👥 Your team finished #{r} last week! Prize: +{n} gold",
+});
+
 
 /* ---------------- Telegram ---------------- */
 const tg = (window.Telegram && window.Telegram.WebApp) || null;
@@ -1193,6 +1363,7 @@ function handleGranted(list) {
     else if (g.startsWith("welcome:")) toast(t("welcomeBonus", { n: fmt(+g.slice(8)) }));
     else if (g.startsWith("gift:")) toast(t("giftBonus", { n: fmt(+g.slice(5)) }));
     else if (g.startsWith("prize:")) { const [, rk, c] = g.split(":"); toast(t("prizeBonus", { r: rk, n: fmt(+c) })); }
+    else if (g.startsWith("tprize:")) { const [, rk, c] = g.split(":"); toast(t("tprizeBonus", { r: rk, n: fmt(+c) })); }
     else if (g.startsWith("revoke:")) { toast(t("revoked")); continue; }
     else if (g === "boost" || g === "gold" || g === "pass" || g === "energy") toast(t("granted_" + g));
     else if (g.startsWith("pack_")) toast(t("granted_pack", { n: fmt(+(g.split(":")[1] || 0)) }));
@@ -1207,6 +1378,7 @@ async function fetchState() {
   const t0 = Date.now();
   try {
     const j = await api("/api/state"); adopt(j, t0); setStatus("online"); handleGranted(j.granted);
+    if (j.bot) CONFIG.BOT_USERNAME = j.bot;   // botun kullanıcı adı sunucudan gelir
     if (j.channel && !CONFIG.CHANNEL_URL) { CONFIG.CHANNEL_URL = "https://t.me/" + j.channel.replace(/^@/, "").replace(/^https?:\/\/t\.me\//, ""); render(); }   // kanal adı sunucudan gelir
     return true;
   }
@@ -1255,7 +1427,7 @@ let lastTapSfx = 0;
 function tapFx(x, y, text, crit) { const f = document.createElement("div"); f.className = "tapfx" + (crit ? " crit" : ""); f.textContent = text; f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
 function drops(x, y, n) { for (let i = 0; i < n; i++) { const d = document.createElement("div"); d.className = "drop"; d.style.left = (x - 5) + "px"; d.style.top = (y - 6) + "px"; d.style.setProperty("--dx", (Math.random() * 60 - 30) + "px"); d.style.animationDelay = (i * 0.03) + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 900); } }
 $("scene").addEventListener("pointerdown", e => {
-  if (!S || e.target.closest("#barrel")) return;
+  if (!S || e.target.closest("#barrel") || e.target.closest("#skillBtn")) return;
   const crit = Math.random() < ECON.CRIT_CHANCE;
   const res = act({ type: "taps", n: 1, crits: crit ? 1 : 0 }, true);
   if (!res.ok) { tapFx(e.clientX, e.clientY, res.err === "tankFull" ? t("tankFullTap") : t("err_noEnergy")); if (res.err === "tankFull") { haptic("light"); $("sellBtn").classList.add("pulse"); } return; }
@@ -1273,8 +1445,14 @@ function spawnBarrel() {
   b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
   barrelOn = true; clearTimeout(barrelT); barrelT = setTimeout(hideBarrel, 9000);
 }
-function hideBarrel() { $("barrel").classList.remove("on"); barrelOn = false; nextBarrel = Date.now() + (ECON.BARREL_MIN_GAP_SEC + 10 + Math.random() * 150) * 1000; }   // 2,5–5 dk
-function barrelAllowed() { const n = now(), day = Math.floor(n / 864e5); return n - S.lastBarrel >= ECON.BARREL_MIN_GAP_SEC * 1000 && (S.barrelDay !== day || S.barrelsToday < ECON.BARREL_PER_DAY); }
+function hideBarrel() {
+  $("barrel").classList.remove("on"); barrelOn = false;
+  nextBarrel = Date.now() + (evOn(now(), "rain") ? ECON.RAIN_GAP_SEC + 2 + Math.random() * 8 : ECON.BARREL_MIN_GAP_SEC + 10 + Math.random() * 150) * 1000;   // normalde 2,5–5 dk, yağmurda ~50 sn
+}
+function barrelAllowed() {
+  const n = now(), day = Math.floor(n / 864e5), rain = evOn(n, "rain");
+  return n - S.lastBarrel >= (rain ? ECON.RAIN_GAP_SEC : ECON.BARREL_MIN_GAP_SEC) * 1000 && (rain || S.barrelDay !== day || S.barrelsToday < ECON.BARREL_PER_DAY * (passActive(S, n) ? 2 : 1));
+}
 $("barrel").addEventListener("pointerdown", e => {
   e.stopPropagation(); if (!barrelOn) return;
   const res = act({ type: "barrel" }, true);
@@ -1295,7 +1473,7 @@ async function buyStars(item) {
 }
 
 /* ---------------- ekranlar ---------------- */
-let current = "petrol", wasFull = false;
+let current = "petrol", wasFull = false, lastEvStart = 0;
 function renderTop() {
   $("coins").textContent = fmt(S.coins);
   $("oilTop").textContent = fmt(S.oil);
@@ -1311,7 +1489,8 @@ function renderPetrol() {
   $("perCycle").textContent = fmt(capacity(S, n));
   const sl = slotAt(n), m = marketMult(sl), prev = marketMult(sl - 1);
   const amt = Math.floor(S.oil);
-  $("sellSub").textContent = t("sellSub", { a: fmt(amt), b: fmt(Math.round(amt * ECON.OIL_TO_COIN * m)) });
+  const evP = evOn(n, "price"), sp = sellPrice(n);
+  $("sellSub").textContent = t("sellSub", { a: fmt(amt), b: fmt(Math.round(amt * ECON.OIL_TO_COIN * sp)) });
   $("sellBtn").disabled = amt <= 0;
   const pct = Math.min(1, S.oil / capacity(S, n)), h = 76 * pct;
   $("tankFill").setAttribute("y", 208 - h); $("tankFill").setAttribute("height", h); $("tankSurf").setAttribute("y", 207 - h);
@@ -1334,6 +1513,13 @@ function renderPetrol() {
   $("boostTag").textContent = t("boostTag"); $("boostTag").classList.toggle("on", boosted(S, n));
   $("passTag").textContent = t("passTag"); $("passTag").classList.toggle("on", passActive(S, n));
   $("rushTag").textContent = t("rushTag"); $("rushTag").classList.toggle("on", energyRush(S, n));
+  $("wkTag").textContent = t("wkTag"); $("wkTag").classList.toggle("on", isWeekend(n));
+  if (isWeekend(n) && PREFS.wkSeen !== trDay(n) && !$("tut").classList.contains("on")) { PREFS.wkSeen = trDay(n); savePrefs(); setTimeout(() => toast(t("wkToast")), 2500); }
+  const ev = eventAt(n);                                                  // rastgele etkinlik afişi
+  $("evBar").classList.toggle("on", !!ev);
+  if (ev) { const s2 = Math.max(0, Math.ceil((ev.end - n) / 1000)); $("evTxt").textContent = t("ev_" + ev.id); $("evCd").textContent = pad(Math.floor(s2 / 60)) + ":" + pad(s2 % 60); }
+  if (ev && lastEvStart !== ev.start) { lastEvStart = ev.start; toast(t("evStart_" + ev.id)); sfx("level"); haptic("success"); if (ev.id === "rain" && !barrelOn) nextBarrel = Math.min(nextBarrel, Date.now() + 2500); }
+  const skl = skillLeft(S, n); $("skillN").textContent = skl; $("skillBtn").classList.toggle("empty", skl <= 0);
 
   const left = 864e5 - (n - S.lastDaily); let filled;
   const d = $("daily");
@@ -1344,8 +1530,8 @@ function renderPetrol() {
   $("streakDots").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join("");
 
   const mv = $("mkVal");
-  mv.textContent = m.toLocaleString(NF(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x " + (m > prev ? "▲" : m < prev ? "▼" : "•");
-  mv.className = "sv " + (m > prev ? "up" : m < prev ? "down" : "");
+  mv.textContent = (evP ? sp : m).toLocaleString(NF(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x " + (evP ? "🔥" : m > prev ? "▲" : m < prev ? "▼" : "•");
+  mv.className = "sv " + (evP || m > prev ? "up" : m < prev ? "down" : "");
   const nextIn = ((sl + 1) * ECON.MARKET_SLOT_MIN * 60e3 - n) / 1000;
   $("mkLbl").textContent = t("market") + " · " + pad(Math.floor(nextIn / 60)) + ":" + pad(Math.floor(nextIn % 60));
   const pts = []; for (let k = 0; k < 12; k++) { const v = marketMult(sl - 11 + k); pts.push((k * 3).toFixed(1) + "," + (15 - (v - 0.6) * 14).toFixed(1)); }
@@ -1396,6 +1582,33 @@ function renderTasks() {
   if (ready) $("dailyBtn").onclick = claimDaily;
   $("tasksMain").innerHTML = visibleTasks().map(taskRow).join("");
   bindTaskButtons($("s-tasks"));
+  renderDQ(n);
+}
+/* her gün değişen 3 görev */
+function renderDQ(n) {
+  const d = dqOf(S, n), qs = dailyQuests(d.day);
+  $("dqReset").textContent = t("dqReset", { t: hms(((d.day + 1) * 864e5 - 3 * 3600e3 - n) / 1000) });
+  const done = `<span class="done-tag"><svg width="14" height="14"><use href="#i-check"/></svg>${t("claimed")}</span>`;
+  const rows = qs.map((q, i) => {
+    const p = Math.min(d.p[q.id] || 0, q.goal), ok = p >= q.goal, cl = d.c[i];
+    const right = cl ? done : ok ? `<button class="btn btn-green btn-sm" data-dq="${i}">${t("claim")}</button>` : `<span class="badge">${fmt(p)}/${fmt(q.goal)}</span>`;
+    const bar = !cl && q.goal > 1 ? `<div class="bar"><i style="width:${p / q.goal * 100}%"></i></div>` : "";
+    return `<div class="list-item"><div class="li-ico"><span class="dq-ico">${t("dqi_" + q.id)}</span></div>
+      <div class="li-main"><div class="li-t">${esc(t("dq_" + q.id, { n: fmt(q.goal) }))}</div><div class="li-s"><span class="reward"><svg><use href="#i-coin"/></svg>+${fmt(dqReward(S))}</span></div>${bar}</div>${right}</div>`;
+  });
+  const k = d.c.filter(Boolean).length;
+  const bRight = d.b ? done : k === 3 ? `<button class="btn btn-green btn-sm" data-dq="3">${t("claim")}</button>` : `<span class="badge">${t("dqLocked", { k })}</span>`;
+  rows.push(`<div class="list-item bonus"><div class="li-ico"><svg><use href="#i-gift"/></svg></div>
+    <div class="li-main"><div class="li-t">${t("dqBonusT")}</div><div class="li-s">${t("dqBonusS", { n: fmt(dqBonus(S)) })}</div></div>${bRight}</div>`);
+  $("dqList").innerHTML = rows.join("");
+  $("dqList").querySelectorAll("[data-dq]").forEach(b => b.onclick = () => {
+    const res = act({ type: "dq", i: Number(b.dataset.dq) });
+    if (res.ok) { toast(t(res.rush ? "dqBonusToast" : "dqToast", { n: fmt(res.gain) })); haptic("success"); sfx(res.rush ? "level" : "coin"); }
+  });
+}
+function dqClaimable() {
+  const n = now(), d = dqOf(S, n), qs = dailyQuests(d.day);
+  return qs.some((q, i) => !d.c[i] && (d.p[q.id] || 0) >= q.goal) || (!d.b && d.c.every(Boolean));
 }
 function hasClaimable(list) { return list.some(x => !S.claimed[x.id] && x.prog(S) >= x.goal); }
 
@@ -1521,7 +1734,11 @@ async function renderRank() {
       try { const j = await api("/api/top", { mode: rankMode }); rankCache[rankMode] = { at: Date.now(), j }; } catch (e) { if (!c) { $("podium").innerHTML = `<div class="empty">${t("loadErr")}</div>`; return; } }
     }
     const j = rankCache[rankMode].j; list = j.list; myScore = j.myScore; myRank = j.myRank;
-    $("rankNote").textContent = "";
+    $("rankNote").textContent = rankMode === "teams" ? t("tmPrizeNote") : "";
+  } else if (rankMode === "teams") {
+    if (current !== "rank") return;
+    $("podium").innerHTML = `<div class="empty">${t("tmLocal")}</div>`; $("lbList").innerHTML = ""; $("rankNote").textContent = "";
+    $("myRank").textContent = "–"; $("myName").textContent = t("tmNone"); $("myScore").textContent = "0"; return;
   } else {
     myScore = rankMode === "week" ? S.weekScore : S.xp;
     const scale = rankMode === "week" ? 1 : 6.5;
@@ -1531,24 +1748,27 @@ async function renderRank() {
     $("rankNote").textContent = t("demoNote");
   }
   if (current !== "rank") return;
-  if (!list.length) { $("podium").innerHTML = `<div class="empty">${t("emptyRank")}</div>`; $("lbList").innerHTML = ""; }
+  const isT = rankMode === "teams", lbl = p => p.me ? (isT ? `<b style="color:var(--gold)">${esc(p.name)}</b>` : t("you")) : esc(p.name);
+  if (!list.length) { $("podium").innerHTML = `<div class="empty">${t(isT ? "noTeams" : "emptyRank")}</div>`; $("lbList").innerHTML = ""; }
   else {
     const cols = [["#ffc94d", "#c98a0c"], ["#c0c7d4", "#7d8696"], ["#d98a4a", "#8a4f1f"]];
     $("podium").innerHTML = [1, 0, 2].filter(i => list[i]).map(i => { const p = list[i], h = [78, 58, 46][i];
       return `<div class="pod"><div class="av" style="border-color:${cols[i][0]}">${esc((p.name || "?")[0].toUpperCase())}</div>
-        <div class="nm">${p.me ? t("you") : esc(p.name)}</div><div class="sc">${fmt(p.score)}</div>
+        <div class="nm">${lbl(p)}</div><div class="sc">${fmt(p.score)}</div>
         <div class="stand" style="height:${h}px;background:linear-gradient(180deg,${cols[i][0]},${cols[i][1]})">${i + 1}</div></div>`; }).join("");
-    $("lbList").innerHTML = list.slice(3, 50).map((p, i) => `<div class="lb-row"><span class="rk">${i + 4}</span><span class="nm">${p.me ? `<b style="color:var(--gold)">${t("you")}</b>` : esc(p.name)}</span><span class="sc">${fmt(p.score)}</span></div>`).join("");
+    $("lbList").innerHTML = list.slice(3, 50).map((p, i) => `<div class="lb-row"><span class="rk">${i + 4}</span><span class="nm">${p.me ? `<b style="color:var(--gold)">${isT ? esc(p.name) : t("you")}</b>` : esc(p.name)}</span><span class="sc">${fmt(p.score)}</span></div>`).join("");
   }
+  if (isT) { const j = rankCache.teams && rankCache.teams.j; $("myRank").textContent = myRank || "–"; $("myName").textContent = (j && j.myName) || t("tmNone"); $("myScore").textContent = fmt(myScore || 0); return; }
   $("myRank").textContent = myRank; $("myName").textContent = (userName ? userName + " · " : "") + t("you"); $("myScore").textContent = fmt(myScore);
 }
 $("rankSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; rankMode = b.dataset.r; document.querySelectorAll("#rankSeg button").forEach(x => x.classList.toggle("on", x === b)); renderRank(); };
 
 /* arkadaşlar */
-const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;
+const refLink = () => `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${userId}`;   // bot adı sunucudan da gelir
 let friendsCache = null;
 async function renderFriends() {
-  $("refLink").textContent = refLink;
+  renderTeam();
+  $("refLink").textContent = refLink();
   $("refBig").textContent = t("refBig", { n: fmt(refReward(S)) });
   $("refDesc").textContent = t("refDesc", { m: fmt(ECON.REF_BONUS_NEW) });
   const tiers = TASKS.filter(x => x.ref);
@@ -1564,11 +1784,101 @@ async function renderFriends() {
   $("friendList").innerHTML = fl.length ? fl.map(f => `<div class="lb-row"><span class="rk">👤</span><span class="nm">${esc(f.name)}</span><span class="sc">${fmt(f.score)}</span></div>`).join("")
     : `<div class="empty">${t("noFriends")}</div>`;
 }
-$("copyRef").onclick = async () => { try { await navigator.clipboard.writeText(refLink); toast(t("copied")); } catch (e) { toast(refLink); } haptic(); };
+$("copyRef").onclick = async () => { try { await navigator.clipboard.writeText(refLink()); toast(t("copied")); } catch (e) { toast(refLink()); } haptic(); };
 $("shareRef").onclick = () => {
-  const url = "https://t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + encodeURIComponent(t("shareText"));
+  const url = "https://t.me/share/url?url=" + encodeURIComponent(refLink()) + "&text=" + encodeURIComponent(t("shareText"));
   if (inTelegram) tg.openTelegramLink(url); else window.open(url, "_blank");
 };
+
+/* takım */
+let teamCache = null;
+async function renderTeam(force) {
+  const el = $("teamPanel");
+  if (!SERVER) { el.innerHTML = `<h3>${t("tmTitle")}</h3><div class="empty">${t("tmLocal")}</div>`; return; }
+  if (force || !teamCache || Date.now() - teamCache.at > 30000) {
+    if (!teamCache) el.innerHTML = `<h3>${t("tmTitle")}</h3><div class="empty">${t("loadingShort")}</div>`;
+    try { const j = await api("/api/team", { op: "get" }); teamCache = { at: Date.now(), j }; }
+    catch (e) { if (!teamCache) { el.innerHTML = `<h3>${t("tmTitle")}</h3><div class="empty">${t("loadErr")}</div>`; return; } }
+  }
+  if (current === "friends") drawTeam(teamCache.j);
+}
+function drawTeam(j) {
+  const el = $("teamPanel"), tm = j.team;
+  if (!tm) {
+    el.innerHTML = `<h3>${t("tmTitle")}</h3><div class="li-s" style="font-size:12px">${t("tmIntro")}</div>
+      <div class="team-in"><input id="tmName" maxlength="20" autocomplete="off" placeholder="${esc(t("tmName"))}"><button class="btn btn-orange btn-sm" id="tmCreate">${t("tmCreate")} · <svg class="ico"><use href="#i-coin"/></svg>${fmt(teamCost(S))}</button></div>
+      <div class="team-in"><input id="tmCode" maxlength="8" autocomplete="off" placeholder="${esc(t("tmCode"))}" style="text-transform:uppercase"><button class="btn btn-teal btn-sm" id="tmJoin">${t("tmJoin")}</button></div>
+      <div class="note" style="margin:10px 0 0">${t("tmPrizeNote")}</div>`;
+    $("tmCreate").onclick = () => teamOp("create", { name: $("tmName").value });
+    $("tmJoin").onclick = () => teamOp("join", { code: $("tmCode").value });
+    return;
+  }
+  el.innerHTML = `<h3>${t("tmTitle")}</h3>
+    <div class="team-head"><div><div class="tn">${esc(tm.name)}</div><div class="li-s">${t("tmCodeLbl")}: <b class="tcode">${esc(tm.code)}</b></div></div>
+      <div class="tr"><span class="badge">${t("tmRank", { r: tm.rank || "–" })}</span><div class="tsc">${fmt(tm.score)}</div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn btn-orange btn-big" id="tmInvite" style="height:46px;font-size:14px">${t("tmInvite")}</button></div>
+    <div class="li-s" style="margin:10px 2px 4px">${t("tmMembers", { n: tm.members.length, m: tm.max })}</div>
+    ${tm.members.map(m => `<div class="lb-row"><span class="rk">${m.owner ? "👑" : "👤"}</span><span class="nm">${m.me ? `<b style="color:var(--gold)">${esc(m.name)} · ${t("you")}</b>` : esc(m.name)}</span><span class="sc">${fmt(m.score)}</span></div>`).join("")}
+    <div class="note" style="margin:10px 0 0">${t("tmPrizeNote")}</div>
+    <button class="tut-skip" id="tmLeave" style="display:block;margin:8px auto 0;background:none;border:none;color:var(--dim);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;text-decoration:underline">${t("tmLeave")}</button>`;
+  $("tmInvite").onclick = () => {
+    const link = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=team_${tm.code}`;
+    const url = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(t("tmShare", { team: tm.name }));
+    if (inTelegram) tg.openTelegramLink(url); else window.open(url, "_blank");
+  };
+  $("tmLeave").onclick = () => { const ok2 = ok => { if (ok) teamOp("leave"); }; if (inTelegram && tg.showConfirm) tg.showConfirm(t("tmLeaveConfirm"), ok2); else ok2(window.confirm(t("tmLeaveConfirm"))); };
+}
+async function teamOp(op, extra) {
+  const t0 = Date.now();
+  try {
+    const j = await api("/api/team", Object.assign({ op }, extra || {}));
+    if (!j.ok) { toast(t("tmErr_" + j.err)); sfx("error"); haptic("light"); return false; }
+    if (j.state) { adopt(j, t0); handleGranted(j.granted); }
+    teamCache = { at: Date.now(), j }; delete rankCache.teams;
+    if (op === "create") { toast(t("tmCreated")); sfx("up"); haptic("success"); }
+    else if (op === "join") { toast(t("tmJoined")); sfx("up"); haptic("success"); }
+    else if (op === "leave") toast(t("tmLeft"));
+    render(); if (current === "friends") drawTeam(j);
+    return true;
+  } catch (e) { toast(t("tmErr_server")); return false; }
+}
+function askJoinTeam(code) {
+  const ok2 = ok => { if (ok) teamOp("join", { code }).then(r => { if (r) go("friends"); }); };
+  if (inTelegram && tg.showConfirm) tg.showConfirm(t("tmJoinAsk", { code }), ok2); else ok2(window.confirm(t("tmJoinAsk", { code })));
+}
+
+/* şanslı vuruş (zamanlama oyunu) */
+let skRaf = 0;
+function openSkill() {
+  if (!S) return;
+  const left = skillLeft(S, now());
+  if (left <= 0) { toast(t("skNone", { p: passActive(S, now()) ? "" : t("skPassHint") })); sfx("error"); haptic("light"); return; }
+  const zw = 0.32, gw = 0.12, z0 = 0.04 + Math.random() * (0.92 - zw), g0 = z0 + (zw - gw) / 2;
+  $("modalBox").innerHTML = `<div class="sk-ico">🎯</div><h2 style="font-size:24px">${t("skT")}</h2><p style="font-size:13px">${t("skS")}</p>
+    <div class="meter"><div class="mz" style="left:${z0 * 100}%;width:${zw * 100}%"></div><div class="mg" style="left:${g0 * 100}%;width:${gw * 100}%"></div><div class="needle" id="needle"></div></div>
+    <div class="sk-res" id="skRes"></div><div class="note" id="skLeft">${t("skLeft", { n: left })}</div>
+    <button class="btn btn-green" id="skHit">${t("skHit")}</button><button class="tut-skip" id="skClose">${t("skClose")}</button>`;
+  $("modal").classList.add("on"); sfx("click"); haptic();
+  let ph = Math.random() * 6.28, last = performance.now(), pos = 0, stopped = false;
+  const spd = 3.0 + Math.random() * 0.7;
+  cancelAnimationFrame(skRaf);
+  const loop = tt => { if (stopped) return; ph += spd * Math.min(0.05, (tt - last) / 1000); last = tt; pos = (1 - Math.cos(ph)) / 2; const nd = $("needle"); if (nd) nd.style.left = (pos * 100) + "%"; skRaf = requestAnimationFrame(loop); };
+  skRaf = requestAnimationFrame(loop);
+  $("skClose").onclick = () => { stopped = true; cancelAnimationFrame(skRaf); $("modal").classList.remove("on"); setTimeout(checkLevelUp, 300); };
+  $("skHit").onclick = () => {
+    if (stopped) return;
+    stopped = true; cancelAnimationFrame(skRaf);
+    const r = pos >= g0 && pos <= g0 + gw ? "perfect" : pos >= z0 && pos <= z0 + zw ? "good" : "miss";
+    const res = act({ type: "skill", r }, true);
+    if (!res.ok) { $("modal").classList.remove("on"); toast(t("err_" + res.err)); return; }
+    $("skRes").className = "sk-res " + r; $("skRes").textContent = t("sk_" + r, { n: fmt(res.gain) });
+    sfx(r === "miss" ? "error" : r === "perfect" ? "crit" : "coin"); haptic(r === "miss" ? "light" : r === "perfect" ? "heavy" : "success");
+    const l2 = skillLeft(S, now()); $("skLeft").textContent = t("skLeft", { n: l2 });
+    const b = $("skHit"); b.textContent = l2 > 0 ? t("skAgain") + " (" + l2 + ")" : t("skDone");
+    setTimeout(() => { b.onclick = () => { if (l2 > 0) openSkill(); else { $("modal").classList.remove("on"); setTimeout(checkLevelUp, 300); } }; }, 350);
+  };
+}
+$("skillBtn").addEventListener("click", e => { e.stopPropagation(); openSkill(); });
 
 /* ayarlar */
 function renderSettings() {
@@ -1611,7 +1921,7 @@ function render() {
   renderPetrol();
   if (current === "tasks") renderTasks();
   if (current === "store") renderStore();
-  $("taskDot").classList.toggle("on", now() - S.lastDaily >= 864e5 || hasClaimable(visibleTasks()));
+  $("taskDot").classList.toggle("on", now() - S.lastDaily >= 864e5 || hasClaimable(visibleTasks()) || dqClaimable());
   $("friendDot").classList.toggle("on", hasClaimable(TASKS.filter(x => x.ref)));
   applySkin(); checkLevelUp();
 }
@@ -1756,7 +2066,7 @@ function startUI() {
   updateSky(); render(); requestAnimationFrame(anim);
   setInterval(() => {
     render();
-    if (current === "petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel && !$("tut").classList.contains("on") && barrelAllowed()) spawnBarrel();
+    if (current === "petrol" && !document.hidden && !barrelOn && Date.now() > nextBarrel && !$("tut").classList.contains("on") && !$("modal").classList.contains("on") && barrelAllowed()) spawnBarrel();
   }, 1000);
   setInterval(updateSky, 60000);
   if (SERVER) setInterval(() => { if (!document.hidden) sync(true); }, 60000);   // davet ödülleri, satın almalar için
@@ -1771,6 +2081,8 @@ async function boot() {
     if (local) { S = normalize(local, n0); startUI(); } else $("loading").classList.add("on");
     const ok = await fetchState();
     if (!ok && !S) S = normalize(newState(n0), n0);
+    const tmc = /^team_([A-Za-z0-9]{4,8})$/.exec((tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "");
+    if (ok && tmc && PREFS.tmAsked !== tmc[1]) { PREFS.tmAsked = tmc[1]; savePrefs(); setTimeout(() => askJoinTeam(tmc[1].toUpperCase()), 1500); }   // takım davet bağlantısıyla geldi
     $("loading").classList.remove("on");
     if (!ok) toast(t(serverStatus === "auth" ? "sessionExpired" : "offline"));
     if (!ok && serverStatus === "offline") setTimeout(function retry() { fetchState().then(r => { if (r) render(); else setTimeout(retry, 15000); }); }, 10000);
