@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Bereket Çiftliği</title>
+<title>Petrol Kralı</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,14 +303,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 .team-head .tr{margin-left:auto;text-align:right;flex-shrink:0}
 .team-head .tsc{font-size:16px;font-weight:900;color:var(--gold);margin-top:4px}
 .tcode{color:#ffe2b0;letter-spacing:1.5px}
-.drop{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c84c 55%,#b98536);border:1.5px solid #7a4a10;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;width:7px;height:11px}
-.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:skewX(-4deg)}50%{transform:skewX(4deg)}}
-.peck{transform-box:fill-box;transform-origin:30% 100%;animation:peck 2.6s ease-in-out infinite}
-@keyframes peck{0%,55%,100%{transform:rotate(0)}65%,80%{transform:rotate(26deg)}72%{transform:rotate(18deg)}}
-.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.8s ease-out infinite}
-@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.8}100%{transform:translate(-6px,-18px) scale(1.8);opacity:0}}
-.paused .puff{animation-play-state:paused;opacity:0}
 
 </style>
 </head>
@@ -324,14 +316,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
         <path d="M16 9.5v11M13 12.2c0-1.2 1.3-1.9 3-1.9s3 .7 3 1.8c0 2.6-6 1.5-6 4.4 0 1.2 1.4 2 3 2s3-.7 3-1.9" stroke="#8a4f0a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
       </symbol>
       <symbol id="i-oil" viewBox="0 0 32 32">
-        <path d="M16 29.5 C15.5 22 16 14 17.5 5" fill="none" stroke="#c9922e" stroke-width="2" stroke-linecap="round"/>
-        <g fill="#ffd25a" stroke="#8a5a12" stroke-width="1">
-          <ellipse cx="13.3" cy="22" rx="2.6" ry="4" transform="rotate(-28 13.3 22)"/><ellipse cx="19" cy="20.5" rx="2.6" ry="4" transform="rotate(28 19 20.5)"/>
-          <ellipse cx="13.8" cy="15.5" rx="2.5" ry="3.8" transform="rotate(-28 13.8 15.5)"/><ellipse cx="19.6" cy="14" rx="2.5" ry="3.8" transform="rotate(28 19.6 14)"/>
-          <ellipse cx="14.8" cy="9.3" rx="2.3" ry="3.5" transform="rotate(-24 14.8 9.3)"/><ellipse cx="20.2" cy="8" rx="2.3" ry="3.5" transform="rotate(30 20.2 8)"/>
-          <ellipse cx="17.8" cy="3.6" rx="2" ry="3" transform="rotate(8 17.8 3.6)"/>
-        </g>
-        <path d="M11 13 L6 7 M10.5 19.5 L5 14 M22.5 11.5 L27 5.5 M22.5 18 L28 12.5" stroke="#e6b445" stroke-width="1" stroke-linecap="round"/>
+        <path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3z" fill="#1a1a1a" stroke="#ffc94d" stroke-width="1.8"/>
+        <path d="M11 19c0 3 2 5 4.5 5.5" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-linecap="round"/>
       </symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc94d" stroke="#a8650f" stroke-width="1.2" stroke-linejoin="round"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="#ffd34d" stroke="#c98a0c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
@@ -342,35 +328,25 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
         <path d="M16 9c-3-6-9-5-8-1 .5 1.6 4 1.5 8 1zm0 0c3-6 9-5 8-1-.5 1.6-4 1.5-8 1z" fill="#e5484d" stroke="#8a1a1a" stroke-width="1.2"/>
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <linearGradient id="kOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".55" stop-color="#ffd84a"/><stop offset="1" stop-color="#f2a62a"/></linearGradient>
+      <linearGradient id="kOil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset=".55" stop-color="#121218"/><stop offset="1" stop-color="#000"/></linearGradient>
       <linearGradient id="kGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#ffc94d"/><stop offset="1" stop-color="#d98a1c"/></linearGradient>
-      <linearGradient id="kStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf86"/><stop offset="1" stop-color="#b98536"/></linearGradient>
       <symbol id="i-king" viewBox="170 40 300 520">
-        <!-- ayaklar -->
-        <g fill="#ff8a1f" stroke="#7a3a06" stroke-width="7" stroke-linejoin="round">
-          <path d="M276 512 L262 548 L248 552 M262 548 L272 556 M262 548 L282 552"/><path d="M364 512 L378 548 L392 552 M378 548 L368 556 M378 548 L358 552"/>
-        </g>
-        <!-- gövde -->
-        <ellipse cx="320" cy="402" rx="136" ry="128" fill="url(#kOil)" stroke="#7a4a06" stroke-width="20"/>
-        <ellipse cx="320" cy="402" rx="128" ry="120" fill="none" stroke="#fffbe0" stroke-width="6" opacity=".55"/>
-        <path d="M196 410 Q168 440 186 478 Q204 460 214 430 Z" fill="#ffc93a" stroke="#7a4a06" stroke-width="8" stroke-linejoin="round"/>
-        <path d="M444 410 Q472 440 454 478 Q436 460 426 430 Z" fill="#ffc93a" stroke="#7a4a06" stroke-width="8" stroke-linejoin="round"/>
-        <ellipse cx="270" cy="330" rx="40" ry="20" fill="#fff" opacity=".35" transform="rotate(-25 270 330)"/>
-        <!-- yüz -->
-        <ellipse cx="278" cy="392" rx="26" ry="31" fill="#fff"/><ellipse cx="362" cy="392" rx="26" ry="31" fill="#fff"/>
-        <circle cx="284" cy="398" r="15" fill="#1a1a1a"/><circle cx="368" cy="398" r="15" fill="#1a1a1a"/>
-        <circle cx="290" cy="390" r="6" fill="#fff"/><circle cx="374" cy="390" r="6" fill="#fff"/>
-        <path d="M296 432 L344 432 L320 462 Z" fill="#ff8a1f" stroke="#7a3a06" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M300 434 L340 434" stroke="#ffc070" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="240" cy="440" rx="18" ry="10" fill="#ff6a5a" opacity=".45"/><ellipse cx="400" cy="440" rx="18" ry="10" fill="#ff6a5a" opacity=".45"/>
-        <!-- hasır şapka -->
-        <g transform="rotate(-8 320 270)">
-          <ellipse cx="320" cy="282" rx="158" ry="34" fill="url(#kStraw)" stroke="#5a3a0e" stroke-width="10"/>
-          <path d="M240 282 C238 212 266 184 320 184 C374 184 402 212 400 282 Z" fill="url(#kStraw)" stroke="#5a3a0e" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M244 256 C290 272 350 272 396 256 L398 280 C350 296 290 296 242 280 Z" fill="#d6453a" stroke="#5a1a12" stroke-width="7" stroke-linejoin="round"/>
-          <g stroke="#9a6a24" stroke-width="3.5" opacity=".55" fill="none"><path d="M262 230 C300 222 340 222 380 230"/><path d="M256 204 C300 196 340 196 386 206"/><path d="M200 292 C260 306 380 306 440 292"/></g>
-          <path d="M376 256 C392 214 402 190 418 168" stroke="#c9922e" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <g fill="#ffd25a" stroke="#8a5a12" stroke-width="3"><ellipse cx="410" cy="184" rx="8" ry="13" transform="rotate(30 410 184)"/><ellipse cx="424" cy="172" rx="7" ry="12" transform="rotate(40 424 172)"/><ellipse cx="402" cy="202" rx="8" ry="13" transform="rotate(25 402 202)"/></g>
+        <path d="M320 150 C300 200 188 310 188 402 A132 132 0 0 0 452 402 C452 310 340 200 320 150Z" fill="url(#kOil)" stroke="#1a0e05" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M320 150 C300 200 188 310 188 402 A132 132 0 0 0 452 402 C452 310 340 200 320 150Z" fill="none" stroke="url(#kGold)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M232 370 C236 320 266 272 296 236" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="276" cy="398" rx="27" ry="33" fill="#fff"/><ellipse cx="364" cy="398" rx="27" ry="33" fill="#fff"/>
+        <circle cx="282" cy="404" r="15" fill="#1a1a1a"/><circle cx="370" cy="404" r="15" fill="#1a1a1a"/>
+        <circle cx="288" cy="396" r="6" fill="#fff"/><circle cx="376" cy="396" r="6" fill="#fff"/>
+        <path d="M248 356 Q272 344 298 354" fill="none" stroke="#ffc94d" stroke-width="8" stroke-linecap="round"/>
+        <path d="M342 354 Q368 344 392 356" fill="none" stroke="#ffc94d" stroke-width="8" stroke-linecap="round"/>
+        <path d="M282 458 Q320 494 358 458" fill="#7a1f1f" stroke="#ffc94d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="240" cy="448" rx="16" ry="9" fill="#ff6a5a" opacity=".45"/><ellipse cx="400" cy="448" rx="16" ry="9" fill="#ff6a5a" opacity=".45"/>
+        <g transform="rotate(-8 320 160)">
+          <path d="M228 196 L214 96 L268 138 L320 70 L372 138 L426 96 L412 196 Z" fill="url(#kGold)" stroke="#6a3a08" stroke-width="9" stroke-linejoin="round"/>
+          <rect x="222" y="180" width="196" height="30" rx="10" fill="url(#kGold)" stroke="#6a3a08" stroke-width="9"/>
+          <circle cx="214" cy="92" r="13" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/><circle cx="320" cy="64" r="15" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/><circle cx="426" cy="92" r="13" fill="#fff1a8" stroke="#6a3a08" stroke-width="6"/>
+          <circle cx="320" cy="150" r="17" fill="#e5484d" stroke="#6a3a08" stroke-width="5"/>
+          <circle cx="264" cy="164" r="10" fill="#2a8ae8" stroke="#6a3a08" stroke-width="4"/><circle cx="376" cy="164" r="10" fill="#2fc96f" stroke="#6a3a08" stroke-width="4"/>
         </g>
       </symbol>
     </defs>
@@ -417,96 +393,52 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
           <path id="gl2" d="M-10 240 Q90 234 180 239 T370 238" stroke="#3a2214"/>
         </g>
         <g id="rocks" fill="#2a170d"><ellipse cx="30" cy="230" rx="7" ry="3"/><ellipse cx="150" cy="248" rx="9" ry="3"/><ellipse cx="270" cy="232" rx="6" ry="2.5"/><ellipse cx="340" cy="250" rx="8" ry="3"/></g>
-        <defs>
-          <pattern id="grainPat" width="8" height="6" patternUnits="userSpaceOnUse">
-            <rect width="8" height="6" fill="#dca238"/>
-            <ellipse cx="2" cy="1.8" rx="1.6" ry="1" fill="#ffd970"/><ellipse cx="6" cy="4.4" rx="1.6" ry="1" fill="#ffe08a"/>
-            <circle cx="6.2" cy="1.2" r=".6" fill="#9a6a1c"/><circle cx="2.4" cy="5" r=".55" fill="#9a6a1c"/>
-          </pattern>
-          <pattern id="wheatPat" width="7" height="26" patternUnits="userSpaceOnUse">
-            <path d="M3.5 26 V9" stroke="#c9922e" stroke-width="1.2"/>
-            <ellipse cx="3.5" cy="6.5" rx="1.9" ry="4.6" fill="#f5c84c" stroke="#a87420" stroke-width=".6"/>
-            <path d="M3.5 2 V-1 M2 4 L.8 1 M5 4 L6.2 1" stroke="#e8b84a" stroke-width=".5"/>
-          </pattern>
-          <pattern id="wheatPatB" width="6" height="24" patternUnits="userSpaceOnUse">
-            <path d="M3 24 V8" stroke="#a87a2a" stroke-width="1"/>
-            <ellipse cx="3" cy="6" rx="1.7" ry="4.2" fill="#d9a63a" stroke="#8a5a18" stroke-width=".5"/>
-          </pattern>
-        </defs>
-        <!-- ahır -->
-        <g>
-          <rect x="12" y="150" width="76" height="56" class="skin-main" fill="#c23a3a" stroke="#4a1010" stroke-width="1.6"/>
-          <path d="M6 154 L20 132 L50 116 L80 132 L94 154 Z" fill="#5a3636" stroke="#2a1414" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M20 132 L50 116 L80 132" fill="none" stroke="#f4efe6" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M12 150 V206 M88 150 V206" stroke="#f4efe6" stroke-width="2.4"/>
-          <rect x="41" y="127" width="18" height="14" fill="#3a2418" stroke="#f4efe6" stroke-width="2"/>
-          <path d="M42 141 Q46 133 50 138 Q54 132 58 141 Z" fill="#f2c24a"/>
-          <rect x="31" y="170" width="38" height="36" fill="#9e2b2b" class="skin-main" stroke="#f4efe6" stroke-width="2.4"/>
-          <rect x="31" y="170" width="38" height="36" fill="#000" opacity=".15"/>
-          <path d="M31 170 L50 188 L69 170 M31 206 L50 188 L69 206 M50 170 V206" stroke="#f4efe6" stroke-width="2"/>
-          <path id="mSnow" style="display:none" d="M6 154 L20 132 L50 116 L80 132 L94 154 L90 154 L80 137 Q72 140 66 134 Q58 130 50 124 Q42 130 34 134 Q28 140 20 137 L10 154 Z" fill="#f4f9ff"/>
+        <g id="seaDeck" style="display:none">
+          <g fill="#3b4a5e" stroke="#1b2433" stroke-width="1.5"><rect x="24" y="214" width="10" height="50"/><rect x="104" y="214" width="10" height="50"/><rect x="194" y="214" width="10" height="50"/><rect x="284" y="214" width="10" height="50"/><rect x="336" y="214" width="10" height="50"/></g>
+          <g stroke="#2b3646" stroke-width="3"><line x1="29" y1="222" x2="109" y2="252"/><line x1="109" y1="222" x2="29" y2="252"/><line x1="199" y1="222" x2="289" y2="252"/><line x1="289" y1="222" x2="199" y2="252"/></g>
+          <rect x="8" y="208" width="346" height="9" rx="2" fill="#5b6b80" stroke="#e9a52b" stroke-width="1.5"/>
         </g>
-        <!-- yel değirmeni -->
-        <g>
-          <path d="M110 206 L121 112 L139 112 L150 206 Z" fill="#efe6d8" stroke="#6a5a48" stroke-width="1.6" stroke-linejoin="round"/>
-          <g stroke="#cbbca6" stroke-width="1"><path d="M114 182 H146 M117 158 H143 M119 136 H141"/></g>
-          <path d="M124 206 V194 Q130 186 136 194 V206 Z" fill="#6b4a32" stroke="#3e230d" stroke-width="1.2"/>
-          <rect x="126.5" y="146" width="7" height="9" rx="3.5" fill="#3a4a66" stroke="#6a5a48" stroke-width="1"/>
-          <path d="M115 114 L130 97 L145 114 Z" class="skin-main" fill="#c23a3a" stroke="#4a1010" stroke-width="1.6" stroke-linejoin="round"/>
-          <path id="mSnow2" style="display:none" d="M115 114 L130 97 L145 114 L141 114 Q135 108 130 104 Q125 108 119 114 Z" fill="#f4f9ff"/>
-          <g id="blades">
-            <g><line x1="130" y1="106" x2="130" y2="62" stroke="#5a4a38" stroke-width="2.2"/><rect x="131.5" y="64" width="9" height="34" fill="#f8f2e6" stroke="#6a5a48" stroke-width="1"/><path d="M131.5 75 H140.5 M131.5 86 H140.5 M136 64 V98" stroke="#b9a88e" stroke-width=".8"/></g>
-            <g transform="rotate(90 130 106)"><line x1="130" y1="106" x2="130" y2="62" stroke="#5a4a38" stroke-width="2.2"/><rect x="131.5" y="64" width="9" height="34" fill="#f8f2e6" stroke="#6a5a48" stroke-width="1"/><path d="M131.5 75 H140.5 M131.5 86 H140.5 M136 64 V98" stroke="#b9a88e" stroke-width=".8"/></g>
-            <g transform="rotate(180 130 106)"><line x1="130" y1="106" x2="130" y2="62" stroke="#5a4a38" stroke-width="2.2"/><rect x="131.5" y="64" width="9" height="34" fill="#f8f2e6" stroke="#6a5a48" stroke-width="1"/><path d="M131.5 75 H140.5 M131.5 86 H140.5 M136 64 V98" stroke="#b9a88e" stroke-width=".8"/></g>
-            <g transform="rotate(270 130 106)"><line x1="130" y1="106" x2="130" y2="62" stroke="#5a4a38" stroke-width="2.2"/><rect x="131.5" y="64" width="9" height="34" fill="#f8f2e6" stroke="#6a5a48" stroke-width="1"/><path d="M131.5 75 H140.5 M131.5 86 H140.5 M136 64 V98" stroke="#b9a88e" stroke-width=".8"/></g>
+        <g id="derrick">
+          <g stroke="#c2493c" stroke-width="3" stroke-linecap="round" fill="none"><line x1="30" y1="204" x2="52" y2="78"/><line x1="86" y1="204" x2="64" y2="78"/></g>
+          <g stroke="#9a3830" stroke-width="1.6" fill="none">
+            <line x1="34" y1="180" x2="82" y2="180"/><line x1="38" y1="155" x2="78" y2="155"/><line x1="43" y1="130" x2="73" y2="130"/><line x1="47" y1="105" x2="69" y2="105"/>
+            <line x1="34" y1="180" x2="78" y2="155"/><line x1="82" y1="180" x2="38" y2="155"/><line x1="38" y1="155" x2="73" y2="130"/><line x1="78" y1="155" x2="43" y2="130"/>
+            <line x1="43" y1="130" x2="69" y2="105"/><line x1="73" y1="130" x2="47" y2="105"/><line x1="47" y1="105" x2="64" y2="80"/><line x1="69" y1="105" x2="52" y2="80"/>
           </g>
-          <circle cx="130" cy="106" r="4.2" class="skin-base" fill="#e9a52b" stroke="#6a3a08" stroke-width="1.4"/>
+          <rect x="48" y="72" width="20" height="7" rx="2" fill="#e05a47" stroke="#7a2018"/>
+          <circle cx="58" cy="67" r="4" fill="#ff5a4a" class="lamp"/><circle cx="58" cy="67" r="9" fill="#ff5a4a" opacity=".25" class="lamp"/>
+          <rect x="22" y="202" width="72" height="7" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
         </g>
-        <!-- çit ve tavuklar -->
-        <g fill="#f4efe6" stroke="#8a7a66" stroke-width=".8">
-          <rect x="2" y="198" width="3.5" height="16"/><rect x="18" y="198" width="3.5" height="16"/><rect x="80" y="198" width="3.5" height="16"/><rect x="96" y="198" width="3.5" height="16"/>
-          <rect x="0" y="201.5" width="30" height="3"/><rect x="0" y="208" width="30" height="3"/><rect x="76" y="201.5" width="28" height="3"/><rect x="76" y="208" width="28" height="3"/>
+        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#4b5c78" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <path d="M293 205 L293 214 L326 214 L326 208" stroke="#1a1a1a" stroke-width="2" fill="none" class="flow"/>
+        <g id="pumpjack">
+          <rect x="120" y="203" width="185" height="8" rx="2" class="skin-base" fill="#e9a52b" stroke="#7a4a0f"/>
+          <rect x="136" y="178" width="34" height="26" rx="4" fill="url(#steel)" stroke="#11182a" stroke-width="1.5"/>
+          <circle cx="153" cy="186" r="5" fill="#1a2234" stroke="#e9a52b" stroke-width="1.5"/>
+          <g id="crank"><path d="M153 186 L136 196 A22 22 0 0 0 148 207 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.5"/><line x1="153" y1="186" x2="170" y2="176" stroke="#8a97ad" stroke-width="4" stroke-linecap="round"/></g>
+          <line id="pitman" x1="0" y1="0" x2="0" y2="0" stroke="#aeb9cc" stroke-width="3.5" stroke-linecap="round"/>
+          <g stroke="url(#steel)" stroke-width="5" stroke-linecap="round"><line x1="200" y1="204" x2="222" y2="128"/><line x1="244" y1="204" x2="222" y2="128"/></g>
+          <line x1="207" y1="178" x2="237" y2="178" stroke="#3a4a66" stroke-width="3"/>
+          <g id="beam">
+            <rect x="158" y="121" width="130" height="12" rx="4" fill="#2c3a55" stroke="#e9a52b" stroke-width="2"/>
+            <line x1="166" y1="127" x2="280" y2="127" stroke="#e9a52b" stroke-width="1" opacity=".5"/>
+            <path d="M284 112 Q304 116 304 136 Q304 156 290 160 L284 160 Z" class="skin-main" fill="#c23a3a" stroke="#5a1414" stroke-width="1.8"/>
+            <path d="M289 120 Q299 124 299 136 Q299 148 291 152" fill="none" stroke="#ff8a6a" stroke-width="1.4" opacity=".7"/>
+            <rect x="160" y="133" width="8" height="8" rx="2" fill="#8a97ad"/>
+          </g>
+          <circle cx="222" cy="127" r="7" fill="#1a2234" stroke="#e9a52b" stroke-width="2.5"/><circle cx="222" cy="127" r="2.5" fill="#ffd76a"/>
+          <line id="bridle" x1="302" y1="150" x2="293" y2="185" stroke="#cfd6e2" stroke-width="1.6"/>
+          <line id="rod" x1="293" y1="170" x2="293" y2="205" stroke="#e7ecf3" stroke-width="2.6"/>
+          <rect x="286" y="196" width="14" height="9" rx="2" fill="#4b5c78" stroke="#11182a"/>
+          <rect x="283" y="192" width="20" height="5" rx="1.5" fill="#e9a52b" stroke="#7a4a0f"/>
         </g>
-        <g class="peck"><ellipse cx="108" cy="214" rx="5.5" ry="4.2" fill="#fbf7ef" stroke="#8a7a66" stroke-width=".8"/><circle cx="113" cy="209.5" r="2.6" fill="#fbf7ef" stroke="#8a7a66" stroke-width=".8"/><path d="M112 206.8 q1 -1.8 2.2 0" fill="#e5484d"/><path d="M115.4 209.5 l2.2 .8 -2.2 .8z" fill="#ff8a1f"/></g>
-        <g class="peck" style="animation-delay:-1.3s"><ellipse cx="92" cy="220" rx="5" ry="3.8" fill="#c98a4a" stroke="#6a4a24" stroke-width=".8"/><circle cx="96.5" cy="216" r="2.4" fill="#c98a4a" stroke="#6a4a24" stroke-width=".8"/><path d="M95.6 213.5 q1 -1.6 2 0" fill="#e5484d"/><path d="M98.7 216 l2 .7 -2 .7z" fill="#ff8a1f"/></g>
-        <!-- tarla -->
-        <path id="soil" d="M148 194 L304 194 L304 214 L148 214 Z" fill="#7a5230"/>
-        <rect id="wheatBack" class="sway" x="150" y="176" width="154" height="24" fill="url(#wheatPatB)"/>
-        <g id="sunBack" style="display:none">
-          <g stroke="#3d7a2e" stroke-width="1.6"><path d="M160 204 V176 M184 204 V172 M208 204 V178 M232 204 V171 M256 204 V176 M280 204 V173"/></g>
-          <g fill="#5a9a3a"><ellipse cx="157" cy="190" rx="4" ry="2" transform="rotate(-30 157 190)"/><ellipse cx="187" cy="186" rx="4" ry="2" transform="rotate(30 187 186)"/><ellipse cx="205" cy="192" rx="4" ry="2" transform="rotate(-30 205 192)"/><ellipse cx="235" cy="185" rx="4" ry="2" transform="rotate(30 235 185)"/><ellipse cx="253" cy="190" rx="4" ry="2" transform="rotate(-30 253 190)"/><ellipse cx="283" cy="187" rx="4" ry="2" transform="rotate(30 283 187)"/></g>
-          <g class="sway"><g fill="#ffcc22" stroke="#c98a12" stroke-width=".8"><circle cx="160" cy="174" r="7"/><circle cx="184" cy="170" r="7.5"/><circle cx="208" cy="176" r="6.5"/><circle cx="232" cy="169" r="7.5"/><circle cx="256" cy="174" r="7"/><circle cx="280" cy="171" r="7"/></g>
-          <g fill="#6a3a12"><circle cx="160" cy="174" r="3.4"/><circle cx="184" cy="170" r="3.6"/><circle cx="208" cy="176" r="3.2"/><circle cx="232" cy="169" r="3.6"/><circle cx="256" cy="174" r="3.4"/><circle cx="280" cy="171" r="3.4"/></g></g>
-        </g>
-        <g id="ghouse" style="display:none">
-          <g fill="rgba(225,242,255,.42)" stroke="#eef7ff" stroke-width="1.4"><path d="M152 206 Q152 168 189 166 Q226 168 226 206 Z"/><path d="M230 206 Q230 168 266 166 Q302 168 302 206 Z"/></g>
-          <g stroke="#cfe2f2" stroke-width=".8" fill="none"><path d="M170 206 Q171 174 189 172 Q207 174 208 206 M248 206 Q249 174 266 172 Q283 174 284 206"/></g>
-          <g fill="#3f9a4a"><circle cx="164" cy="200" r="3.4"/><circle cx="176" cy="198" r="3.8"/><circle cx="189" cy="200" r="3.4"/><circle cx="202" cy="198" r="3.8"/><circle cx="214" cy="200" r="3.4"/><circle cx="242" cy="200" r="3.4"/><circle cx="255" cy="198" r="3.8"/><circle cx="268" cy="200" r="3.4"/><circle cx="281" cy="198" r="3.8"/><circle cx="293" cy="200" r="3.4"/></g>
-          <g fill="#e5484d"><circle cx="176" cy="196" r="1.2"/><circle cx="202" cy="196" r="1.2"/><circle cx="255" cy="196" r="1.2"/><circle cx="281" cy="196" r="1.2"/></g>
-        </g>
-        <!-- traktör -->
-        <g id="tractor" transform="translate(154 181)">
-          <rect x="29.5" y="-5" width="2.6" height="12" fill="#3a3a3a"/>
-          <g fill="#bdb6ad"><circle class="puff" cx="31" cy="-7" r="2.6"/><circle class="puff" cx="31" cy="-7" r="2.2" style="animation-delay:-.6s"/><circle class="puff" cx="31" cy="-7" r="2" style="animation-delay:-1.2s"/></g>
-          <path d="M17 5 L43 6 Q46 6.4 46 9 L46 17 L17 17 Z" class="skin-main" fill="#c23a3a" stroke="#4a1010" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M44.5 9 V15" stroke="#4a1010" stroke-width="1"/><rect x="20" y="8" width="16" height="2" rx="1" fill="#fff" opacity=".25"/>
-          <rect x="2.5" y="-9" width="16" height="20" fill="rgba(170,215,255,.55)" stroke="#33363d" stroke-width="2"/>
-          <rect x="0" y="-12" width="21" height="3.4" rx="1" fill="#33363d"/>
-          <path d="M0 12 Q11 -1 22 12" fill="none" class="skin-main" stroke="#c23a3a" stroke-width="3"/>
-          <g id="tw1"><circle cx="11" cy="17.5" r="9.2" fill="#26282c" stroke="#4d5058" stroke-width="2.2" stroke-dasharray="2.6 1.6"/><circle cx="11" cy="17.5" r="4.2" class="skin-base" fill="#e9a52b" stroke="#6a3a08" stroke-width="1"/><circle cx="11" cy="14.6" r="1" fill="#6a3a08"/></g>
-          <g id="tw2"><circle cx="38" cy="20.5" r="6.2" fill="#26282c" stroke="#4d5058" stroke-width="1.8" stroke-dasharray="2 1.4"/><circle cx="38" cy="20.5" r="2.8" class="skin-base" fill="#e9a52b" stroke="#6a3a08" stroke-width=".8"/><circle cx="38" cy="18.6" r=".8" fill="#6a3a08"/></g>
-        </g>
-        <rect id="wheatFront" class="sway" style="animation-delay:-1.4s" x="146" y="196" width="160" height="22" fill="url(#wheatPat)"/>
-        <g id="sunFront" style="display:none" fill="#4f8f34"><ellipse cx="160" cy="210" rx="14" ry="6"/><ellipse cx="186" cy="212" rx="14" ry="6"/><ellipse cx="212" cy="210" rx="14" ry="6"/><ellipse cx="238" cy="212" rx="14" ry="6"/><ellipse cx="264" cy="210" rx="14" ry="6"/><ellipse cx="290" cy="212" rx="14" ry="6"/></g>
-        <!-- tahıl silosu -->
         <g id="tank">
-          <path d="M306 134 Q326 110 346 134 Z" class="skin-base" fill="#e9a52b" stroke="#6a3a08" stroke-width="1.4"/>
-          <rect id="tankFrame" x="306" y="132" width="40" height="76" rx="6" fill="#aeb8c8" stroke="#e9a52b" stroke-width="2.2"/>
-          <g clip-path="url(#tankClip)"><rect id="tankFill" x="306" y="208" width="40" height="0" fill="url(#grainPat)"/><rect id="tankSurf" x="306" y="207" width="40" height="2" fill="#fff1a8" opacity=".95"/></g>
-          <g stroke="#6a7a92" stroke-width="1.2" opacity=".55"><line x1="306" y1="151" x2="346" y2="151"/><line x1="306" y1="170" x2="346" y2="170"/><line x1="306" y1="189" x2="346" y2="189"/></g>
-          <path d="M340 136 V206 M344 136 V206 M340 144 H344 M340 154 H344 M340 164 H344 M340 174 H344 M340 184 H344 M340 194 H344" stroke="#5a6a86" stroke-width="1"/>
-          <rect x="311" y="138" width="4" height="64" rx="2" fill="#fff" opacity=".18"/>
-          <text id="tankLabel" x="324" y="172" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" font-family="Rubik,sans-serif">0%</text>
+          <rect id="tankFrame" x="306" y="132" width="40" height="76" rx="6" fill="#33405a" stroke="#e9a52b" stroke-width="2.2"/>
+          <g clip-path="url(#tankClip)"><rect id="tankFill" x="306" y="208" width="40" height="0" fill="url(#oilFill)"/><rect id="tankSurf" x="306" y="207" width="40" height="2" fill="#6b4f22" opacity=".9"/></g>
+          <g stroke="#e9a52b" stroke-width="1" opacity=".6"><line x1="341" y1="145" x2="345" y2="145"/><line x1="341" y1="164" x2="345" y2="164"/><line x1="341" y1="183" x2="345" y2="183"/></g>
+          <rect x="304" y="128" width="44" height="6" rx="2" fill="#e9a52b" stroke="#7a4a0f"/>
+          <rect x="311" y="138" width="4" height="64" rx="2" fill="#fff" opacity=".08"/>
+          <text id="tankLabel" x="326" y="172" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" font-family="Rubik,sans-serif">0%</text>
         </g>
         <g id="snow" fill="#fff" style="display:none"></g>
       </svg>
@@ -520,12 +452,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
       </div>
       <div class="energy"><div class="en-top"><span id="enLbl"></span><b id="enTxt">100/100</b></div><div class="en-bar"><i id="enFill"></i></div></div>
       <div class="barrel" id="barrel"><svg viewBox="0 0 44 52" width="44" height="52">
-        <defs><radialGradient id="eggG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff8c8"/><stop offset=".45" stop-color="#ffcc3a"/><stop offset="1" stop-color="#c27a10"/></radialGradient></defs>
-        <ellipse cx="22" cy="49" rx="13" ry="3" fill="rgba(0,0,0,.35)"/>
-        <path d="M22 4 C33 4 39 20 39 30 C39 40 31.5 46 22 46 C12.5 46 5 40 5 30 C5 20 11 4 22 4 Z" fill="url(#eggG)" stroke="#7a4a06" stroke-width="2"/>
-        <ellipse cx="15.5" cy="17" rx="4" ry="6.5" fill="#fff" opacity=".6" transform="rotate(20 15.5 17)"/>
-        <path d="M36 3 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fff"/>
-        <path d="M7 36 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#fff" opacity=".85"/>
+        <ellipse cx="22" cy="49" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
+        <rect x="6" y="6" width="32" height="42" rx="6" fill="#2f6fd4" stroke="#0f2f6a" stroke-width="2"/>
+        <rect x="6" y="14" width="32" height="3" fill="#ffc94d"/><rect x="6" y="37" width="32" height="3" fill="#ffc94d"/>
+        <ellipse cx="22" cy="7" rx="16" ry="3.5" fill="#4a8ae8" stroke="#0f2f6a" stroke-width="2"/>
+        <path d="M22 20s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9z" fill="#111" stroke="#ffc94d" stroke-width="1.2"/>
       </svg></div>
     </div>
 
@@ -1032,10 +963,10 @@ function apply(S, a, now, opts) {
    ========================================================= */
 const CLIENT_VERSION = "13";
 const CONFIG = {
-  API_URL: "https://bereket-ciftligi.mustafaaunver.workers.dev",   // Cloudflare Worker adresi
-  BOT_USERNAME: "",                  // boş kalabilir: sunucu botun adını kendisi söyler
-  CHANNEL_URL: "",                   // boşsa kanal adı sunucudan (CHANNEL ayarı) gelir
-  STORAGE_KEY: "ciftlik_save_v1",
+  API_URL: "https://petrol-krali.mustafaaunver.workers.dev",                       // Cloudflare Worker adresin, örn: "https://petrol-krali.ADIN.workers.dev"  (boşsa oyun sunucusuz çalışır)
+  BOT_USERNAME: "PetrolKraliTR_bot", // botunun kullanıcı adı
+  CHANNEL_URL: "",                   // duyuru kanalın, örn: "https://t.me/petrolkralikanal"  (boşsa kanal görevi gizlenir)
+  STORAGE_KEY: "petrol_save_v2",
 };
 
 /* ---------------- dil ---------------- */
@@ -1198,76 +1129,6 @@ Object.assign(I18N.en, {
   tprizeBonus:"👥 Your team finished #{r} last week! Prize: +{n} gold",
 });
 
-/* Bereket Çiftliği metinleri: ortak metinlerin üstüne yazılır */
-Object.assign(I18N.tr, {
-  oil:"BUĞDAY", navOil:"ÇİFTLİK",
-  tapHint:"🌾 DOKUN VE HASAT ET · +{v} / dokunuş", sellSub:"{a} buğday → {b} altın", upgradeSub:"Çiftliğini büyüt",
-  task_first:["İlk hasat","Çiftliği bir kez çalıştır"], task_tap100:["Çalışkan Çiftçi","Tarlaya 100 kez dokun"], task_barrel3:["Yumurta Avcısı","Düşen 3 altın yumurtayı yakala"],
-  task_sell500:["Pazarcı","Toplam 500 buğday sat"], task_sell5k:["Buğday Baronu","Toplam 5.000 buğday sat"], task_tap1000:["Nasırlı Eller","Tarlaya 1.000 kez dokun"],
-  task_sea:["Güneş Bahçıvanı","Ayçiçeği vadisini aç"], task_ref10:["Köy Kooperatifi","10 arkadaş davet et"],
-  emptyRank:"Bu hafta henüz kimse buğday satmadı. İlk sen ol!",
-  noFriends:"Henüz kimseyi davet etmedin.<br>Bağlantını paylaş, birlikte hasat edelim!",
-  shareText:"Benimle çiftlik kur! 🌾 Bu bağlantıyla girersen hediye altınla başlarsın.",
-  hFields:"TARLALAR", hSkins:"ÇİFTLİK GÖRÜNÜMÜ",
-  passTitle:"Bereket Pass", passSub:"Bereketli hasat, daha hızlı büyü", passTag:"🌾 BEREKET PASS",
-  passB2:"Çiftlik kendi kendine yeniden başlar", passB4:"Günde 2 kat altın yumurta",
-  starterB1:"3 gün Bereket Pass", granted_starter:"🎁 Başlangıç paketi açıldı! +{n} altın, 3 gün Bereket Pass ve Enerji Fırtınası!",
-  granted_pass30:"🌾 30 günlük Bereket Pass aktif!", granted_pass:"🌾 Bereket Pass aktif! 7 gün boyunca güçlüsün.",
-  prem_turbo:["Turbo Traktör","Kalıcı: çiftlik üretimi +%8"], prem_diamond:["Elmas Tırpan","Kalıcı: dokunuş başına buğday +%25"], prem_bigtank:["Dev Silo","Kalıcı: döngü ve silo +2 saat"],
-  up_motor:"Sulama Sistemi", up_drill:"Traktör", up_refine:"Yel Değirmeni", up_rig:"Biçerdöver", up_hands:"Keskin Tırpan", up_tank:"Enerji Deposu",
-  upTap:"Dokunuş başına +1 buğday",
-  field_desert:["Ova Tarlası","Her şeyin başladığı yer"], field_sea:["Ayçiçeği Vadisi","Güneşe dönen altın tarlalar"], field_arctic:["Kış Serası","Karın ortasında bereket"],
-  boostS:"Çiftliğin iki kat hızlı çalışır", skin_ocean:"Mavi Ahır", skin_gold:"Altın Ahır",
-  err_running:"Çiftlik zaten çalışıyor.", err_tankFull:"Silo dolu! Önce buğdayını sat.", tankFullBar:"⚠ SİLO DOLU · SAT!",
-  tankFullToast:"🌾 Silo doldu! Çiftlik durdu, sat ki çalışmaya devam etsin.", tankFullTap:"Silo dolu!", err_nothingToSell:"Satacak buğday yok. Biraz bekle!",
-  started:"Çiftlik çalışıyor! 12 saat boyunca buğday hasat edecek.", barrelCaught:"Altın yumurta yakalandı! +{n} altın", crit:"BEREKET!",
-  granted_gold:"👑 Altın ahır görünümü senin!",
-  lvInfo:"Seviye {l} · {x} / {n} XP — buğday sattıkça XP kazanırsın.", luUnlock:"Yeni tarla açılabilir: {f}",
-  tut1:"Merhaba, ben Cıvıl! 🐣 Sana çiftçiliği kısaca öğreteyim.", tut2:"BAŞLAT'a bas: çiftliğin 12 saat boyunca kendi kendine buğday hasat eder.",
-  tut3:"Tarlaya dokun! Her dokunuş buğday getirir, enerji zamanla dolar. Bazen bereket yağar! 💥",
-  tut4:"Buğday fiyatı 5 dakikada bir değişir. Fiyat yüksekken SAT, daha çok altın kazan! 📈",
-  tut5:"Altınla çiftliğini geliştir, yeni tarlalar aç. Gökten düşen altın yumurtaları yakalamayı unutma! 🥚",
-  loading:"Çiftlik hazırlanıyor…",
-});
-Object.assign(I18N.en, {
-  oil:"WHEAT", navOil:"FARM",
-  tapHint:"🌾 TAP TO HARVEST · +{v} / tap", sellSub:"{a} wheat → {b} gold", upgradeSub:"Grow your farm",
-  task_first:["First harvest","Start your farm once"], task_tap100:["Hard Worker","Tap the field 100 times"], task_barrel3:["Egg Hunter","Catch 3 falling golden eggs"],
-  task_sell500:["Market Seller","Sell 500 wheat in total"], task_sell5k:["Wheat Baron","Sell 5,000 wheat in total"], task_tap1000:["Calloused Hands","Tap the field 1,000 times"],
-  task_sea:["Sun Gardener","Unlock the sunflower valley"], task_ref10:["Village Co-op","Invite 10 friends"],
-  emptyRank:"No one has sold wheat this week yet. Be the first!",
-  noFriends:"You haven't invited anyone yet.<br>Share your link and harvest together!",
-  shareText:"Build a farm with me! 🌾 Join with this link and start with bonus gold.",
-  hFields:"FIELDS", hSkins:"FARM SKINS",
-  passTitle:"Harvest Pass", passSub:"Bountiful harvest, grow faster", passTag:"🌾 HARVEST PASS",
-  passB2:"Farm restarts by itself", passB4:"Double golden eggs per day",
-  starterB1:"3-day Harvest Pass", granted_starter:"🎁 Starter pack opened! +{n} gold, 3-day Harvest Pass and Energy Storm!",
-  granted_pass30:"🌾 30-day Harvest Pass active!", granted_pass:"🌾 Harvest Pass active! You're powered up for 7 days.",
-  prem_turbo:["Turbo Tractor","Permanent: farm production +8%"], prem_diamond:["Diamond Scythe","Permanent: wheat per tap +25%"], prem_bigtank:["Giant Silo","Permanent: cycle and silo +2 hours"],
-  up_motor:"Irrigation", up_drill:"Tractor", up_refine:"Windmill", up_rig:"Combine Harvester", up_hands:"Sharp Scythe", up_tank:"Energy Tank",
-  upTap:"+1 wheat per tap",
-  field_desert:["Golden Plains","Where it all began"], field_sea:["Sunflower Valley","Fields that follow the sun"], field_arctic:["Winter Greenhouse","A harvest in the snow"],
-  boostS:"Your farm works twice as fast", skin_ocean:"Blue Barn", skin_gold:"Golden Barn",
-  err_running:"The farm is already running.", err_tankFull:"Silo is full! Sell your wheat first.", tankFullBar:"⚠ SILO FULL · SELL!",
-  tankFullToast:"🌾 Silo full! The farm stopped, sell to keep it running.", tankFullTap:"Silo full!", err_nothingToSell:"No wheat to sell yet. Wait a bit!",
-  started:"Farm running! It will harvest wheat for 12 hours.", barrelCaught:"Golden egg caught! +{n} gold", crit:"BUMPER CROP!",
-  granted_gold:"👑 The golden barn skin is yours!",
-  lvInfo:"Level {l} · {x} / {n} XP — sell wheat to earn XP.", luUnlock:"New field available: {f}",
-  tut1:"Hi, I'm Chirpy! 🐣 Let me teach you farming.", tut2:"Tap START: your farm harvests wheat by itself for 12 hours.",
-  tut3:"Tap the field! Every tap brings wheat and energy refills over time. Sometimes you get a bumper crop! 💥",
-  tut4:"The wheat price changes every 5 minutes. SELL when it's high to earn more gold! 📈",
-  tut5:"Upgrade with gold and unlock new fields. Don't miss the golden eggs falling from the sky! 🥚",
-  loading:"Preparing your farm…",
-});
-Object.assign(I18N.tr, {
-  ev_rain:"🥚 YUMURTA YAĞMURU", evStart_rain:"🥚 Yumurta yağmuru! 10 dakika boyunca gökten sık sık altın yumurta düşecek!", wkToast:"🎉 Hafta sonu! Günlük ödül ve altın yumurtalar ×2, etkinlikler daha sık!",
-  dq_barrels:"{n} altın yumurta yakala", dqi_barrels:"🥚", dq_crits:"{n} kez bereket yakala", dqi_crits:"🌾",
-});
-Object.assign(I18N.en, {
-  ev_rain:"🥚 EGG RAIN", evStart_rain:"🥚 Egg rain! Golden eggs will fall often for 10 minutes!", wkToast:"🎉 It's the weekend! Daily reward and golden eggs ×2, events more often!",
-  dq_barrels:"Catch {n} golden eggs", dqi_barrels:"🥚", dq_crits:"Hit {n} bumper crops", dqi_crits:"🌾",
-});
-
 
 /* ---------------- Telegram ---------------- */
 const tg = (window.Telegram && window.Telegram.WebApp) || null;
@@ -1300,8 +1161,8 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
-const PREFS = Object.assign({ sound: true, ambient: true, haptic: true, lang: null, seenLevel: 0, visitedChannel: false }, LS.get("ciftlik_prefs_" + userId, {}));
-const savePrefs = () => LS.set("ciftlik_prefs_" + userId, PREFS);
+const PREFS = Object.assign({ sound: true, ambient: true, haptic: true, lang: null, seenLevel: 0, visitedChannel: false }, LS.get("petrol_prefs_" + userId, {}));
+const savePrefs = () => LS.set("petrol_prefs_" + userId, PREFS);
 let LANG = PREFS.lang || (String((tgUser && tgUser.language_code) || navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
 function t(k, vars) {
   let s = I18N[LANG][k]; if (s === undefined) s = I18N.tr[k]; if (s === undefined) return k;
@@ -1375,9 +1236,9 @@ function audioApplyPrefs() {
 }
 function audioTheme(theme, night) {
   AU.theme = theme; AU.night = night; if (!AU.ctx) return; const t0 = AU.ctx.currentTime;
-  const f = theme === "arctic" ? 900 : 520, w = theme === "arctic" ? 0.15 : 0.07;
+  const f = theme === "arctic" ? 900 : theme === "sea" ? 320 : 420, w = theme === "arctic" ? 0.16 : theme === "sea" ? 0.05 : 0.10;
   AU.windF.frequency.setTargetAtTime(f, t0, 1.5); AU.wind.gain.setTargetAtTime(w, t0, 1.5);
-  AU.sea.gain.setTargetAtTime(0, t0, 1.5);
+  AU.sea.gain.setTargetAtTime(theme === "sea" ? 0.5 : 0, t0, 1.5);
 }
 /* tek bir ton: frekans, başlangıç, süre, dalga tipi, ses, bitiş frekansı */
 function tone(f, t0, dur, type, vol, f2, dest) {
@@ -1397,7 +1258,7 @@ function sfx(kind) {
   try {
     const t = AU.ctx.currentTime + 0.01, r = Math.random();
     switch (kind) {
-      case "tap":   hiss(t, 0.07, "highpass", 2800 + r * 600, 0.07, 5200); tone(540 + r * 90, t, 0.06, "triangle", 0.07, 320); break;   // başak hışırtısı      // yumuşak "tok"
+      case "tap":   tone(150 + r * 40, t, 0.09, "sine", 0.22, 70); hiss(t, 0.04, "lowpass", 1400, 0.08); break;      // yumuşak "tok"
       case "coin":  tone(1318, t, 0.12, "sine", 0.10); tone(1760, t + 0.07, 0.35, "sine", 0.10); tone(3520, t + 0.07, 0.15, "sine", 0.02); break;
       case "up":    [392, 523, 659].forEach((f, i) => tone(f, t + i * 0.07, 0.22, "triangle", 0.08)); break;
       case "level": [523, 659, 784, 1046].forEach((f, i) => { tone(f, t + i * 0.09, 0.4, "sine", 0.09); tone(f * 2, t + i * 0.09, 0.2, "sine", 0.02); }); hiss(t + 0.3, 0.6, "highpass", 6000, 0.03); break;
@@ -1409,34 +1270,30 @@ function sfx(kind) {
     }
   } catch (e) {}
 }
-/* çiftlik: traktör motorunun "pıt pıt"ı ve yel değirmeninin tahta gıcırtısı */
+/* pompa her tur attığında hafif bir "güm" ve metal tıkırtısı */
 function pumpThump(speed) {
   if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running") return;
   try {
     const t = AU.ctx.currentTime + 0.01, v = Math.min(1, speed / 3);
-    for (let k = 0; k < 2; k++) { tone(92, t + k * 0.11, 0.07, "triangle", 0.085 * v, 62, AU.amb); hiss(t + k * 0.11, 0.05, "lowpass", 700, 0.04 * v, null, 1, AU.amb); }
+    tone(62, t, 0.22, "sine", 0.16 * v, 42, AU.amb);
+    hiss(t + 0.02, 0.05, "highpass", 2500, 0.025 * v, null, 1, AU.amb);
   } catch (e) {}
 }
 function pumpClank(speed) {
   if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running") return;
-  try {
-    const t = AU.ctx.currentTime + 0.01, v = Math.min(1, speed / 3);
-    tone(430, t, 0.24, "triangle", 0.012 * v, 350, AU.amb);
-    hiss(t, 0.18, "bandpass", 1300, 0.014 * v, 900, 6, AU.amb);
-  } catch (e) {}
+  try { const t = AU.ctx.currentTime + 0.01; hiss(t, 0.06, "bandpass", 3200, 0.018 * Math.min(1, speed / 3), null, 4, AU.amb); } catch (e) {}
 }
-/* gündüz kuşlar ve tavuk gıdaklaması, gece cırcır böceği, ayçiçeğinde arı vızıltısı */
+/* gece cırcır böceği, gündüz kuş */
 setInterval(() => {
   if (!PREFS.ambient || !AU.ctx || AU.ctx.state !== "running" || document.hidden) return;
   try {
     const t = AU.ctx.currentTime + 0.05;
-    if (AU.night > 0.6 && AU.theme !== "arctic") {
-      if (Math.random() < 0.6) for (let k = 0; k < 3; k++) tone(4300 + Math.random() * 200, t + k * 0.06, 0.035, "sine", 0.012, null, AU.amb);
-    } else if (AU.night < 0.4 && AU.theme !== "arctic") {
-      const r = Math.random();
-      if (r < 0.22) { const b = 2400 + Math.random() * 700; tone(b, t, 0.09, "sine", 0.02, b * 1.4, AU.amb); tone(b * 1.2, t + 0.13, 0.08, "sine", 0.016, b * 0.9, AU.amb); }
-      else if (r < 0.3) { for (let k = 0; k < 3; k++) tone(880 - k * 40, t + k * 0.12, 0.06, "triangle", 0.02, 640, AU.amb); }
-      else if (r < 0.38 && AU.theme === "sea") { tone(220, t, 0.5, "sawtooth", 0.004, 236, AU.amb); }
+    if (AU.night > 0.6 && AU.theme !== "sea") {
+      if (Math.random() < 0.55) for (let k = 0; k < 3; k++) tone(4300 + Math.random() * 200, t + k * 0.06, 0.035, "sine", 0.012, null, AU.amb);
+    } else if (AU.night < 0.3 && AU.theme === "desert" && Math.random() < 0.18) {
+      const b = 2400 + Math.random() * 600; tone(b, t, 0.09, "sine", 0.02, b * 1.4, AU.amb); tone(b * 1.2, t + 0.13, 0.08, "sine", 0.016, b * 0.9, AU.amb);
+    } else if (AU.theme === "sea" && AU.night < 0.5 && Math.random() < 0.08) {
+      const b = 1800 + Math.random() * 300; tone(b, t, 0.18, "sine", 0.012, b * 0.7, AU.amb); tone(b, t + 0.25, 0.14, "sine", 0.01, b * 0.75, AU.amb);   // martı
     }
   } catch (e) {}
 }, 1200);
@@ -1469,7 +1326,7 @@ function saveLocal() {
 function loadLocal() {
   try {
     const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw);
-    const old = null;                 // eski sürümden taşı
+    const old = localStorage.getItem("petrol_save_v1");                 // eski sürümden taşı
     if (old) { const o = JSON.parse(old); o.xp = o.totalSold || 0; delete o.weekId; delete o.power; delete o.settings; return o; }
   } catch (e) {}
   return null;
@@ -1760,22 +1617,22 @@ function coinStack(n) {
   return `<svg viewBox="0 0 24 24">${Lp.map(([x, y, w]) => `<use href="#i-coin" x="${x}" y="${y}" width="${w}" height="${w}"/>`).join("")}</svg>`;
 }
 const upIcons = {
-  motor: `<svg viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="#5bc0f8" stroke="#1d6fa8" stroke-width="1.3"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.6 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
-  drill: `<svg viewBox="0 0 24 24"><circle cx="7" cy="16.5" r="5" fill="#26282c" stroke="#e9a52b" stroke-width="1.4"/><circle cx="19" cy="18" r="3" fill="#26282c" stroke="#e9a52b" stroke-width="1.2"/><path d="M10 13h11v3h-9z" fill="#c23a3a"/><path d="M3 4h8v8H3z" fill="rgba(170,215,255,.6)" stroke="#33363d" stroke-width="1.4"/><path d="M15 13V8" stroke="#33363d" stroke-width="1.4"/></svg>`,
-  refine: `<svg viewBox="0 0 24 24"><path d="M9 22 10.5 11h3L15 22z" fill="#efe6d8" stroke="#6a5a48" stroke-width="1"/><path d="M9.5 11.5 12 8.5l2.5 3z" fill="#c23a3a"/><g stroke="#ffc94d" stroke-width="2.2" stroke-linecap="round"><path d="M12 9.5 12 2M12 9.5 19.5 9.5M12 9.5 4.5 9.5M12 9.5 12 17"/></g><circle cx="12" cy="9.5" r="1.6" fill="#e9a52b"/></svg>`,
-  rig: `<svg viewBox="0 0 24 24"><rect x="7" y="7" width="12" height="8" rx="1.5" fill="#2f9a4a" stroke="#14532d" stroke-width="1.2"/><rect x="13" y="3" width="5" height="5" fill="rgba(170,215,255,.6)" stroke="#33363d" stroke-width="1.1"/><path d="M1 13h6v5H2z" fill="#ffc94d" stroke="#8a5a12" stroke-width="1"/><path d="M2 14.5h4M2 16.5h4" stroke="#8a5a12" stroke-width=".8"/><circle cx="10" cy="18" r="3.2" fill="#26282c" stroke="#e9a52b" stroke-width="1"/><circle cx="18" cy="18.5" r="2.6" fill="#26282c" stroke="#e9a52b" stroke-width="1"/></svg>`,
-  hands: `<svg viewBox="0 0 24 24"><path d="M6 22 15 3" stroke="#a8743a" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 4.5C9 3 4 5 2 9c4-2.5 8-3 12.5-2.2z" fill="#cfd6e2" stroke="#4b5c78" stroke-width="1.1" stroke-linejoin="round"/><path d="M9 14h5" stroke="#a8743a" stroke-width="2" stroke-linecap="round"/></svg>`,
+  motor: `<svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="10" rx="2" fill="#4b5c78" stroke="#ffc94d" stroke-width="1.4"/><circle cx="9.5" cy="13" r="3" fill="#ffc94d"/><path d="M16 11h3l2-2v8l-2-2h-3" fill="#8a97ad"/></svg>`,
+  drill: `<svg viewBox="0 0 24 24"><path d="M8 2h8l-2 6h-4z" fill="#c2493c"/><path d="M10 8h4l-1 11-1 3-1-3z" fill="#cfd6e2" stroke="#8a97ad"/><path d="M10 11l4 1M10 14l4 1M10.5 17l3 1" stroke="#4b5c78"/></svg>`,
+  refine: `<svg viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="12" rx="1.5" fill="#4b5c78" stroke="#ffc94d"/><rect x="12" y="5" width="5" height="16" rx="1.5" fill="#33405a" stroke="#ffc94d"/><path d="M14.5 5V2" stroke="#8a97ad" stroke-width="2"/><circle cx="14.5" cy="1.8" r="1.4" fill="#ff8a4a"/><rect x="18" y="13" width="3" height="8" fill="#8a97ad"/></svg>`,
+  rig: `<svg viewBox="0 0 24 24"><path d="M2 20h20" stroke="#ffc94d" stroke-width="2"/><path d="M5 20 8 6l3 14M6 14h4" stroke="#c2493c" stroke-width="1.6" fill="none"/><path d="M13 12h8l-1 3h-6z" fill="#c23a3a"/><path d="M16 15v5" stroke="#cfd6e2" stroke-width="1.6"/></svg>`,
+  hands: `<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7S5 17.5 5 15l-1.5-3.5a1.4 1.4 0 0 1 2.4-1.4L8 13" fill="#ffd8a8" stroke="#8a4f0a" stroke-width="1.3" stroke-linejoin="round"/><path d="M19 3l1-2M21 6l2-1" stroke="#ffc94d" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   tank: `<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" fill="#33405a" stroke="#ffc94d" stroke-width="1.4"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#8a97ad"/><path d="M13 8 9 14h3l-1 4 4-6h-3z" fill="#ffc94d"/></svg>`,
 };
 const premIcons = {
   turbo: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#33405a" stroke="#ffc94d" stroke-width="1.6"/><path d="M12 12 17 8" stroke="#ffc94d" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M6 16h2M16 16h2M12 5v2" stroke="#cfd6e2" stroke-width="1.4" stroke-linecap="round"/></svg>`,
-  diamond: `<svg viewBox="0 0 24 24"><path d="M6 22 15 3" stroke="#a8743a" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 4.5C9 3 4 5 2 9c4-2.5 8-3 12.5-2.2z" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.1" stroke-linejoin="round"/><path d="M6 5.5l1.5 1.6M10 4.6l.8 1.9" stroke="#0e7490" stroke-width=".7" opacity=".7"/><path d="M9 14h5" stroke="#a8743a" stroke-width="2" stroke-linecap="round"/></svg>`,
-  bigtank: `<svg viewBox="0 0 24 24"><path d="M5 8Q12 1 19 8z" fill="#e9a52b" stroke="#6a3a08" stroke-width="1.1"/><rect x="5" y="8" width="14" height="14" rx="2" fill="#aeb8c8" stroke="#ffc94d" stroke-width="1.3"/><rect x="6.5" y="14" width="11" height="6.5" rx="1" fill="#dca238"/><path d="M12 9.5v3M10.5 11h3" stroke="#2f9a4a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  diamond: `<svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 12L3 9z" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 9h18M9 4l3 17M15 4l-3 17" stroke="#0e7490" stroke-width="1" opacity=".6"/></svg>`,
+  bigtank: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3" fill="#33405a" stroke="#ffc94d" stroke-width="1.4"/><rect x="6" y="12" width="12" height="7" rx="1.5" fill="#1a1a1a"/><path d="M8 4V2h8v2" stroke="#8a97ad" stroke-width="1.6"/><path d="M12 7v3M10.5 8.5h3" stroke="#5ee391" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   energy: `<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#e0f7ff" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 3c1.5 1 2 2.5 2 4M3 18c1 1.5 2.5 2 4 2" stroke="#a5f3fc" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
 };
 const FIELD_SW = {
-  desert: "linear-gradient(180deg,#8fd0ff 0%,#d6f0ff 45%,#f5c84c 46%,#6aa84f 100%)",
-  sea: "linear-gradient(180deg,#8fd0ff 0%,#d6f0ff 45%,#ffcc22 46%,#3d7a2e 100%)",
+  desert: "linear-gradient(180deg,#ffb347 0%,#e2733a 45%,#6b4128 46%,#2e1a0f 100%)",
+  sea: "linear-gradient(180deg,#6db8f0 0%,#a2d9f7 45%,#2f8fd0 46%,#0d2a4a 100%)",
   arctic: "linear-gradient(180deg,#9fc4ea 0%,#e6f2ff 45%,#f4f9ff 46%,#b9cde0 100%)",
 };
 function renderStore() {
@@ -1811,7 +1668,7 @@ function renderStore() {
   const pAct = passActive(S, n);
   $("passCard").innerHTML = `<div class="shine"></div><div class="pc-top"><svg class="king"><use href="#i-king"/></svg>
       <div><div class="pc-t">${t("passTitle")}</div><div class="pc-s">${pAct ? t("passActive", { t: dhm(S.passUntil - n) }) : t("passSub")}</div></div></div>
-    <ul><li>📈 ${t("passB1")}</li><li>🔁 ${t("passB2")}</li><li>🎁 ${t("passB3")}</li><li>🥚 ${t("passB4")}</li></ul>
+    <ul><li>📈 ${t("passB1")}</li><li>🔁 ${t("passB2")}</li><li>🎁 ${t("passB3")}</li><li>🛢 ${t("passB4")}</li></ul>
     <div class="pass-btns">
       <button class="btn btn-orange" data-stars="pass"><span>${t("pass7")}</span><span class="sub" style="display:flex;align-items:center;gap:4px"><svg width="13" height="13"><use href="#i-star"/></svg>${STARS_ITEMS.pass.stars}</span></button>
       <button class="btn btn-orange" data-stars="pass30"><span>${t("pass30")}</span><span class="sub" style="display:flex;align-items:center;gap:4px"><svg width="13" height="13"><use href="#i-star"/></svg>${STARS_ITEMS.pass30.stars} <span class="off">${(d => LANG === "tr" ? "-%" + d : "-" + d + "%")(Math.round((1 - STARS_ITEMS.pass30.stars / (STARS_ITEMS.pass.stars * 4)) * 100))}</span></span></button>
@@ -1819,7 +1676,7 @@ function renderStore() {
   // başlangıç paketi (tek seferlik)
   const st = $("starterCard"); st.style.display = S.starterBought ? "none" : "";
   if (!S.starterBought) st.innerHTML = `<div class="shine"></div><div class="sc-t">🎁 ${t("starterT")}</div><div class="sc-s">${t("starterS")}</div>
-    <ul><li>🌾 ${t("starterB1")}</li><li>⚡ ${t("starterB2")}</li><li><svg width="14" height="14" style="vertical-align:-2px"><use href="#i-coin"/></svg> ${t("starterB3", { n: fmt(starterCoins(S)) })}</li></ul>
+    <ul><li>👑 ${t("starterB1")}</li><li>⚡ ${t("starterB2")}</li><li><svg width="14" height="14" style="vertical-align:-2px"><use href="#i-coin"/></svg> ${t("starterB3", { n: fmt(starterCoins(S)) })}</li></ul>
     <button class="btn btn-green" data-stars="starter"><span style="display:flex;align-items:center;gap:6px">${t("starterBuy")} · <svg width="16" height="16"><use href="#i-star"/></svg>${STARS_ITEMS.starter.stars}</span></button>`;
   // premium geliştirmeler
   $("premium").innerHTML = PREMIUM.map(p => {
@@ -1866,7 +1723,7 @@ function applySkin() {
 }
 
 /* sıralama */
-const DEMO_PLAYERS = [["Çiftçi Hasan", 48210], ["Ayşe K.", 39875], ["Mert_Tarla", 31540], ["Zeynep", 24300], ["Burak", 18760], ["Elif", 14220], ["Can D.", 9980], ["Deniz", 7450], ["Hakan", 5120], ["Selin", 3380]];
+const DEMO_PLAYERS = [["Kaptan Derrick", 48210], ["Ayşe K.", 39875], ["Mert_Oil", 31540], ["Zeynep", 24300], ["Burak", 18760], ["Elif", 14220], ["Can D.", 9980], ["Deniz", 7450], ["Hakan", 5120], ["Selin", 3380]];
 let rankMode = "week", rankCache = {};
 async function renderRank() {
   let list, myScore, myRank;
@@ -2147,29 +2004,24 @@ function updateSky() {
   A.sky.forEach((c, j) => $("sk" + j).setAttribute("stop-color", mix(c, B.sky[j], k)));
   const night = A.st + (B.st - A.st) * k;
   let g0 = mix(A.g[0], B.g[0], k), g1 = mix(A.g[1], B.g[1], k), mb = mix(A.mb, B.mb, k), mf = mix(A.mf, B.mf, k);
-  let l1 = mix("#4f8a3a", "#1e3a1a", night * 0.8), l2 = mix("#3a6a2a", "#16301a", night * 0.8), rock = mix("#2f5a22", "#122612", night * 0.8);
+  let l1 = "#4a2c1a", l2 = "#3a2214", rock = "#2a170d";
   const theme = S ? bestField(S).id : "desert";
-  g0 = mix("#6aa84f", "#1e3a1a", night * 0.8); g1 = mix("#3d7a2e", "#0f2410", night * 0.8);
-  mb = mix(mb, "#4a7a5a", .45 * (1 - night * .6)); mf = mix(mf, "#3a6a3a", .55 * (1 - night * .6));
-  let soil = mix("#7a5230", "#2e1e12", night * 0.7);
-  if (theme === "sea") {                       // ayçiçeği vadisi
-    g0 = mix("#7ab84a", "#1e3a1a", night * 0.8); g1 = mix("#3a7a28", "#0f2410", night * 0.8);
-    soil = mix("#5a7a2a", "#1e2a12", night * 0.7);
-  } else if (theme === "arctic") {             // kış serası
+  if (theme === "sea") {
+    g0 = mix("#2f8fd0", "#0d2a4a", night * 0.75); g1 = mix("#0f4f80", "#06182c", night * 0.75); mb = mix(mb, "#6d8fb8", .5);
+    l1 = l2 = mix("#9ad8ff", "#3a6a9a", night);
+  } else if (theme === "arctic") {
     g0 = mix("#f4f9ff", "#6a7f9a", night * 0.8); g1 = mix("#c3d6ea", "#3a4a64", night * 0.8);
     mb = mix(mb, "#e8f0fa", .55 * (1 - night * .5)); mf = mix(mf, "#cfe0f0", .55 * (1 - night * .5));
-    l1 = l2 = mix("#d6e4f2", "#5a6a84", night); rock = mix("#9fc0dd", "#4a5a74", night); soil = mix("#e6eef8", "#5a6a84", night * 0.8);
+    l1 = l2 = mix("#d6e4f2", "#5a6a84", night); rock = mix("#9fc0dd", "#4a5a74", night);
   }
   $("gr0").setAttribute("stop-color", g0); $("gr1").setAttribute("stop-color", g1);
   $("mtnBack").setAttribute("fill", mb); $("mtnFront").setAttribute("fill", mf);
+  $("mtnFront").style.display = theme === "sea" ? "none" : ""; $("mtnBack").setAttribute("opacity", theme === "sea" ? .45 : 1);
   $("gl1").setAttribute("stroke", l1); $("gl2").setAttribute("stroke", l2);
-  $("rocks").setAttribute("fill", rock); $("soil").setAttribute("fill", soil);
-  const wheat = theme === "desert", sun = theme === "sea", gh = theme === "arctic";
-  $("wheatBack").style.display = wheat ? "" : "none"; $("wheatFront").style.display = wheat ? "" : "none";
-  $("sunBack").style.display = sun ? "" : "none"; $("sunFront").style.display = sun ? "" : "none";
-  $("ghouse").style.display = gh ? "" : "none";
-  $("mSnow").style.display = gh ? "" : "none"; $("mSnow2").style.display = gh ? "" : "none";
-  $("snow").style.display = gh ? "" : "none";
+  $("rocks").setAttribute("fill", rock); $("rocks").style.display = theme === "sea" ? "none" : "";
+  $("seaDeck").style.display = theme === "sea" ? "" : "none";
+  $("groundLines").classList.toggle("waves", theme === "sea");
+  $("snow").style.display = theme === "arctic" ? "" : "none";
   document.querySelectorAll(".cl").forEach(e => e.setAttribute("fill", mix(A.cl, B.cl, k)));
   $("stars").setAttribute("opacity", night);
   audioTheme(theme, night);
@@ -2183,9 +2035,9 @@ function updateSky() {
 }
 
 /* ---------------- pompa animasyonu ---------------- */
-/* çiftlik: yel değirmeni döner, traktör tarlada gidip gelir */
-const FW = { hub: [130, 106], x0: 154, range: 100, y: 181, w: 46 };
+const P = { pivot: [222, 127], crankC: [153, 186], crankR: 17, beamBack: [164, 137], head: [302, 140] };
 let theta = 0, speed = 0, lastT = performance.now(), tapKick = 0;
+function rot([x, y], [cx, cy], a) { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; }
 function anim(tt) {
   const dt = Math.min(0.05, (tt - lastT) / 1000); lastT = tt;
   tapKick = Math.max(0, tapKick - dt * 1.6);
@@ -2194,11 +2046,15 @@ function anim(tt) {
   speed += (target - speed) * Math.min(1, dt * 4);
   const halfBefore = Math.floor(theta / Math.PI); theta += speed * dt;
   if (Math.floor(theta / Math.PI) !== halfBefore && speed > 0.4) { if (Math.floor(theta / Math.PI) % 2 === 0) pumpThump(speed); else pumpClank(speed); }
-  $("blades").setAttribute("transform", `rotate(${(theta * 34).toFixed(2)} ${FW.hub[0]} ${FW.hub[1]})`);
-  const ph = theta * 0.3, x = FW.x0 + FW.range * (1 - Math.cos(ph)) / 2, dir = Math.sin(ph) >= 0 ? 1 : -1;
-  $("tractor").setAttribute("transform", dir > 0 ? `translate(${x.toFixed(2)} ${FW.y})` : `translate(${(x + FW.w).toFixed(2)} ${FW.y}) scale(-1 1)`);
-  const a1 = (dir * x / 9.2 * 180 / Math.PI).toFixed(1), a2 = (dir * x / 6.2 * 180 / Math.PI).toFixed(1);
-  $("tw1").setAttribute("transform", `rotate(${a1} 11 17.5)`); $("tw2").setAttribute("transform", `rotate(${a2} 38 20.5)`);
+  const tilt = Math.sin(theta) * 0.17;
+  $("beam").setAttribute("transform", `rotate(${tilt * 180 / Math.PI} ${P.pivot[0]} ${P.pivot[1]})`);
+  $("crank").setAttribute("transform", `rotate(${theta * 180 / Math.PI} ${P.crankC[0]} ${P.crankC[1]})`);
+  const pin = rot([P.crankC[0] + P.crankR * Math.cos(-0.53), P.crankC[1] + P.crankR * Math.sin(-0.53)], P.crankC, theta);
+  const back = rot(P.beamBack, P.pivot, tilt);
+  const pm = $("pitman"); pm.setAttribute("x1", pin[0]); pm.setAttribute("y1", pin[1]); pm.setAttribute("x2", back[0]); pm.setAttribute("y2", back[1]);
+  const tip = rot(P.head, P.pivot, tilt), rodTop = tip[1] + 34;
+  const br = $("bridle"); br.setAttribute("x1", tip[0]); br.setAttribute("y1", tip[1]); br.setAttribute("x2", 293); br.setAttribute("y2", rodTop);
+  const rd = $("rod"); rd.setAttribute("y1", rodTop); rd.setAttribute("y2", Math.max(rodTop + 4, 196));
   requestAnimationFrame(anim);
 }
 
